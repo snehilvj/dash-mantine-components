@@ -31,8 +31,7 @@ interface WindowSize {
 }
 
 interface Props
-    extends
-        BoxProps,
+    extends BoxProps,
         PaperBaseProps,
         StylesApiProps,
         DashBaseProps,
@@ -53,10 +52,6 @@ interface Props
     };
     /** Actual window size in pixels. Updated after pointer resizing and immediately for keyboard resizing. */
     currentSize?: WindowSize;
-    /** Whether the window is being dragged. Updated on drag start and end. */
-    dragging?: boolean;
-    /** Whether the window is being resized with a pointer. Updated on resize start and end. */
-    resizing?: boolean;
     /** Render inside a portal, true by default */
     withinPortal?: boolean;
     /** Props passed to Portal, such as target and reuseTargetNode */
@@ -94,8 +89,6 @@ const FloatingWindow = (props: Props) => {
         position,
         currentPosition,
         currentSize,
-        dragging,
-        resizing,
         ...others
     } = props;
     const setPositionRef = useRef<SetFloatingWindowPosition>(null);
@@ -124,16 +117,13 @@ const FloatingWindow = (props: Props) => {
             }}
             onDragStart={() => {
                 isDragging.current = true;
-                setProps({ dragging: true });
+                lastPosition.current = undefined;
             }}
             onDragEnd={() => {
                 isDragging.current = false;
-                setProps({
-                    dragging: false,
-                    ...(lastPosition.current && {
-                        currentPosition: lastPosition.current,
-                    }),
-                });
+                if (lastPosition.current) {
+                    setProps({ currentPosition: lastPosition.current });
+                }
             }}
             onSizeChange={(nextSize) => {
                 lastSize.current = nextSize;
@@ -143,14 +133,13 @@ const FloatingWindow = (props: Props) => {
             }}
             onResizeStart={() => {
                 isResizing.current = true;
-                setProps({ resizing: true });
+                lastSize.current = undefined;
             }}
             onResizeEnd={() => {
                 isResizing.current = false;
-                setProps({
-                    resizing: false,
-                    ...(lastSize.current && { currentSize: lastSize.current }),
-                });
+                if (lastSize.current) {
+                    setProps({ currentSize: lastSize.current });
+                }
             }}
         >
             {children}

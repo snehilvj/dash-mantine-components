@@ -16,13 +16,9 @@ def report_window_state(app):
         Output("state", "children"),
         Input("window", "currentPosition"),
         Input("window", "currentSize"),
-        Input("window", "dragging"),
-        Input("window", "resizing"),
     )
-    def report(position, size, dragging, resizing):
-        return json.dumps(
-            dict(position=position, size=size, dragging=dragging, resizing=resizing)
-        )
+    def report(position, size):
+        return json.dumps(dict(position=position, size=size))
 
 
 def window_state(dash_duo):
@@ -71,9 +67,7 @@ def test_001fw_drag_and_programmatic_position(dash_duo):
     ActionChains(dash_duo.driver).click_and_hold(
         dash_duo.find_element("#header")
     ).move_by_offset(60, 40).perform()
-    WebDriverWait(dash_duo.driver, 3).until(
-        lambda _: window_state(dash_duo)["dragging"] is True
-    )
+    WebDriverWait(dash_duo.driver, 3).until(lambda _: window.rect["x"] == 160)
     assert window_state(dash_duo)["position"] is None
     assert window.rect["x"] == 160
     assert window.rect["y"] == 140
@@ -81,7 +75,6 @@ def test_001fw_drag_and_programmatic_position(dash_duo):
     WebDriverWait(dash_duo.driver, 3).until(
         lambda _: window_state(dash_duo)["position"] == {"x": 160, "y": 140}
     )
-    assert window_state(dash_duo)["dragging"] is False
 
     dash_duo.find_element("#move").click()
     viewport = dash_duo.driver.execute_script(
@@ -271,9 +264,7 @@ def test_004fw_resize_pointer_keyboard_and_limits(dash_duo):
     ActionChains(dash_duo.driver).click_and_hold(handle).move_by_offset(
         50, 30
     ).perform()
-    WebDriverWait(dash_duo.driver, 3).until(
-        lambda _: window_state(dash_duo)["resizing"] is True
-    )
+    WebDriverWait(dash_duo.driver, 3).until(lambda _: window.rect["width"] == 250)
     assert window_state(dash_duo)["size"] == {"width": 200, "height": 120}
     assert window.rect["width"] == 250
     assert window.rect["height"] == 150
@@ -283,8 +274,6 @@ def test_004fw_resize_pointer_keyboard_and_limits(dash_duo):
     WebDriverWait(dash_duo.driver, 3).until(
         lambda _: window_state(dash_duo)["size"] == {"width": 250, "height": 150}
     )
-    assert window_state(dash_duo)["resizing"] is False
-    assert window_state(dash_duo)["dragging"] is None
     handle.send_keys(Keys.END)
     WebDriverWait(dash_duo.driver, 3).until(
         lambda _: window_state(dash_duo)["size"] == {"width": 400, "height": 300}
@@ -292,6 +281,98 @@ def test_004fw_resize_pointer_keyboard_and_limits(dash_duo):
     handle.send_keys(Keys.ARROW_RIGHT, Keys.ARROW_DOWN)
     assert window.rect["width"] == 400
     assert window.rect["height"] == 300
+    assert dash_duo.get_logs() == []
+
+
+def test_006fw_default_resize_handle_and_overrides(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.FloatingWindow(
+                dmc.FloatingWindowResizeHandle(id="default-handle"),
+                id="window",
+                initialPosition={"left": 100, "top": 100},
+                dimensions={"initialWidth": 200, "initialHeight": 150},
+            ),
+            dmc.FloatingWindow(
+                dmc.FloatingWindowResizeHandle(
+                    dmc.Text("Custom", id="custom-content"),
+                    id="custom-handle",
+                    pos={"base": "relative"},
+                    w={"base": 55},
+                    h=32,
+                    right=8,
+                    style={"cursor": "crosshair", "bottom": "7px"},
+                ),
+                initialPosition={"left": 350, "top": 100},
+                dimensions={"initialWidth": 200, "initialHeight": 150},
+            ),
+            dmc.FloatingWindow(
+                dmc.FloatingWindowResizeHandle(
+                    id="styled-handle",
+                    style={
+                        "position": "relative",
+                        "right": 11,
+                        "bottom": 12,
+                        "width": 31,
+                        "height": 32,
+                        "display": "block",
+                    },
+                ),
+                initialPosition={"left": 600, "top": 100},
+                dimensions={"initialWidth": 200, "initialHeight": 150},
+            ),
+            dmc.Text(id="state"),
+        ]
+    )
+    report_window_state(app)
+    dash_duo.start_server(app)
+    window = dash_duo.wait_for_element("#window")
+    handle = dash_duo.find_element("#default-handle")
+    assert handle.get_attribute("role") == "separator"
+    assert handle.get_attribute("aria-label") == "Resize window"
+    assert handle.get_attribute("tabindex") == "0"
+    assert handle.text == "⋰"
+    for prop, expected in (
+        ("position", "absolute"),
+        ("right", "0px"),
+        ("bottom", "0px"),
+        ("width", "20px"),
+        ("height", "20px"),
+        ("display", "flex"),
+        ("cursor", "nwse-resize"),
+    ):
+        assert handle.value_of_css_property(prop) == expected
+
+    handle.send_keys(Keys.ARROW_RIGHT)
+    WebDriverWait(dash_duo.driver, 3).until(
+        lambda _: window_state(dash_duo)["size"] == {"width": 210, "height": 150}
+    )
+    ActionChains(dash_duo.driver).drag_and_drop_by_offset(handle, 20, 10).perform()
+    WebDriverWait(dash_duo.driver, 3).until(
+        lambda _: window_state(dash_duo)["size"] == {"width": 230, "height": 160}
+    )
+    assert window.rect["x"] == 100
+    assert window.rect["y"] == 100
+
+    custom = dash_duo.find_element("#custom-handle")
+    assert custom.text == "Custom"
+    assert custom.value_of_css_property("position") == "relative"
+    assert custom.value_of_css_property("width") == "55px"
+    assert custom.value_of_css_property("height") == "32px"
+    assert custom.value_of_css_property("right") == "8px"
+    assert custom.value_of_css_property("bottom") == "7px"
+    assert custom.value_of_css_property("cursor") == "crosshair"
+    styled = dash_duo.find_element("#styled-handle")
+    for prop, expected in (
+        ("position", "relative"),
+        ("right", "11px"),
+        ("bottom", "12px"),
+        ("width", "31px"),
+        ("height", "32px"),
+        ("display", "block"),
+    ):
+        assert styled.value_of_css_property(prop) == expected
     assert dash_duo.get_logs() == []
 
 

@@ -75,10 +75,7 @@ dmc.FloatingWindow(
     [
         dmc.Text("Drag this header", className="window-header", fw=700),
         dmc.Text("Floating dashboard content"),
-        dmc.FloatingWindowResizeHandle(
-            "Resize", pos="absolute", bottom=0, right=0, p=4,
-            style={"cursor": "nwse-resize"},
-        ),
+        dmc.FloatingWindowResizeHandle(),
     ],
     id="floating-window",
     initialPosition={"top": 80, "left": 80},
@@ -103,12 +100,12 @@ dmc.FloatingWindow(
 - Read `currentPosition` (`{"x": ..., "y": ...}`) after dragging or a programmatic
   move. Read `currentSize` (`{"width": ..., "height": ...}`) after pointer resizing or
   each keyboard resize. These are output props, not position/size controls.
-- `dragging` and `resizing` report pointer interaction start/end. Position and size
-  are reported on release to avoid a server callback on every pointer movement.
+- Position and size are reported on release to avoid a server callback on every
+  pointer movement.
 - The resize handle requires `dimensions` with width and/or height settings.
   Arrow keys resize by 10 pixels; Home/End select minimum/maximum dimensions.
-  Resize also respects viewport constraints. The handle is unstyled: provide
-  its content, position, and appearance.
+  Resize also respects viewport constraints. The handle has a default indicator
+  and bottom-right styling; its children, style, and Box props can override them.
 - `withinPortal=False` renders inline instead of in a portal. `portalProps`
   accepts a CSS selector `target` and `reuseTargetNode`. The default `zIndex` is
   400. Standard Box, Paper, and Styles API props are supported.
