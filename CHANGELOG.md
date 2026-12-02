@@ -9,6 +9,10 @@
 - Added `Toggle` component. [PR 762](https://github.com/snehilvj/dash-mantine-components/pull/762) by @budescode
 - Added `Schedule` component. [PR 755](https://github.com/snehilvj/dash-mantine-components/pull/755) by @SchutteAndrew
 - Added `Scroller` component. [PR 774](https://github.com/snehilvj/dash-mantine-components/pull/774) by @budescode
+- Added `MaskInput` component. [PR 763](https://github.com/snehilvj/dash-mantine-components/pull/763) by @budescode
+
+### Added
+- Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
 
 ### Changed
 
@@ -18,6 +22,7 @@ to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/
 ### Fixed
 
 - Fix `CardSection` styling for horizontal and vertical `Card` layouts. [PR 766](https://github.com/snehilvj/dash-mantine-components/pull/766) by @AnnMarieW
+- Fix the `theme` prop type  [PR 782](https://github.com/snehilvj/dash-mantine-components/pull/782) by @AnnMarieW
 
 
 # 3.0.0
