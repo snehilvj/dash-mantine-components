@@ -39,6 +39,13 @@ const funcPropsMap = {
         'renderDay',
         'valueFormat',
     ],
+    InlineDateTimePicker: [
+        'getYearControlProps',
+        'getMonthControlProps',
+        'getDayProps',
+        'renderDay',
+        'valueFormat',
+    ],
     DatePickerInput: [
         'getYearControlProps',
         'getMonthControlProps',

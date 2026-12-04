@@ -6,7 +6,6 @@ import { DashBaseProps, PersistenceProps } from 'props/dash';
 import {
     CalendarBaseProps,
     CalendarSettings,
-    DateInputSharedProps,
 } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
@@ -23,10 +22,6 @@ interface Props
     extends DashBaseProps,
         PersistenceProps,
         BoxProps,
-        Omit<
-            DateInputSharedProps,
-            'classNames' | 'styles' | 'closeOnChange' | 'size'
-        >,
         CalendarBaseProps,
         CalendarSettings,
         StylesApiProps {
@@ -57,9 +52,8 @@ interface Props
 }
 
 /**
- * @name InlineDateTimePicker
- * @description Renders a calendar with time picker inline (not in a popup), supporting single or range selection.
- * @see {@link https://www.dash-mantine-components.com/components/inlinedatetimepicker Dash Mantine Components Docs}
+ * InlineDateTimePicker
+ * Renders a calendar with time picker inline (not in a popup), supporting single or range selection.
  */
 const InlineDateTimePicker = ({
     setProps,
@@ -90,10 +84,8 @@ const InlineDateTimePicker = ({
         return isDisabled(date, disabledDates || []);
     };
 
-    const handleKeyDown = (ev) => {
-        if (ev.key === 'Enter') {
-            setProps({ n_submit: n_submit + 1 });
-        }
+    const handleOnSubmit = () => {
+        setProps({ n_submit: n_submit + 1 });
     };
 
     return (
@@ -101,7 +93,7 @@ const InlineDateTimePicker = ({
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
             onChange={setDate}
             value={date}
-            onKeyDown={handleKeyDown}
+            onSubmit={handleOnSubmit}
             minDate={minDate}
             maxDate={maxDate}
             excludeDate={
