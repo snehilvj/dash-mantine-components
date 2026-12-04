@@ -21,6 +21,7 @@ const funcPropsMap = {
     Slider: ['label', 'scale'],
     MaskInput: ['transform', 'modify', 'mask'],
     RangeSlider: ['label', 'scale'],
+    OverflowList: ['renderItem', 'renderOverflow', 'getItemKey'],
     Select: ['renderOption', 'filter'],
     MultiSelect: ['renderOption', 'filter', 'renderPill'],
     TagsInput: ['renderOption', 'filter', 'renderPill'],
