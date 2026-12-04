@@ -24,6 +24,7 @@ to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/
 
 - Fix `CardSection` styling for horizontal and vertical `Card` layouts. [PR 766](https://github.com/snehilvj/dash-mantine-components/pull/766) by @AnnMarieW
 - Fix the `theme` prop type  [PR 782](https://github.com/snehilvj/dash-mantine-components/pull/782) by @AnnMarieW
+- Added a visible compatibility warning when running DMC v3 with an unsupported React version  [PR 786](https://github.com/snehilvj/dash-mantine-components/pull/786) by @AnnMarieW
 
 
 # 3.0.0
