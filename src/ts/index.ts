@@ -45,6 +45,7 @@ import ManagedModal from './components/core/modal/ManagedModal';
 import NavLink from './components/core/navlink/NavLink';
 import NumberFormatter from './components/core/NumberFormatter';
 import Overlay from './components/core/Overlay';
+import OverflowList from './components/core/OverflowList';
 import Pagination from './components/core/Pagination';
 import Paper from './components/core/Paper';
 import Pill from './components/core/Pill';
@@ -314,6 +315,7 @@ export {
     NumberFormatter,
     NumberInput,
     Overlay,
+    OverflowList,
     Pagination,
     Paper,
     PasswordInput,
