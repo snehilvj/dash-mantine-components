@@ -65,61 +65,6 @@ if __name__ == "__main__":
     app.run_server(debug=True)
 ```
 
-## FloatingWindow
-
-`FloatingWindow` renders a draggable, fixed-position panel. Place it inside a
-`MantineProvider`:
-
-```python
-dmc.FloatingWindow(
-    [
-        dmc.Text("Drag this header", className="window-header", fw=700),
-        dmc.Text("Floating dashboard content"),
-        dmc.FloatingWindowResizeHandle(),
-    ],
-    id="floating-window",
-    initialPosition={"top": 80, "left": 80},
-    dragHandleSelector=".window-header",
-    constrainToViewport=True,
-    constrainOffset=16,
-    dimensions={
-        "initialWidth": 320, "initialHeight": 200,
-        "minWidth": 200, "minHeight": 120,
-        "maxWidth": 600, "maxHeight": 400,
-    },
-    p="md",
-    shadow="md",
-    withBorder=True,
-)
-```
-
-- Dragging is enabled by default and uses the entire window unless
-  `dragHandleSelector` is set. Use `excludeDragHandleSelector` to exclude buttons
-  or inputs, `enabled=False` to disable dragging, or `axis="x"` / `"y"` to restrict
-  movement.
-- `constrainToViewport=True` is the default. Set `constrainOffset` to a number of
-  pixels to keep the window away from the viewport edges.
-- `initialPosition` sets the starting position. Set `position` from a callback
-  to move the window, for example `{"bottom": 20, "right": 20}`. Both use
-  pixel offsets from viewport edges; specify `top` or `bottom` and `left` or
-  `right`. A `position` update can also set only one axis.
-- Read `currentPosition` (`{"x": ..., "y": ...}`) after dragging or a
-  programmatic move. Read `currentSize` (`{"width": ..., "height": ...}`) after
-  resizing. These are output props in pixels, not position/size controls; they
-  may be unset until the window is moved or resized.
-- Pointer-driven position and size changes are reported on release to avoid a
-  server callback on every movement. Programmatic moves and keyboard resizes
-  are reported immediately.
-- Add `FloatingWindowResizeHandle` and set at least one width and/or height
-  property in `dimensions` to enable resizing along the corresponding axes.
-  Dimensions are in pixels. Arrow keys resize by 10 pixels; Home/End select
-  the configured minimum/maximum dimensions. Resizing respects viewport
-  constraints. The handle has a default indicator and bottom-right styling;
-  its children, style, and Box props can override them.
-- `withinPortal=False` renders inline instead of in a portal. `portalProps`
-  accepts a CSS selector `target` and `reuseTargetNode`. The default `zIndex` is
-  400. Standard Box, Paper, and Styles API props are supported.
-
 ## 📚 Documentation 
 
 For detailed information on how to use this project, check out the [Documentation](https://dash-mantine-components.com). You'll find guides, API references, and examples to help you get started!
