@@ -1,3 +1,44 @@
+import React from "react";
+
+if (Number.parseInt(React.version.split(".")[0], 10) < 19) {
+    const message = document.createElement("div");
+
+    message.style.cssText = `      
+        padding: 20px;
+        background: #F6F8FA;
+        color: #343541;       
+        font-size: 16px;
+        white-space: pre-wrap;      
+    `;
+
+    message.textContent = `
+REQUIRES REACT 19
+
+dash-mantine-components v3 requires:
+- Dash 4.5 or later
+- React 19.2.4 or later
+
+
+1. Set the React version in your app:
+
+   import dash
+   dash._dash_renderer._set_react_version("19.2.4")
+
+   app = dash.Dash()
+   
+2.  Or set the REACT_VERSION environment variable when running your app
+
+   REACT_VERSION=19.2.4 python app.py
+
+Your app is currently using React ${React.version}.
+For more information, see https://www.dash-mantine-components.com/migration
+`;
+
+    document.body.prepend(message);
+}
+
+
+
 import AreaChart from './components/charts/AreaChart';
 import BarChart from './components/charts/BarChart';
 import BubbleChart from './components/charts/BubbleChart';
