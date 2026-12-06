@@ -26,6 +26,10 @@ to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/
 - Fix the `theme` prop type  [PR 782](https://github.com/snehilvj/dash-mantine-components/pull/782) by @AnnMarieW
 - Added a visible compatibility warning when running DMC v3 with an unsupported React version  [PR 786](https://github.com/snehilvj/dash-mantine-components/pull/786) by @AnnMarieW
 
+### Changed
+
+- Improved bundle loading performance by making Carousel asynchronous and moving Schedule and Lightbox stylesheets into their respective async chunks. [PR 769](https://github.com/snehilvj/dash-mantine-components/pull/769) by @AnnMarieW
+
 
 # 3.0.0
 
