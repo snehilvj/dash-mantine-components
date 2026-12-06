@@ -1,16 +1,18 @@
 import {
     FloatingWindow as MantineFloatingWindow,
     PaperBaseProps,
+    FloatingWindowDimensions,
+    FloatingWindowSize,
 } from '@mantine/core';
 import {
     SetFloatingWindowPosition,
     UseFloatingWindowOptions,
 } from '@mantine/hooks';
 import { BoxProps } from 'props/box';
-import { DashBaseProps } from 'props/dash';
+import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React, { useEffect, useRef } from 'react';
-import { getLoadingState } from '../../../utils/dash3';
+import { getLoadingState, setPersistence } from '../../../utils/dash3';
 
 interface Position {
     /** Distance from the top viewport edge in pixels */
@@ -23,18 +25,12 @@ interface Position {
     bottom?: number;
 }
 
-interface WindowSize {
-    /** Width in pixels */
-    width: number;
-    /** Height in pixels */
-    height: number;
-}
-
 interface Props
     extends BoxProps,
         PaperBaseProps,
         StylesApiProps,
         DashBaseProps,
+        PersistenceProps,
         Omit<
             UseFloatingWindowOptions,
             'onPositionChange' | 'onDragStart' | 'onDragEnd'
@@ -43,41 +39,23 @@ interface Props
     children?: React.ReactNode;
     /** Move the window programmatically. Specify one horizontal and one vertical edge in pixels. */
     position?: Position;
-    /** Actual viewport position in pixels. Updated after dragging and programmatic position changes. */
+    /** Actual viewport position in pixels. Updated after dragging and programmatic position changes. Read-only  */
     currentPosition?: {
         /** Distance from the left viewport edge */
         x: number;
         /** Distance from the top viewport edge */
         y: number;
     };
-    /** Actual window size in pixels. Updated after pointer resizing and immediately for keyboard resizing. */
-    currentSize?: WindowSize;
+    /** Actual window size in pixels. Updated after pointer resizing and immediately for keyboard resizing. Read-only */
+    currentSize?: FloatingWindowSize;
     /** Render inside a portal, true by default */
     withinPortal?: boolean;
     /** Props passed to Portal, such as target and reuseTargetNode */
-    portalProps?: {
-        /** CSS selector of the portal target */
-        target?: string;
-        /** Reuse the default portal node */
-        reuseTargetNode?: boolean;
-    };
+    portalProps?:Record<string, any>;
     /** Window z-index, 400 by default */
     zIndex?: string | number;
     /** Resize configuration in pixels. Add FloatingWindowResizeHandle to enable resizing. */
-    dimensions?: {
-        /** Initial width */
-        initialWidth?: number;
-        /** Minimum width */
-        minWidth?: number;
-        /** Maximum width */
-        maxWidth?: number;
-        /** Initial height */
-        initialHeight?: number;
-        /** Minimum height */
-        minHeight?: number;
-        /** Maximum height */
-        maxHeight?: number;
-    };
+    dimensions?: FloatingWindowDimensions;
 }
 
 /** Draggable, optionally resizable floating window. */
@@ -86,6 +64,9 @@ const FloatingWindow = (props: Props) => {
         children,
         setProps,
         loading_state,
+        persistence,
+        persisted_props,
+        persistence_type,
         position,
         currentPosition,
         currentSize,
@@ -95,7 +76,7 @@ const FloatingWindow = (props: Props) => {
     const isDragging = useRef(false);
     const isResizing = useRef(false);
     const lastPosition = useRef<Props['currentPosition']>(undefined);
-    const lastSize = useRef<WindowSize>(undefined);
+    const lastSize = useRef<FloatingWindowSize>(undefined);
 
     useEffect(() => {
         if (position) {
@@ -103,11 +84,27 @@ const FloatingWindow = (props: Props) => {
         }
     }, [position]);
 
+    const dimensions = {
+        ...others.dimensions,
+        ...(currentSize && {
+            initialWidth: currentSize.width,
+            initialHeight: currentSize.height,
+        }),
+    };
+
     return (
         <MantineFloatingWindow
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...others}
-            initialPosition={position ?? others.initialPosition}
+            initialPosition={
+                currentPosition
+                    ? {
+                          top: currentPosition.y,
+                          left: currentPosition.x,
+                      }
+                    : others.initialPosition
+            }
+            dimensions={others.dimensions || currentSize ? dimensions : undefined}
             setPositionRef={setPositionRef}
             onPositionChange={(nextPosition) => {
                 lastPosition.current = nextPosition;
@@ -147,4 +144,7 @@ const FloatingWindow = (props: Props) => {
     );
 };
 
+setPersistence(FloatingWindow, ['currentPosition', 'currentSize']);
+
 export default FloatingWindow;
+
