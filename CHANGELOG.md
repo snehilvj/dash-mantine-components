@@ -14,7 +14,7 @@
 
 ### Added
 - Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
-
+- Added persistence support for FloatingWindow size and position [PR 788](https://github.com/snehilvj/dash-mantine-components/pull/788) by @AnnMarieW
 ### Changed
 
 - Changed the default `keepMountedMode` to "display-none" for components that support it. Set` keepMountedMode="activity"
