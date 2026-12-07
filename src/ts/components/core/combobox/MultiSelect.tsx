@@ -77,6 +77,7 @@ const MultiSelect = ({
     data = [],
     value = [],
     comboboxProps,
+    style,
     ...others
 }: Props) => {
     if (value != null && !Array.isArray(value)) {
@@ -139,7 +140,7 @@ const MultiSelect = ({
     };
 
     return (
-        <div ref={ref}>
+        <div ref={ref} style={style}>
             <MantineMultiSelect
                 data-dash-is-loading={
                     getLoadingState(loading_state) || undefined
