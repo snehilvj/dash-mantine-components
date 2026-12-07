@@ -1,3 +1,44 @@
+import React from "react";
+
+if (Number.parseInt(React.version.split(".")[0], 10) < 19) {
+    const message = document.createElement("div");
+
+    message.style.cssText = `      
+        padding: 20px;
+        background: #F6F8FA;
+        color: #343541;       
+        font-size: 16px;
+        white-space: pre-wrap;      
+    `;
+
+    message.textContent = `
+REQUIRES REACT 19
+
+dash-mantine-components v3 requires:
+- Dash 4.5 or later
+- React 19.2.4 or later
+
+
+1. Set the React version in your app:
+
+   import dash
+   dash._dash_renderer._set_react_version("19.2.4")
+
+   app = dash.Dash()
+   
+2.  Or set the REACT_VERSION environment variable when running your app
+
+   REACT_VERSION=19.2.4 python app.py
+
+Your app is currently using React ${React.version}.
+For more information, see https://www.dash-mantine-components.com/migration
+`;
+
+    document.body.prepend(message);
+}
+
+
+
 import AreaChart from './components/charts/AreaChart';
 import BarChart from './components/charts/BarChart';
 import BubbleChart from './components/charts/BubbleChart';
@@ -28,6 +69,8 @@ import DrawerStack from './components/core/drawer/DrawerStack';
 import ManagedDrawer from './components/core/drawer/ManagedDrawer';
 import Fieldset from './components/core/Fieldset';
 import Flex from './components/core/Flex';
+import FloatingWindow from './components/core/floating-window/FloatingWindow';
+import FloatingWindowResizeHandle from './components/core/floating-window/FloatingWindowResizeHandle';
 import FunnelChart from './components/charts/FunnelChart';
 import Group from './components/core/Group';
 import Heatmap from './components/charts/Heatmap';
@@ -53,6 +96,7 @@ import RingProgress from './components/core/RingProgress';
 import RollingNumber from './components/core/RollingNumber';
 import ScrollArea from './components/core/scrollarea/ScrollArea';
 import ScrollAreaAutosize from './components/core/scrollarea/ScrollAreaAutosize';
+import Scroller from './components/core/Scroller';
 import SegmentedControl from './components/core/SegmentedControl';
 import SimpleGrid from './components/core/SimpleGrid';
 import Skeleton from './components/core/Skeleton';
@@ -109,6 +153,7 @@ import HoverCardTarget from './components/core/hovercard/HoverCardTarget';
 import BackgroundImage from './components/core/image/BackgroundImage';
 import Image from './components/core/image/Image';
 import JsonInput from './components/core/input/JsonInput';
+import MaskInput from './components/core/input/MaskInput';
 import NumberInput from './components/core/input/NumberInput';
 import PasswordInput from './components/core/input/PasswordInput';
 import PinInput from './components/core/input/PinInput';
@@ -262,6 +307,8 @@ export {
     ManagedDrawer,
     Fieldset,
     Flex,
+    FloatingWindow,
+    FloatingWindowResizeHandle,
     FloatingTooltip,
     FunnelChart,
     Grid,
@@ -287,6 +334,7 @@ export {
     MantineProvider,
     Mark,
     Marquee,
+    MaskInput,
     Menu,
     MenuDivider,
     MenuDropdown,
@@ -339,6 +387,7 @@ export {
     ScatterChart,
     ScrollArea,
     ScrollAreaAutosize,
+    Scroller,
     SegmentedControl,
     Select,
     SimpleGrid,
