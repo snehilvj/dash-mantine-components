@@ -17,6 +17,7 @@
 
 ### Changed
 
+- Removed the unused `separate` prop from `MaskInput`. It was a no-op in Mantine 9 and is removed from `useMask` in Mantine v10. [PR 791](https://github.com/snehilvj/dash-mantine-components/pull/791) by @budescode
 - Changed the default `keepMountedMode` to "display-none" for components that support it. Set` keepMountedMode="activity"
 to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/dash-mantine-components/pull/770) by @AnnMarieW
 
