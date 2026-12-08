@@ -15,7 +15,7 @@
 
 ### Added
 - Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
-
+- Added persistence support for FloatingWindow size and position [PR 788](https://github.com/snehilvj/dash-mantine-components/pull/788) by @AnnMarieW
 ### Changed
 
 - Removed the unused `separate` prop from `MaskInput`. It was a no-op in Mantine 9 and is removed from `useMask` in Mantine v10. [PR 791](https://github.com/snehilvj/dash-mantine-components/pull/791) by @budescode

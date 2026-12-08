@@ -428,3 +428,80 @@ def test_005fw_portal_and_styles(dash_duo):
     dash_duo.find_element("#update").click()
     dash_duo.wait_for_text_to_equal("#content", "Updated")
     assert dash_duo.get_logs() == []
+
+
+def test_007fw_persistence(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.FloatingWindow(
+                [
+                    dmc.Text("Drag me", id="header"),
+                    dmc.FloatingWindowResizeHandle(id="handle"),
+                ],
+                id="window",
+                initialPosition={"top": 100, "left": 100},
+                dimensions={
+                    "initialWidth": 240,
+                    "initialHeight": 160,
+                    "minWidth": 100,
+                    "minHeight": 100,
+                },
+                persistence=True,
+                persistence_type="local",
+                withBorder=True
+            ),
+            dmc.Text(id="state"),
+        ]
+    )
+    report_window_state(app)
+
+    dash_duo.start_server(app)
+    window = dash_duo.wait_for_element("#window")
+    dash_duo.wait_for_contains_text("#state", '"position"')
+
+    # Move the window
+    ActionChains(dash_duo.driver).click_and_hold(
+        dash_duo.find_element("#header")
+    ).move_by_offset(60, 40).perform()
+    ActionChains(dash_duo.driver).release().perform()
+
+    expected_position = {"x": 160, "y": 140}
+    WebDriverWait(dash_duo.driver, 3).until(
+        lambda _: window_state(dash_duo)["position"] == expected_position
+    )
+
+    # Resize the window
+    handle = dash_duo.find_element("#handle")
+    ActionChains(dash_duo.driver).click_and_hold(handle).move_by_offset(
+        50, 30
+    ).perform()
+    ActionChains(dash_duo.driver).release().perform()
+
+    expected_size = {"width": 290, "height": 190}
+    WebDriverWait(dash_duo.driver, 3).until(
+        lambda _: window_state(dash_duo)["size"] == expected_size
+    )
+
+    assert window.rect["x"] == expected_position["x"]
+    assert window.rect["y"] == expected_position["y"]
+    assert window.rect["width"] == expected_size["width"]
+    assert window.rect["height"] == expected_size["height"]
+
+    # Refresh and verify persistence
+    dash_duo.driver.refresh()
+    window = dash_duo.wait_for_element("#window")
+
+    WebDriverWait(dash_duo.driver, 5).until(
+        lambda _: window_state(dash_duo) == {
+            "position": expected_position,
+            "size": expected_size,
+        }
+    )
+
+    assert window.rect["x"] == expected_position["x"]
+    assert window.rect["y"] == expected_position["y"]
+    assert window.rect["width"] == expected_size["width"]
+    assert window.rect["height"] == expected_size["height"]
+    assert dash_duo.get_logs() == []
+
