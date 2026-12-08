@@ -222,6 +222,7 @@ import CarouselSlide from './components/extensions/carousel/CarouselSlide';
 import CodeHighlight from './components/extensions/codehighlight/CodeHighlight';
 import CodeHighlightTabs from './components/extensions/codehighlight/CodeHighlightTabs';
 import InlineCodeHighlight from './components/extensions/codehighlight/InlineCodeHighlight';
+import JsonViewer from './components/extensions/codehighlight/JsonViewer';
 import Lightbox from './components/extensions/lightbox/Lightbox';
 import Notification from './components/extensions/notifications/Notification';
 import NotificationProvider from './components/extensions/notifications/NotificationProvider';
@@ -290,6 +291,7 @@ export {
     CodeHighlightTabs,
     ColorSchemeToggle,
     InlineCodeHighlight,
+    JsonViewer,
     Collapse,
     ColorInput,
     ColorPicker,
