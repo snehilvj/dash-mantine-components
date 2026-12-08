@@ -11,9 +11,6 @@ def test_inline_datetime_picker_submit(dash_duo):
             id="picker",
             w=250,
             value="2026-12-04 10:00:00",
-            submitButtonProps={
-                "type": "submit",
-            },
         ),
         html.Div(id="output"),
     ])
