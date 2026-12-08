@@ -16,7 +16,7 @@ import {
     newRenderDashComponent,
     getContextPath,
 } from '../../utils/dash3';
-import { isEmpty } from 'ramda';
+import { isEmpty } from '../../utils/fp';
 
 interface Props
     extends BoxProps,

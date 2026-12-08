@@ -6,19 +6,12 @@
  */
 import React, { useState, createElement } from 'react';
 import { DashBaseProps } from 'props/dash';
-import {
-    dissoc,
-    has,
-    includes,
-    isEmpty,
-    isNil,
-    mergeRight,
-    type,
-} from 'ramda';
+import { isEmpty, type } from './fp';
+import { renderDashComponent, renderDashComponents } from './dash2';
 
 const SIMPLE_COMPONENT_TYPES = ['String', 'Number', 'Null', 'Boolean'];
 const isSimpleComponent = (component) =>
-    includes(type(component), SIMPLE_COMPONENT_TYPES);
+    SIMPLE_COMPONENT_TYPES.includes(type(component));
 
 /** check for dash version */
 export const isDash3 = (): boolean => {
@@ -50,13 +43,11 @@ export const newRenderDashComponent = (
     basePath?: any[]
 ) => {
     if (!isDash3() || isEmpty(basePath) || !basePath) {
-        const dash_extensions = require('dash-extensions-js');
-        const { renderDashComponent } = dash_extensions;
         return renderDashComponent(component, index);
     }
 
     // Nothing to render.
-    if (isNil(component) || isEmpty(component)) {
+    if (component == null || isEmpty(component)) {
         return null;
     }
 
@@ -93,8 +84,6 @@ export const newRenderDashComponents = (
 ) => {
     const newProps = structuredClone(props);
     if (!isDash3() || isEmpty(basePath)) {
-        const dash_extensions = require('dash-extensions-js');
-        const { renderDashComponents } = dash_extensions;
         return renderDashComponents(newProps, propsToRender);
     }
     for (let i = 0; i < propsToRender.length; i++) {

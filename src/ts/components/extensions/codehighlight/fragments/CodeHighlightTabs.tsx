@@ -11,7 +11,7 @@ import {
     getContextPath,
 } from '../../../../utils/dash3';
 import { Props } from '../CodeHighlightTabs';
-import { isEmpty } from 'ramda';
+import { isEmpty } from '../../../../utils/fp';
 import { highlightJsAdapter } from '../../../../utils/highlightJsAdapter';
 
 /** Display code in tabs and highlight code with highlight.js */

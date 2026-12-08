@@ -1,5 +1,3 @@
-import { path } from 'ramda';
-
 /**
  * Utility to allow passing a function as a prop from a dash app.
  * Must  be a dict with a key of "function"
@@ -151,7 +149,7 @@ export function parseFuncProps(
 
     if (funcPropsMap[comp]) {
         funcPropsMap[comp].forEach((v) => {
-            if (path([v.split('.')], funcProps)) {
+            if (funcProps[v]) {
                 funcProps[v] = resolveProp(funcProps[v], context);
             }
         });

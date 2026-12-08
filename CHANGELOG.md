@@ -1,5 +1,10 @@
 # Change Log
 
+# UNRELEASED
+
+### Changed
+- Removed the `ramda` and `dash-extensions-js` dependencies, replacing them with native JS. Reduces the main bundle by about 10 KB. [PR 792](https://github.com/snehilvj/dash-mantine-components/pull/792) by @codelikepreety
+
 # 3.1.0
 
 ### New Components
