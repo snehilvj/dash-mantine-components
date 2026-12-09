@@ -7,13 +7,12 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import { omit, isEmpty } from 'ramda';
+import { omit } from 'ramda';
 import React from 'react';
 import {
     getLoadingState,
     getChildProps,
     newRenderDashComponents,
-    getContextPath,
 } from '../../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
@@ -40,7 +39,6 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 /** Timeline */
 const Timeline = (props: Props) => {
     const { setProps, loading_state, children, ...others } = props;
-    const componentPath = getContextPath();
 
     return (
         <MantineTimeline
@@ -52,9 +50,7 @@ const Timeline = (props: Props) => {
                 const renderedProps = newRenderDashComponents(
                     omit(['children'], childProps),
                     ['title', 'bullet', 'opposite'],
-                    !isEmpty(componentPath)
-                        ? [...child?.props?.componentPath]
-                        : []
+                    [...child?.props?.componentPath]
                 );
 
                 return (

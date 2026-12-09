@@ -82,5 +82,5 @@ Anything that’s not a major should be safe to just bump. The ones to pay atten
 - typescript - even if it's not a major bump, sometimes they tighten up their error checking in minor releases so the bundle fails to build and something about type annotations needs to be updated
 
 Others:
-- "dash-extensions-js": "^0.0.8" is required for the `renderDashComponent` function in Dash 2.  Do not upgrade unless support for dash 2 is dropped or the newer version of dash-extensions is dash 2 compatible
+- "dash-extensions-js": "^0.0.8" is required for the `renderDashComponents` function, which renders components that have no path in the Dash layout (the props of a notification). Do not upgrade without checking that notifications with component props still render
 

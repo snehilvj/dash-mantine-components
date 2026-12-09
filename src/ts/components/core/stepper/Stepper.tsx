@@ -8,13 +8,12 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import { omit, isEmpty } from 'ramda';
+import { omit } from 'ramda';
 import React from 'react';
 import {
     getChildLayout,
     getLoadingState,
     newRenderDashComponents,
-    getContextPath,
 } from '../../../utils/dash3';
 
 interface Props extends BoxProps, DashBaseProps, StylesApiProps {
@@ -71,7 +70,6 @@ const Stepper = ({
             {...others}
         >
             {React.Children.map(children, (child: any, index) => {
-                const componentPath = getContextPath();
                 const { type: childType, props: childProps } =
                     getChildLayout(child);
 
@@ -91,9 +89,7 @@ const Stepper = ({
                             'progressIcon',
                             'completedIcon',
                         ],
-                        !isEmpty(componentPath)
-                            ? [...child?.props?.componentPath]
-                            : []
+                        [...child?.props?.componentPath]
                     );
 
                     return (

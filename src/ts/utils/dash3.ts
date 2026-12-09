@@ -1,5 +1,5 @@
 /**
- * Utility functions to support both Dash 2 and Dash 3 components
+ * Utility functions for working with the Dash component API (Dash 3+)
  *
  * For more details, refer to the Dash documentation:
  * Dash 3 for Component Developers - https://dash.plotly.com/dash-3-for-component-developers
@@ -20,28 +20,9 @@ const SIMPLE_COMPONENT_TYPES = ['String', 'Number', 'Null', 'Boolean'];
 const isSimpleComponent = (component) =>
     includes(type(component), SIMPLE_COMPONENT_TYPES);
 
-/** check for dash version */
-export const isDash3 = (): boolean => {
-    return !!(window as any).dash_component_api;
-};
-
 // stringifies object ids used in pattern matching callbacks
 export const stringifyId = (id: any): string => {
-    if (isDash3()) {
-        return (window as any).dash_component_api.stringifyId(id);
-    }
-
-    if (typeof id !== 'object' || id === null) {
-        return id;
-    }
-
-    const stringifyVal = (v: any) => (v && v.wild) || JSON.stringify(v);
-
-    const parts = Object.keys(id)
-        .sort()
-        .map((key) => JSON.stringify(key) + ':' + stringifyVal(id[key]));
-
-    return '{' + parts.join(',') + '}';
+    return (window as any).dash_component_api.stringifyId(id);
 };
 
 export const newRenderDashComponent = (
@@ -49,7 +30,9 @@ export const newRenderDashComponent = (
     index?: number | null,
     basePath?: any[]
 ) => {
-    if (!isDash3() || isEmpty(basePath) || !basePath) {
+    // Without a layout path (notifications) the component is rendered
+    // outside the Dash layout.
+    if (isEmpty(basePath) || !basePath) {
         const dash_extensions = require('dash-extensions-js');
         const { renderDashComponent } = dash_extensions;
         return renderDashComponent(component, index);
@@ -92,7 +75,9 @@ export const newRenderDashComponents = (
     basePath: any[] = []
 ) => {
     const newProps = structuredClone(props);
-    if (!isDash3() || isEmpty(basePath)) {
+    // Without a layout path (notifications) the components are rendered
+    // outside the Dash layout.
+    if (isEmpty(basePath)) {
         const dash_extensions = require('dash-extensions-js');
         const { renderDashComponents } = dash_extensions;
         return renderDashComponents(newProps, propsToRender);
@@ -127,13 +112,15 @@ export const setPersistence = (
     }
 };
 
-/** Get the loading state for the current component */
+/**
+ * Get the loading state for the current component.
+ * The `loading_state` prop is no longer set by Dash (3+); the argument is
+ * kept so existing call sites keep working.
+ */
 export const getLoadingState = (
     loading_state?: DashBaseProps['loading_state']
 ): boolean => {
-    return isDash3()
-        ? (window as any).dash_component_api.useDashContext().useLoading()
-        : (loading_state?.is_loading ?? false);
+    return (window as any).dash_component_api.useDashContext().useLoading();
 };
 
 /** Get layout information for a child component */
@@ -141,16 +128,9 @@ export const getChildLayout = (child: any): { type: any; props: any } => {
     if (isSimpleComponent(child)) {
         return child; /** returns because of simple component */
     }
-    if (isDash3()) {
-        return (window as any).dash_component_api.getLayout(
-            child?.props?.componentPath
-        );
-    }
-
-    return {
-        type: child.props?._dashprivate_layout?.type,
-        props: child.props?._dashprivate_layout?.props,
-    };
+    return (window as any).dash_component_api.getLayout(
+        child?.props?.componentPath
+    );
 };
 
 /** Get only the props of a child component */
@@ -162,37 +142,20 @@ export const getLoadingStateChildren = (
     loading_state?: DashBaseProps['loading_state'],
     children?: any
 ): boolean => {
-    if (isDash3()) {
-        const ctx = (window as any).dash_component_api.useDashContext();
+    const ctx = (window as any).dash_component_api.useDashContext();
 
-        return React.Children.toArray(children).some((child: any) =>
-            ctx.useLoading({ rawPath: child.props?.componentPath })
-        );
-    }
-
-    return loading_state?.is_loading ?? false; // Dash 2 fallback
+    return React.Children.toArray(children).some((child: any) =>
+        ctx.useLoading({ rawPath: child.props?.componentPath })
+    );
 };
 
-/** Apply props to a Dash component, handling Dash 2 & Dash 3 compatibility */
+/** Apply props to a Dash component */
 export const applyDashProps = (component: any, props: Record<string, any>) => {
-    if (isDash3()) {
-        return React.cloneElement(component, { ...props });
-    }
-
-    if (component.props?._dashprivate_layout?.props) {
-        Object.assign(component.props._dashprivate_layout.props, props);
-    }
-
-    return component;
+    return React.cloneElement(component, { ...props });
 };
 
 export const getContextPath = () => {
-    let componentPath = [];
-    if (isDash3()) {
-        const ctx = (window as any).dash_component_api.useDashContext();
-        componentPath = ctx.componentPath;
-    }
-    return componentPath;
+    return (window as any).dash_component_api.useDashContext().componentPath;
 };
 
 export const getTargetText = (targetId: string): string | null => {
@@ -227,12 +190,8 @@ export const loadingSelector =
     };
 
 
-export const useDash3LoadingCompleted = (componentId: string): boolean | null => {
-    const ctx = (window as any)?.dash_component_api?.useDashContext?.();
-
-    if (!ctx) {
-        return null; // Dash < 3 or unsupported environment
-    }
+export const useDash3LoadingCompleted = (componentId: string): boolean => {
+    const ctx = (window as any).dash_component_api.useDashContext();
 
     return ctx.useSelector(loadingSelector(componentId));
 };
