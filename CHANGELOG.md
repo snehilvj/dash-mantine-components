@@ -1,28 +1,35 @@
 # Change Log
 
-# UNRELEASED
+# 3.1.0
 
 ### New Components
-
 - Added `Lightbox` component. [PR 760](https://github.com/snehilvj/dash-mantine-components/pull/760) by @rudibroekhuizen
 - Added `RollingNumber` component. [PR 758](https://github.com/snehilvj/dash-mantine-components/pull/758) by @budescode
 - Added `Toggle` component. [PR 762](https://github.com/snehilvj/dash-mantine-components/pull/762) by @budescode
 - Added `Schedule` component. [PR 755](https://github.com/snehilvj/dash-mantine-components/pull/755) by @SchutteAndrew
 - Added `TreeSelect` component. [PR 775](https://github.com/snehilvj/dash-mantine-components/pull/775) by @odorikakeru
+- Added `InlineDateTimePicker` component [PR 773](https://github.com/snehilvj/dash-mantine-components/pull/773) by @jksinton
+- Added `FloatingWindow` components [PR 776](https://github.com/snehilvj/dash-mantine-components/pull/776) by @odorikakeru
+- Added `Scroller` component. [PR 774](https://github.com/snehilvj/dash-mantine-components/pull/774) by @budescode
 - Added `MaskInput` component. [PR 763](https://github.com/snehilvj/dash-mantine-components/pull/763) by @budescode
 
 ### Added
 - Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
+- Added persistence support for FloatingWindow size and position [PR 788](https://github.com/snehilvj/dash-mantine-components/pull/788) by @AnnMarieW
 
 ### Changed
-
-- Changed the default `keepMountedMode` to "display-none" for components that support it. Set` keepMountedMode="activity"
+- Removed the unused `separate` prop from `MaskInput`. It was a no-op in Mantine 9 and is removed from `useMask` in Mantine v10. [PR 791](https://github.com/snehilvj/dash-mantine-components/pull/791) by @budescode
+- Changed the default `keepMountedMode` to `"display-none"` to improve React 19 compatibility with third-party Dash components. Set `keepMountedMode="activity"`
 to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/dash-mantine-components/pull/770) by @AnnMarieW
 
 ### Fixed
-
 - Fix `CardSection` styling for horizontal and vertical `Card` layouts. [PR 766](https://github.com/snehilvj/dash-mantine-components/pull/766) by @AnnMarieW
 - Fix the `theme` prop type  [PR 782](https://github.com/snehilvj/dash-mantine-components/pull/782) by @AnnMarieW
+ -Added a user-friendly error message when running DMC v3 without the required React 19 version  [PR 786](https://github.com/snehilvj/dash-mantine-components/pull/786) by @AnnMarieW
+
+### Changed
+
+- Improved bundle loading performance by making Carousel asynchronous and moving `Schedule` and `Lightbox` stylesheets into their respective async chunks. [PR 769](https://github.com/snehilvj/dash-mantine-components/pull/769) by @AnnMarieW
 
 
 # 3.0.0

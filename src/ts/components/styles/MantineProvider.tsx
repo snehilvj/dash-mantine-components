@@ -17,22 +17,8 @@ import '@mantine/core/styles.css';
 // If these components are changed to load asynchronously (like charts),
 // their styles can be imported within the component itself.
 import '@mantine/dates/styles.css';
-import '@mantine/carousel/styles.css';
 import '@mantine/nprogress/styles.css';
 import '@mantine/notifications/styles.css';
-import '@mantine/schedule/styles.css';
-import '@mantine/lightbox/styles.css';
-
-const ensureReact19 = () => {
-    const major = Number(React.version.split('.')[0]);
-
-    if (major < 19) {
-        throw new Error(
-            `Dash Mantine Components v3 requires React 19. Detected React ${React.version}. ` +
-                'Upgrade to Dash>= 4.5 to use React 19.2.4. See the DMC migration guide for more information.'
-        );
-    }
-};
 
 interface Props extends MantineProviderProps {
     /** Unique ID to identify this component in Dash callbacks. */
@@ -57,8 +43,6 @@ interface Props extends MantineProviderProps {
 /* MantineProvider */
 const MantineProvider = (props: Props) => {
     const { children, useV8CssVariablesResolver, ...others } = props;
-
-    ensureReact19();
 
     return (
         <MantineMantineProvider
