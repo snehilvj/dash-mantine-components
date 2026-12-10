@@ -30,14 +30,6 @@ export const newRenderDashComponent = (
     index?: number | null,
     basePath?: any[]
 ) => {
-    // Without a layout path (notifications) the component is rendered
-    // outside the Dash layout.
-    if (isEmpty(basePath) || !basePath) {
-        const dash_extensions = require('dash-extensions-js');
-        const { renderDashComponent } = dash_extensions;
-        return renderDashComponent(component, index);
-    }
-
     // Nothing to render.
     if (isNil(component) || isEmpty(component)) {
         return null;
@@ -75,13 +67,6 @@ export const newRenderDashComponents = (
     basePath: any[] = []
 ) => {
     const newProps = structuredClone(props);
-    // Without a layout path (notifications) the components are rendered
-    // outside the Dash layout.
-    if (isEmpty(basePath)) {
-        const dash_extensions = require('dash-extensions-js');
-        const { renderDashComponents } = dash_extensions;
-        return renderDashComponents(newProps, propsToRender);
-    }
     for (let i = 0; i < propsToRender.length; i++) {
         const key = propsToRender[i];
         if (newProps.hasOwnProperty(key)) {

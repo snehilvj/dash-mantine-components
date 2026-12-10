@@ -3,7 +3,7 @@
 # UNRELEASED
 
 ### Changed
-- Removed the Dash 2 fallback code. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
+- Removed the Dash 2 fallback code and the `dash-extensions-js` dependency. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
 
 # 3.1.0
 

@@ -80,7 +80,3 @@ Anything that’s not a major should be safe to just bump. The ones to pay atten
 - types/ramda - just match ramda
 - style-loader and css-loader - these are used together within the webpack config. IIRC these particular upgrades don’t require any changes to the config for our normal usage, so most likely it’ll just work. If the bundle builds without errors you’re fine, otherwise need to look at the docs for these packages.
 - typescript - even if it's not a major bump, sometimes they tighten up their error checking in minor releases so the bundle fails to build and something about type annotations needs to be updated
-
-Others:
-- "dash-extensions-js": "^0.0.8" is required for the `renderDashComponents` function, which renders components that have no path in the Dash layout (the props of a notification). Do not upgrade without checking that notifications with component props still render
-

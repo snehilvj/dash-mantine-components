@@ -121,6 +121,10 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withAutoCloseProgress?: boolean;
 }
 
+// Layout key that holds the components shown inside notifications
+const NOTIFICATIONS_PATH = '__dmc_notifications';
+let autoKey = 0;
+
 /** NotificationContainer */
 const NotificationContainer = (props: Props) => {
     const {
@@ -171,12 +175,17 @@ const NotificationContainer = (props: Props) => {
                 ...realNotification,
                 id: stringifyId(realNotification.id),
             };
+            // Notifications are rendered outside the Dash layout, so each
+            // one gets its own path for the components in its props.
             notifications[action || 'show'](
-                newRenderDashComponents(normalizedNotification, [
-                    'message',
-                    'icon',
-                    'title',
-                ])
+                newRenderDashComponents(
+                    normalizedNotification,
+                    ['message', 'icon', 'title'],
+                    [
+                        NOTIFICATIONS_PATH,
+                        normalizedNotification.id ?? `auto-${autoKey++}`,
+                    ]
+                )
             );
         });
 
