@@ -9,7 +9,7 @@ import { StylesApiProps } from 'props/styles';
 import React, { useEffect, useState } from 'react';
 import {
     getLoadingState,
-    newRenderDashComponents,
+    renderTempDashComponent,
     stringifyId,
 } from '../../../utils/dash3';
 import { MantineColor, MantineRadius } from '@mantine/core';
@@ -121,6 +121,11 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withAutoCloseProgress?: boolean;
 }
 
+// Layout key that holds the components shown inside notifications
+const NOTIFICATIONS_PATH = '__dmc_notifications';
+const COMPONENT_PROPS = ['message', 'icon', 'title'];
+let autoKey = 0;
+
 /** NotificationContainer */
 const NotificationContainer = (props: Props) => {
     const {
@@ -171,13 +176,22 @@ const NotificationContainer = (props: Props) => {
                 ...realNotification,
                 id: stringifyId(realNotification.id),
             };
-            notifications[action || 'show'](
-                newRenderDashComponents(normalizedNotification, [
-                    'message',
-                    'icon',
-                    'title',
-                ])
-            );
+            // Notifications are rendered outside the Dash layout, so each
+            // component in their props gets a layout key of its own. Dash
+            // removes it when the notification closes.
+            const layoutKey =
+                normalizedNotification.id ?? `auto-${autoKey++}`;
+            const rendered = structuredClone(normalizedNotification);
+            COMPONENT_PROPS.forEach((prop) => {
+                if (rendered.hasOwnProperty(prop)) {
+                    rendered[prop] = renderTempDashComponent(
+                        rendered[prop],
+                        [NOTIFICATIONS_PATH],
+                        `${layoutKey}:${prop}`
+                    );
+                }
+            });
+            notifications[action || 'show'](rendered);
         });
 
         setProps({ sendNotifications: [] }); // Avoid duplicate processing
