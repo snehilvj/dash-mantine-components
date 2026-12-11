@@ -343,3 +343,63 @@ def test_006nc_notification_new_component_props(dash_duo):
     dash_duo.wait_for_text_to_equal("#message-b", "Second message")
 
     assert dash_duo.get_logs() == []
+
+
+def test_007nc_notification_new_layout_cleanup(dash_duo):
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        children=[
+            dmc.NotificationContainer(id="notify-container"),
+            dmc.Button("Show", id="show-notification"),
+        ],
+    )
+
+    @callback(
+        Output("notify-container", "sendNotifications"),
+        Input("show-notification", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def notify(n):
+        return [
+            dict(
+                id=f"notification-{n}",
+                action="show",
+                title=html.B(f"Title {n}", id=f"title-{n}"),
+                message=[html.Span(f"Message {n}", id=f"message-{n}"), html.Span("!")],
+                icon=html.I("i"),
+                autoClose=False if n == 1 else 500,
+            )
+        ]
+
+    def stored_components():
+        return dash_duo.driver.execute_script(
+            "return Object.keys(dash_stores[0].getState().layout.__dmc_notifications || {})"
+        )
+
+    dash_duo.start_server(app)
+
+    dash_duo.wait_for_text_to_equal("#show-notification", "Show")
+    dash_duo.find_element("#show-notification").click()
+    dash_duo.wait_for_text_to_equal("#message-1", "Message 1")
+
+    # one layout entry for each component of the open notification
+    assert sorted(stored_components()) == [
+        "notification-1:icon",
+        "notification-1:message:0",
+        "notification-1:message:1",
+        "notification-1:title",
+    ]
+
+    # notifications that close by themselves take their components with them
+    for n in (2, 3):
+        dash_duo.find_element("#show-notification").click()
+        dash_duo.wait_for_text_to_equal(f"#message-{n}", f"Message {n}")
+    until(lambda: len(dash_duo.find_elements(".mantine-Notification-root")) == 1, timeout=5)
+    until(lambda: len(stored_components()) == 4, timeout=5)
+
+    # and so does one closed by hand
+    dash_duo.find_element(".mantine-Notification-closeButton").click()
+    until(lambda: stored_components() == [], timeout=5)
+
+    assert dash_duo.get_logs() == []

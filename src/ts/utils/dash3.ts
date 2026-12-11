@@ -80,6 +80,41 @@ export const newRenderDashComponents = (
     return newProps;
 };
 
+/**
+ * Render a component that lives outside the layout tree, such as the content
+ * of a notification. The component is stored in the Dash layout at
+ * `[...basePath, key]` and Dash removes it again when it unmounts.
+ */
+export const renderTempDashComponent = (
+    component: any,
+    basePath: any[],
+    key: string
+) => {
+    // Nothing to render.
+    if (isNil(component) || isEmpty(component)) {
+        return null;
+    }
+
+    // Simple stuff such as strings.
+    if (isSimpleComponent(component)) {
+        return component;
+    }
+
+    // Array of stuff.
+    if (Array.isArray(component)) {
+        return component.map((item, i) =>
+            renderTempDashComponent(item, basePath, `${key}:${i}`)
+        );
+    }
+
+    return createElement((window as any).dash_component_api.ExternalWrapper, {
+        component,
+        componentPath: [...basePath, key],
+        temp: true,
+        key,
+    });
+};
+
 /** Apply persistence settings based on React version */
 export const setPersistence = (
     Component: any,
