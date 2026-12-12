@@ -8,6 +8,60 @@ import json
 _dash_renderer._set_react_version("19.2.4")
 
 
+def test_notification_containers_keep_independent_stores(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider([
+        dmc.NotificationContainer(id="first", autoClose=False, limit=1),
+        dmc.NotificationContainer(id="second", autoClose=False, limit=2),
+        html.Button("Notify", id="notify"),
+        html.Button("Clear first", id="clear-first"),
+    ])
+
+    @app.callback(
+        Output("first", "sendNotifications"),
+        Output("second", "sendNotifications"),
+        Input("notify", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def notify(_):
+        return (
+            [
+                {"id": "first-visible", "message": "First message"},
+                {"id": "first-queued", "message": "Queued message"},
+            ],
+            [{"id": "second-visible", "message": "Second message"}],
+        )
+
+    @app.callback(
+        Output("first", "clean"),
+        Input("clear-first", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def clear_first(_):
+        return True
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_element("#notify").click()
+    dash_duo.wait_for_element("#first-visible")
+    dash_duo.wait_for_element("#second-visible")
+
+    assert dash_duo.driver.execute_script("""
+        const { appNotifications } = dash_mantine_components;
+        const first = appNotifications.forContainer("first").store;
+        const second = appNotifications.forContainer("second").store;
+        return [first.notifications.length, first.queue.length,
+                second.notifications.length, second.queue.length,
+                appNotifications.store.notifications[0].id];
+    """) == [1, 1, 1, 0, "first-visible"]
+
+    dash_duo.find_element("#clear-first").click()
+    until(lambda: not dash_duo.driver.find_elements("css selector", "#first-visible"), 4)
+    assert "Second message" in dash_duo.find_element("#second-visible").text
+    assert dash_duo.driver.execute_script("""
+        return dash_mantine_components.appNotifications.forContainer("first").store.queue.length;
+    """) == 0
+
+
 def test_001na_notification_new_noreopen(dash_duo):
     app = Dash(__name__)
 
