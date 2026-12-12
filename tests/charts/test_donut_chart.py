@@ -53,6 +53,8 @@ def test_001_donutchart(dash_duo):
     dash_duo.driver.execute_script("arguments[0].dispatchEvent(new MouseEvent('click', {bubbles: true}));",
                                    target_slice)
 
+    # wait for the callback to update the output before reading it
+    dash_duo.wait_for_contains_text("#clickdata", '"name"')
     clickdata = json.loads(dash_duo.find_element("#clickdata").text)
     assert clickdata["name"] == "USA"
     assert clickdata["value"] == 400
