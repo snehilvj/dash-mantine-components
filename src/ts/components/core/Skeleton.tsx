@@ -42,7 +42,4 @@ const Skeleton = ({
     );
 };
 
-// for dash2
-Skeleton._dashprivate_isLoadingComponent = true;
-
 export default Skeleton;

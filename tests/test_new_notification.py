@@ -275,3 +275,131 @@ def test__005nc_notification_new_show_hide(dash_duo):
     # Notification should be removed
     container = dash_duo.find_element(".mantine-Notifications-root[data-position='bottom-right'] > div")
     assert len(container.find_elements("xpath", "./*")) == 0
+
+
+def test_006nc_notification_new_component_props(dash_duo):
+    # the button of the second callback only exists inside a notification
+    app = Dash(__name__, suppress_callback_exceptions=True)
+
+    app.layout = dmc.MantineProvider(
+        children=[
+            dmc.NotificationContainer(id="notify-container"),
+            dmc.Button("Show", id="show-notification"),
+            dmc.Button("Update", id="update-notification"),
+            html.Div(id="clicks-output"),
+        ],
+    )
+
+    def notification(key, text, action="show"):
+        return dict(
+            id=f"notification-{key}",
+            action=action,
+            title=html.B(f"Title {key}", id=f"title-{key}"),
+            message=html.Div(
+                [html.Span(text, id=f"message-{key}"), html.Button("Click", id=f"button-{key}")]
+            ),
+            icon=html.I("i", id=f"icon-{key}"),
+            autoClose=False,
+        )
+
+    @callback(
+        Output("notify-container", "sendNotifications"),
+        Input("show-notification", "n_clicks"),
+        Input("update-notification", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def notify(*_):
+        if ctx.triggered_id == "show-notification":
+            return [notification("a", "First message"), notification("b", "Second message")]
+        return [notification("a", "Updated message", action="update")]
+
+    @callback(
+        Output("clicks-output", "children"),
+        Input("button-b", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def clicked(n):
+        return f"Clicked {n}"
+
+    dash_duo.start_server(app)
+
+    dash_duo.wait_for_text_to_equal("#show-notification", "Show")
+    dash_duo.find_element("#show-notification").click()
+
+    # each notification renders its own components
+    dash_duo.wait_for_text_to_equal("#message-a", "First message")
+    dash_duo.wait_for_text_to_equal("#message-b", "Second message")
+    dash_duo.wait_for_text_to_equal("#title-a", "Title a")
+    dash_duo.wait_for_text_to_equal("#title-b", "Title b")
+    dash_duo.wait_for_text_to_equal("#icon-b", "i")
+
+    # components inside a notification can trigger callbacks
+    dash_duo.find_element("#button-b").click()
+    dash_duo.wait_for_text_to_equal("#clicks-output", "Clicked 1")
+
+    # updating one notification leaves the other one as it was
+    dash_duo.find_element("#update-notification").click()
+    dash_duo.wait_for_text_to_equal("#message-a", "Updated message")
+    dash_duo.wait_for_text_to_equal("#message-b", "Second message")
+
+    assert dash_duo.get_logs() == []
+
+
+def test_007nc_notification_new_layout_cleanup(dash_duo):
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        children=[
+            dmc.NotificationContainer(id="notify-container"),
+            dmc.Button("Show", id="show-notification"),
+        ],
+    )
+
+    @callback(
+        Output("notify-container", "sendNotifications"),
+        Input("show-notification", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def notify(n):
+        return [
+            dict(
+                id=f"notification-{n}",
+                action="show",
+                title=html.B(f"Title {n}", id=f"title-{n}"),
+                message=[html.Span(f"Message {n}", id=f"message-{n}"), html.Span("!")],
+                icon=html.I("i"),
+                autoClose=False if n == 1 else 500,
+            )
+        ]
+
+    def stored_components():
+        return dash_duo.driver.execute_script(
+            "return Object.keys(dash_stores[0].getState().layout.__dmc_notifications || {})"
+        )
+
+    dash_duo.start_server(app)
+
+    dash_duo.wait_for_text_to_equal("#show-notification", "Show")
+    dash_duo.find_element("#show-notification").click()
+    dash_duo.wait_for_text_to_equal("#message-1", "Message 1")
+
+    # one layout entry for each component of the open notification
+    assert sorted(stored_components()) == [
+        "notification-1:icon",
+        "notification-1:message:0",
+        "notification-1:message:1",
+        "notification-1:title",
+    ]
+
+    # notifications that close by themselves take their components with them
+    for n in (2, 3):
+        dash_duo.find_element("#show-notification").click()
+        dash_duo.wait_for_text_to_equal(f"#message-{n}", f"Message {n}")
+    until(lambda: len(dash_duo.find_elements(".mantine-Notification-root")) == 1, timeout=5)
+    until(lambda: len(stored_components()) == 4, timeout=5)
+
+    # and so does one closed by hand
+    dash_duo.find_element(".mantine-Notification-closeButton").click()
+    until(lambda: stored_components() == [], timeout=5)
+
+    assert dash_duo.get_logs() == []

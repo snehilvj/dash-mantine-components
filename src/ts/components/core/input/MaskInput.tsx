@@ -32,8 +32,6 @@ interface Props
     showMaskOnFocus?: boolean;
     /** Clear value on blur when mask is incomplete, `False` by default */
     autoClear?: boolean;
-    /** When `True`, raw and display values are decoupled */
-    separate?: boolean;
     /** A function to transform each character before validation and insertion, e.g. to uppercase. See https://www.dash-mantine-components.com/functions-as-props */
     transform?: any;
     /** A function called before masking on each keystroke, can return overrides for mask options. See https://www.dash-mantine-components.com/functions-as-props */
@@ -64,7 +62,6 @@ const MaskInput = ({
     mask,
     tokens,
     slotChar,
-    separate,
     inputProps,
     ...others
 }: Props) => {
@@ -96,14 +93,12 @@ const MaskInput = ({
                   mask: finalMask ?? '',
                   tokens: regexTokens,
                   slotChar,
-                  separate,
                   modify: () => resolvedModify(raw),
               }
             : {
                   mask: finalMask ?? '',
                   tokens: regexTokens,
                   slotChar,
-                  separate,
               };
         return isMaskComplete(masked, opts);
     };
@@ -163,7 +158,6 @@ const MaskInput = ({
             mask={finalMask}
             tokens={regexTokens}
             slotChar={slotChar}
-            separate={separate}
             defaultValue={value ?? ''}
             onChangeRaw={handleChangeRaw}
             onKeyDown={handleKeyDown}
