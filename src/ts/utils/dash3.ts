@@ -6,19 +6,11 @@
  */
 import React, { useState, createElement } from 'react';
 import { DashBaseProps } from 'props/dash';
-import {
-    dissoc,
-    has,
-    includes,
-    isEmpty,
-    isNil,
-    mergeRight,
-    type,
-} from 'ramda';
+import { isEmpty, type } from './fp';
 
 const SIMPLE_COMPONENT_TYPES = ['String', 'Number', 'Null', 'Boolean'];
 const isSimpleComponent = (component) =>
-    includes(type(component), SIMPLE_COMPONENT_TYPES);
+    SIMPLE_COMPONENT_TYPES.includes(type(component));
 
 // stringifies object ids used in pattern matching callbacks
 export const stringifyId = (id: any): string => {
@@ -31,7 +23,7 @@ export const newRenderDashComponent = (
     basePath?: any[]
 ) => {
     // Nothing to render.
-    if (isNil(component) || isEmpty(component)) {
+    if (component == null || isEmpty(component)) {
         return null;
     }
 
@@ -91,7 +83,7 @@ export const renderTempDashComponent = (
     key: string
 ) => {
     // Nothing to render.
-    if (isNil(component) || isEmpty(component)) {
+    if (component == null || isEmpty(component)) {
         return null;
     }
 

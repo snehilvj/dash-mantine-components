@@ -1,5 +1,4 @@
 import isAbsoluteUrl from 'is-absolute-url';
-import { isNil } from 'ramda';
 import { MouseEvent } from 'react';
 
 export type TargetProps = '_blank' | '_self';
@@ -45,7 +44,7 @@ export const onClick = (
         return;
     }
 
-    if (target !== '_self' && !isNil(target)) {
+    if (target !== '_self' && target != null) {
         return;
     }
 
