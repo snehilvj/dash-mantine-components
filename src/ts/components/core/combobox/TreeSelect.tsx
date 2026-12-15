@@ -112,7 +112,7 @@ const valuesEqual = (a: unknown, b: unknown) =>
         ? a.length === b.length && a.every((value, index) => value === b[index])
         : a === b;
 
-const treeDataEqual = (a: unknown, b: unknown) => {
+const treeDataEqual = (a: unknown, b: unknown): boolean => {
     if (a === b) {
         return true;
     }
