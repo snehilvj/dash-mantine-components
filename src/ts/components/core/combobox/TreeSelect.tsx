@@ -99,9 +99,12 @@ interface Props
     renderPill?: any;
 }
 
-const isValidValue = (mode: Props['mode'], value: unknown) =>
+const isValidValue = (
+    mode: Props['mode'],
+    value: unknown
+): value is string | string[] | null =>
     mode === 'single'
-        ? value == null || typeof value === 'string'
+        ? value === null || typeof value === 'string'
         : Array.isArray(value) &&
           value.every((item) => typeof item === 'string');
 
