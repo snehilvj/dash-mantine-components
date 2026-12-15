@@ -428,7 +428,7 @@ def test_007nc_notification_new_layout_cleanup(dash_duo):
 
     def stored_components():
         return dash_duo.driver.execute_script(
-            "return Object.keys(dash_stores[0].getState().layout.__dmc_notifications || {})"
+            "return Object.keys((dash_stores[0].getState().layout.__dmc_notifications || {})['notify-container'] || {})"
         )
 
     dash_duo.start_server(app)
@@ -455,5 +455,51 @@ def test_007nc_notification_new_layout_cleanup(dash_duo):
     # and so does one closed by hand
     dash_duo.find_element(".mantine-Notification-closeButton").click()
     until(lambda: stored_components() == [], timeout=5)
+
+    assert dash_duo.get_logs() == []
+
+
+def test_008nc_multiple_containers_same_notification_id(dash_duo):
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        children=[
+            dmc.NotificationContainer(id="container-a", position="top-right"),
+            dmc.NotificationContainer(id="container-b", position="bottom-right"),
+            dmc.Button("Show Both", id="show-both"),
+            dmc.Button("Hide A", id="hide-a"),
+        ],
+    )
+
+    @callback(
+        Output("container-a", "sendNotifications"),
+        Output("container-b", "sendNotifications"),
+        Input("show-both", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def show_both(_):
+        return (
+            [dict(id="shared-id", action="show", message=html.Span("From A", id="msg-a"), autoClose=False)],
+            [dict(id="shared-id", action="show", message=html.Span("From B", id="msg-b"), autoClose=False)],
+        )
+
+    @callback(
+        Output("container-a", "hideNotifications"),
+        Input("hide-a", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def hide_a(_):
+        return ["shared-id"]
+
+    dash_duo.start_server(app)
+
+    dash_duo.wait_for_text_to_equal("#show-both", "Show Both")
+    dash_duo.find_element("#show-both").click()
+    dash_duo.wait_for_text_to_equal("#msg-a", "From A")
+    dash_duo.wait_for_text_to_equal("#msg-b", "From B")
+
+    dash_duo.find_element("#hide-a").click()
+    until(lambda: len(dash_duo.find_elements("#msg-a")) == 0, timeout=5)
+    assert dash_duo.find_element("#msg-b").text == "From B"
 
     assert dash_duo.get_logs() == []

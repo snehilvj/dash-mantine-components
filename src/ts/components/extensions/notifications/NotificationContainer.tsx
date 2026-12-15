@@ -152,6 +152,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const NOTIFICATIONS_PATH = '__dmc_notifications';
 const COMPONENT_PROPS = ['message', 'icon', 'title'];
 let autoKey = 0;
+let autoContainerKey = 0;
 
 /** NotificationContainer */
 const NotificationContainer = (props: Props) => {
@@ -165,10 +166,22 @@ const NotificationContainer = (props: Props) => {
         ...others
     } = props;
     const [container] = useState(createContainerNotifications);
+    const [instanceKey] = useState(() => `container-${autoContainerKey++}`);
     const { api, store } = container;
     const containerId = props.id == null ? undefined : stringifyId(props.id);
+    const containerPath = containerId ?? instanceKey;
 
     useEffect(() => {
+        if (containerId !== undefined) {
+            for (const existingId of Array.from(mountedContainers.values())) {
+                if (existingId === containerId) {
+                    console.warn(
+                        `NotificationContainer: id "${containerId}" is already registered by another mounted NotificationContainer.`
+                    );
+                    break;
+                }
+            }
+        }
         mountedContainers.set(container, containerId);
         return () => {
             mountedContainers.delete(container);
@@ -223,7 +236,7 @@ const NotificationContainer = (props: Props) => {
                 if (rendered.hasOwnProperty(prop)) {
                     rendered[prop] = renderTempDashComponent(
                         rendered[prop],
-                        [NOTIFICATIONS_PATH],
+                        [NOTIFICATIONS_PATH, containerPath],
                         `${layoutKey}:${prop}`
                     );
                 }
