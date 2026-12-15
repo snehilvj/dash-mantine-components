@@ -30,7 +30,8 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Spoiler = ({
     setProps,
     loading_state,
-    expanded = false,
+    expanded,
+    defaultExpanded = false,
     children,
     ...others
 }: Props) => {
@@ -41,7 +42,7 @@ const Spoiler = ({
     return (
         <MantineSpoiler
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            expanded={expanded}
+            expanded={expanded ?? defaultExpanded}
             onExpandedChange={onExpandedChange}
             {...others}
         >
