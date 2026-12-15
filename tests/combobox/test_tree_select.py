@@ -412,11 +412,7 @@ def test_006c_tree_select_large_equivalent_data_update(dash_duo):
         prevent_initial_call=True,
     )
     def update_data(n_clicks):
-        copy = [
-            {**group, "children": [node.copy() for node in group["children"]]}
-            for group in large_data
-        ]
-        return copy, n_clicks
+        return large_data, n_clicks
 
     dash_duo.start_server(app)
     dash_duo.wait_for_element("#tree-select")

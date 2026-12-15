@@ -113,53 +113,37 @@ const valuesEqual = (a: unknown, b: unknown) =>
         : a === b;
 
 const treeDataEqual = (a: unknown, b: unknown) => {
-    const pending: [unknown, unknown][] = [[a, b]];
-
-    while (pending.length > 0) {
-        const [left, right] = pending.pop();
-        if (left === right) {
-            continue;
-        }
-        if (
-            left == null ||
-            right == null ||
-            typeof left !== 'object' ||
-            typeof right !== 'object'
-        ) {
-            return false;
-        }
-
-        if (Array.isArray(left) || Array.isArray(right)) {
-            if (
-                !Array.isArray(left) ||
-                !Array.isArray(right) ||
-                left.length !== right.length
-            ) {
-                return false;
-            }
-            for (let index = 0; index < left.length; index++) {
-                pending.push([left[index], right[index]]);
-            }
-            continue;
-        }
-
-        const leftObject = left as Record<string, unknown>;
-        const rightObject = right as Record<string, unknown>;
-        const leftKeys = Object.keys(leftObject);
-        const rightKeys = Object.keys(rightObject);
-        if (leftKeys.length !== rightKeys.length) {
-            return false;
-        }
-
-        for (const key of leftKeys) {
-            if (!Object.prototype.hasOwnProperty.call(rightObject, key)) {
-                return false;
-            }
-            pending.push([leftObject[key], rightObject[key]]);
-        }
+    if (a === b) {
+        return true;
+    }
+    if (
+        a == null ||
+        b == null ||
+        typeof a !== 'object' ||
+        typeof b !== 'object'
+    ) {
+        return false;
+    }
+    if (Array.isArray(a) || Array.isArray(b)) {
+        return (
+            Array.isArray(a) &&
+            Array.isArray(b) &&
+            a.length === b.length &&
+            a.every((value, index) => treeDataEqual(value, b[index]))
+        );
     }
 
-    return true;
+    const left = a as Record<string, unknown>;
+    const right = b as Record<string, unknown>;
+    const keys = Object.keys(left);
+    return (
+        keys.length === Object.keys(right).length &&
+        keys.every(
+            (key) =>
+                Object.prototype.hasOwnProperty.call(right, key) &&
+                treeDataEqual(left[key], right[key])
+        )
+    );
 };
 
 /** Select values from a tree with single, multiple, or cascading checkbox selection. */
