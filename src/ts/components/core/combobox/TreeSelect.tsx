@@ -15,7 +15,6 @@ import { DashBaseProps, DebounceProps, PersistenceProps } from 'props/dash';
 import { __BaseInputProps, ClearSectionMode } from 'props/input';
 import { ScrollAreaProps } from 'props/scrollarea';
 import { StylesApiProps } from 'props/styles';
-import { equals } from 'ramda';
 import React, { useRef, useState } from 'react';
 import { filterTreeSelected } from '../../../utils/combobox';
 import { getLoadingState, setPersistence } from '../../../utils/dash3';
@@ -113,6 +112,56 @@ const valuesEqual = (a: unknown, b: unknown) =>
         ? a.length === b.length && a.every((value, index) => value === b[index])
         : a === b;
 
+const treeDataEqual = (a: unknown, b: unknown) => {
+    const pending: [unknown, unknown][] = [[a, b]];
+
+    while (pending.length > 0) {
+        const [left, right] = pending.pop();
+        if (left === right) {
+            continue;
+        }
+        if (
+            left == null ||
+            right == null ||
+            typeof left !== 'object' ||
+            typeof right !== 'object'
+        ) {
+            return false;
+        }
+
+        if (Array.isArray(left) || Array.isArray(right)) {
+            if (
+                !Array.isArray(left) ||
+                !Array.isArray(right) ||
+                left.length !== right.length
+            ) {
+                return false;
+            }
+            for (let index = 0; index < left.length; index++) {
+                pending.push([left[index], right[index]]);
+            }
+            continue;
+        }
+
+        const leftObject = left as Record<string, unknown>;
+        const rightObject = right as Record<string, unknown>;
+        const leftKeys = Object.keys(leftObject);
+        const rightKeys = Object.keys(rightObject);
+        if (leftKeys.length !== rightKeys.length) {
+            return false;
+        }
+
+        for (const key of leftKeys) {
+            if (!Object.prototype.hasOwnProperty.call(rightObject, key)) {
+                return false;
+            }
+            pending.push([leftObject[key], rightObject[key]]);
+        }
+    }
+
+    return true;
+};
+
 /** Select values from a tree with single, multiple, or cascading checkbox selection. */
 const TreeSelect = ({
     setProps,
@@ -185,7 +234,7 @@ const TreeSelect = ({
     // `children` keys, so only react to actual changes.
     const prevData = useRef(data);
     useDidUpdate(() => {
-        if (equals(prevData.current, data)) {
+        if (treeDataEqual(prevData.current, data)) {
             return;
         }
         prevData.current = data;

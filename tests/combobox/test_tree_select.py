@@ -1,4 +1,5 @@
 import json
+from time import monotonic
 
 import pytest
 from dash import Dash, Input, Output, State, _dash_renderer
@@ -376,6 +377,57 @@ def test_006b_tree_select_data_change_during_debounce(dash_duo):
     option(dash_duo, "apple").click()
     dash_duo.find_element("#add-node").click()
     dash_duo.wait_for_text_to_equal("#out", '"apple"')
+
+    assert dash_duo.get_logs() == []
+
+
+def test_006c_tree_select_large_equivalent_data_update(dash_duo):
+    large_data = [
+        {
+            "label": f"Group {group}",
+            "value": f"group-{group}",
+            "children": [
+                {
+                    "label": f"Node {group}-{node}",
+                    "value": f"node-{group}-{node}",
+                }
+                for node in range(500)
+            ],
+        }
+        for group in range(20)
+    ]
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.Button("Update data", id="update-data"),
+            dmc.TreeSelect(id="tree-select", data=large_data),
+            dmc.Box(id="update-count"),
+        ]
+    )
+
+    @app.callback(
+        Output("tree-select", "data"),
+        Output("update-count", "children"),
+        Input("update-data", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def update_data(n_clicks):
+        copy = [
+            {**group, "children": [node.copy() for node in group["children"]]}
+            for group in large_data
+        ]
+        return copy, n_clicks
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_element("#tree-select")
+
+    for update in range(1, 4):
+        started = monotonic()
+        dash_duo.find_element("#update-data").click()
+        dash_duo.wait_for_text_to_equal(
+            "#update-count", str(update), timeout=10
+        )
+        assert monotonic() - started < 10
 
     assert dash_duo.get_logs() == []
 
