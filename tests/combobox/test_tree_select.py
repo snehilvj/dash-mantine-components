@@ -165,6 +165,45 @@ def test_004ts_tree_select_update_data_and_value(dash_duo):
     assert dash_duo.get_logs() == []
 
 
+def test_004a_tree_select_update_mode_and_value(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.Button("Update", id="update"),
+            dmc.TreeSelect(
+                id="tree-select", data=data, mode="single", value="apple"
+            ),
+            dmc.Box(id="out"),
+        ]
+    )
+
+    @app.callback(
+        Output("tree-select", "mode"),
+        Output("tree-select", "value"),
+        Input("update", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def update_tree_select(n_clicks):
+        if n_clicks == 1:
+            return "multiple", ["apple"]
+        return "single", "carrot"
+
+    @app.callback(Output("out", "children"), Input("tree-select", "value"))
+    def update(value):
+        return json.dumps(value)
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_text_to_equal("#out", '"apple"')
+
+    dash_duo.find_element("#update").click()
+    dash_duo.wait_for_text_to_equal("#out", '["apple"]')
+
+    dash_duo.find_element("#update").click()
+    dash_duo.wait_for_text_to_equal("#out", '"carrot"')
+
+    assert dash_duo.get_logs() == []
+
+
 # values that are not in the new data are removed, in a single callback trigger
 def test_005ts_tree_select_data_filters_value(dash_duo):
     app = Dash(__name__)
