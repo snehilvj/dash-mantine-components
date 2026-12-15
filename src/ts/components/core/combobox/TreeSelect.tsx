@@ -101,9 +101,14 @@ interface Props
 
 const isValidValue = (mode: Props['mode'], value: unknown) =>
     mode === 'single'
-        ? typeof value === 'string'
+        ? value == null || typeof value === 'string'
         : Array.isArray(value) &&
           value.every((item) => typeof item === 'string');
+
+const valuesEqual = (a: unknown, b: unknown) =>
+    Array.isArray(a) && Array.isArray(b)
+        ? a.length === b.length && a.every((value, index) => value === b[index])
+        : a === b;
 
 /** Select values from a tree with single, multiple, or cascading checkbox selection. */
 const TreeSelect = ({
@@ -123,7 +128,12 @@ const TreeSelect = ({
     maxDisplayedValuesContent,
     ...others
 }: Props) => {
-    if (value != null && !isValidValue(mode, value)) {
+    const previousMode = useRef(mode);
+    if (
+        value != null &&
+        !isValidValue(mode, value) &&
+        previousMode.current === mode
+    ) {
         throw new Error(
             'TreeSelect: `value` must be a string or null in single mode, or a list of strings in multiple and checkbox modes'
         );
@@ -140,15 +150,17 @@ const TreeSelect = ({
     const [debounced] = useDebouncedValue(selected, debounceValue);
 
     useDidUpdate(() => {
-        if (typeof debounce === 'number' || debounce === false) {
-            setProps({ value: debounced });
-        }
+        if (isValidValue(mode, debounced)) {
+            if (typeof debounce === 'number' || debounce === false) {
+                setProps({ value: debounced });
+            }
 
-        // Publish pill removal and clearing even when the input is not focused
-        if (!focused && debounce === true) {
-            setProps({ value: debounced });
+            // Publish pill removal and clearing even when the input is not focused
+            if (!focused && debounce === true) {
+                setProps({ value: debounced });
+            }
         }
-    }, [debounced]);
+    }, [debounced, mode]);
 
     const handleKeyDown = (ev: React.KeyboardEvent) => {
         if (ev.key === 'Enter') {
@@ -175,18 +187,48 @@ const TreeSelect = ({
         }
         prevData.current = data;
         const newOptions = Array.isArray(data) ? data : [];
-        const newSelected = filterTreeSelected(newOptions, value) ?? emptyValue;
+        const currentValue = value ?? emptyValue;
+        const sourceValue =
+            isValidValue(mode, selected) &&
+            valuesEqual(currentValue, debounced)
+                ? selected
+                : isValidValue(mode, currentValue)
+                  ? currentValue
+                  : emptyValue;
+        const newSelected =
+            filterTreeSelected(newOptions, sourceValue) ?? emptyValue;
 
         setOptions(newOptions);
-        setSelected(newSelected);
-        setProps({ value: newSelected });
+        if (!valuesEqual(selected, newSelected)) {
+            setSelected(newSelected);
+        }
+        if (!valuesEqual(sourceValue, newSelected)) {
+            setProps({ value: newSelected });
+        }
     }, [data]);
 
     useDidUpdate(() => {
-        if (value !== debounced) {
+        if (previousMode.current !== mode) {
+            previousMode.current = mode;
+
+            const nextSelected =
+                isValidValue(mode, selected)
+                    ? selected
+                    : isValidValue(mode, value)
+                      ? value
+                      : emptyValue;
+
+            setSelected(nextSelected);
+            if (!valuesEqual(value, nextSelected)) {
+                setProps({ value: nextSelected });
+            }
+            return;
+        }
+
+        if (!valuesEqual(value, debounced)) {
             setSelected(value ?? emptyValue);
         }
-    }, [value]);
+    }, [mode, value]);
 
     // Only apply searchValue changes made by Dash callbacks, not echoes of our
     // own updates, which could arrive after the user has typed further.

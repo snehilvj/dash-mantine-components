@@ -294,6 +294,92 @@ def test_006ts_tree_select_debounce(dash_duo):
     assert dash_duo.get_logs() == []
 
 
+def test_006a_tree_select_mode_change_during_debounce(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        dmc.Stack(
+            [
+                dmc.Button("Change mode", id="change-mode"),
+                dmc.TreeSelect(
+                    id="tree-select",
+                    data=data,
+                    defaultExpandAll=True,
+                    debounce=2000,
+                ),
+                dmc.Box(id="out"),
+            ]
+        )
+    )
+
+    @app.callback(
+        Output("tree-select", "mode"),
+        Input("change-mode", "n_clicks"),
+    )
+    def change_mode(n_clicks):
+        return "multiple" if n_clicks and n_clicks % 2 else "single"
+
+    @app.callback(Output("out", "children"), Input("tree-select", "value"))
+    def update(value):
+        return json.dumps(value)
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_text_to_equal("#out", "null")
+
+    open_dropdown(dash_duo)
+    option(dash_duo, "apple").click()
+    dash_duo.find_element("#change-mode").click()
+    dash_duo.wait_for_text_to_equal("#out", "[]")
+
+    # The pending single-mode value must not be published after the debounce delay.
+    with pytest.raises(TimeoutException):
+        dash_duo.wait_for_text_to_equal("#out", '"apple"', timeout=3)
+
+    dash_duo.find_element("#change-mode").click()
+    dash_duo.wait_for_text_to_equal("#out", "null")
+
+    assert dash_duo.get_logs() == []
+
+
+def test_006b_tree_select_data_change_during_debounce(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        dmc.Stack(
+            [
+                dmc.Button("Add node", id="add-node"),
+                dmc.TreeSelect(
+                    id="tree-select",
+                    data=data,
+                    defaultExpandAll=True,
+                    debounce=2000,
+                ),
+                dmc.Box(id="out"),
+            ]
+        )
+    )
+
+    @app.callback(
+        Output("tree-select", "data"),
+        Input("add-node", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def add_node(_):
+        return data + [{"label": "Grains", "value": "grains"}]
+
+    @app.callback(Output("out", "children"), Input("tree-select", "value"))
+    def update(value):
+        return json.dumps(value)
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_text_to_equal("#out", "null")
+
+    open_dropdown(dash_duo)
+    option(dash_duo, "apple").click()
+    dash_duo.find_element("#add-node").click()
+    dash_duo.wait_for_text_to_equal("#out", '"apple"')
+
+    assert dash_duo.get_logs() == []
+
+
 def test_007ts_tree_select_n_submit_n_blur(dash_duo):
     app = Dash(__name__)
     app.layout = dmc.MantineProvider(
