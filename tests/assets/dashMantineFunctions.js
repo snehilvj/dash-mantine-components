@@ -186,6 +186,22 @@ dmcfuncs.treeSelectStartsWith = function (query, node) {
 };
 
 dmcfuncs.treeSelectOverflow = (count) => `+${count} hidden`;
+
+dmcfuncs.treeSelectEffectNode = function ({ node }) {
+    function EffectNode() {
+        React.useEffect(() => {
+            window.treeSelectEffects[node.value] = true;
+            return () => {
+                window.treeSelectEffects[node.value] = false;
+            };
+        }, []);
+        return React.createElement('span', null, node.label);
+    }
+
+    return React.createElement(EffectNode);
+};
+window.treeSelectEffects = {};
+
 dmcfuncs.timeMask = () => [
     /[0-2]/,
     /\d/,

@@ -18,7 +18,7 @@ import { StylesApiProps } from 'props/styles';
 import React, { useRef, useState } from 'react';
 import { filterTreeSelected } from '../../../utils/combobox';
 import { getLoadingState, setPersistence } from '../../../utils/dash3';
-import { parseFuncProps, resolveProp } from '../../../utils/prop-functions';
+import { parseFuncProps } from '../../../utils/prop-functions';
 
 interface Props
     extends
@@ -64,7 +64,7 @@ interface Props
     /** Maximum number of displayed pills before an overflow indicator is shown. */
     maxDisplayedValues?: number;
     /** Content displayed in the overflow indicator. Can be a component, or a function `(overflowCount) => ReactNode`, see https://www.dash-mantine-components.com/functions-as-props */
-    maxDisplayedValuesContent?: any;
+    maxDisplayedValuesContent?: React.ReactNode;
     /** Displays tree connection lines, `true` by default. */
     withLines?: boolean;
     /** Props passed down to the hidden input. */
@@ -161,7 +161,7 @@ const TreeSelect = ({
     value,
     searchValue,
     clearSearchOnFocus = false,
-    maxDisplayedValuesContent,
+    comboboxProps,
     ...others
 }: Props) => {
     const previousMode = useRef(mode);
@@ -287,9 +287,10 @@ const TreeSelect = ({
                     getLoadingState(loading_state) || undefined
                 }
                 {...parseFuncProps('TreeSelect', others)}
-                maxDisplayedValuesContent={resolveProp(
-                    maxDisplayedValuesContent
-                )}
+                comboboxProps={{
+                    keepMountedMode: 'display-none',
+                    ...comboboxProps,
+                }}
                 mode={mode}
                 data={options}
                 // Guards against a stale value shape when `mode` changes

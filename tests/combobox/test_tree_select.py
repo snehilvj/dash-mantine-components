@@ -6,6 +6,7 @@ from dash import Dash, Input, Output, State, _dash_renderer
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.action_chains import ActionChains
 from selenium.webdriver.common.keys import Keys
+from selenium.webdriver.support.ui import WebDriverWait
 
 import dash_mantine_components as dmc
 
@@ -635,6 +636,93 @@ def test_011ts_tree_select_function_props(dash_duo):
     nodes = [el.text for el in dash_duo.find_elements(".custom-tree-node")]
     assert nodes == ["🌳 Fruit", "🌳 Banana"]
 
+    assert dash_duo.get_logs() == []
+
+
+def test_011a_tree_select_overflow_component(dash_duo):
+    app = Dash(__name__)
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.Button("Update", id="update-overflow"),
+            dmc.TreeSelect(
+                id="component-overflow",
+                data=data,
+                mode="multiple",
+                value=["apple", "banana", "carrot"],
+                maxDisplayedValues=1,
+                maxDisplayedValuesContent=dmc.Text("More items", id="overflow-content"),
+            ),
+            dmc.TreeSelect(
+                data=data,
+                mode="multiple",
+                value=["apple", "banana"],
+                maxDisplayedValues=1,
+                maxDisplayedValuesContent="More text",
+            ),
+        ]
+    )
+
+    @app.callback(
+        Output("component-overflow", "maxDisplayedValuesContent"),
+        Input("update-overflow", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def update_overflow(_):
+        return dmc.Text("Updated items", id="overflow-content")
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_text_to_equal("#overflow-content", "More items")
+    dash_duo.wait_for_contains_text("body", "More text")
+    dash_duo.find_element("#update-overflow").click()
+    dash_duo.wait_for_text_to_equal("#overflow-content", "Updated items")
+    assert dash_duo.get_logs() == []
+
+
+def test_011b_tree_select_keep_mounted_modes(dash_duo):
+    app = Dash(__name__, assets_folder="../assets")
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.TreeSelect(
+                id="default-mode",
+                data=[{"label": "Default", "value": "default"}],
+                renderNode={"function": "treeSelectEffectNode"},
+                comboboxProps={
+                    "keepMounted": True,
+                    "transitionProps": {"duration": 0},
+                },
+            ),
+            dmc.TreeSelect(
+                id="activity-mode",
+                data=[{"label": "Activity", "value": "activity"}],
+                renderNode={"function": "treeSelectEffectNode"},
+                comboboxProps={
+                    "keepMounted": True,
+                    "keepMountedMode": "activity",
+                    "transitionProps": {"duration": 0},
+                },
+            ),
+        ]
+    )
+    dash_duo.start_server(app)
+
+    def effect_state(name, expected):
+        return lambda driver: driver.execute_script(
+            "return window.treeSelectEffects[arguments[0]]", name
+        ) is expected
+
+    wait = WebDriverWait(dash_duo.driver, 10)
+    wait.until(effect_state("default", True))
+    assert dash_duo.driver.execute_script(
+        "return window.treeSelectEffects.activity"
+    ) is None
+
+    dash_duo.find_element("#activity-mode").click()
+    wait.until(effect_state("activity", True))
+    dash_duo.find_element("#activity-mode").send_keys(Keys.ESCAPE)
+    wait.until(effect_state("activity", False))
+    assert dash_duo.driver.execute_script(
+        "return window.treeSelectEffects.default"
+    ) is True
     assert dash_duo.get_logs() == []
 
 
