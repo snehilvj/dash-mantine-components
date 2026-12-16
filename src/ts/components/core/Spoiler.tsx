@@ -12,7 +12,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     showLabel: React.ReactNode;
     /** Content displayed in the toggle button when content is expanded (to collapse) */
     hideLabel: React.ReactNode;
-    /** Initial expanded state in uncontrolled mode. If `true`, content starts expanded. If `false`, content starts collapsed default false */
+    /** Deprecated: has no effect, use `expanded` instead. Spoiler is a controlled component, so `expanded` sets the initial state */
     defaultExpanded?: boolean;
     /** Controlled expanded state value */
     expanded?: boolean;
@@ -30,8 +30,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Spoiler = ({
     setProps,
     loading_state,
-    expanded,
-    defaultExpanded = false,
+    expanded = false,
     children,
     ...others
 }: Props) => {
@@ -42,7 +41,7 @@ const Spoiler = ({
     return (
         <MantineSpoiler
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            expanded={expanded ?? defaultExpanded}
+            expanded={expanded}
             onExpandedChange={onExpandedChange}
             {...others}
         >
