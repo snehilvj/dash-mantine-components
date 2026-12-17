@@ -12,7 +12,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     showLabel: React.ReactNode;
     /** Content displayed in the toggle button when content is expanded (to collapse) */
     hideLabel: React.ReactNode;
-    /** Deprecated: has no effect, use `expanded` instead. Spoiler is a controlled component, so `expanded` sets the initial state */
+    /** Deprecated. Use `expanded` instead.*/
     defaultExpanded?: boolean;
     /** Controlled expanded state value */
     expanded?: boolean;
