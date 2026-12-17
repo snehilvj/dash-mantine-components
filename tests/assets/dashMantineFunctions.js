@@ -163,6 +163,45 @@ dmcfuncs.renderYouTubeThumb = function () {
     );
 };
 
+
+// TreeSelect function props
+dmcfuncs.treeSelectNode = function ({ node }) {
+    return React.createElement(
+        'span',
+        { className: 'custom-tree-node' },
+        '🌳 ' + node.label
+    );
+};
+
+dmcfuncs.treeSelectPill = function ({ node }) {
+    return React.createElement(
+        'span',
+        { className: 'custom-tree-pill' },
+        '✔ ' + node.label
+    );
+};
+
+dmcfuncs.treeSelectStartsWith = function (query, node) {
+    return String(node.label).toLowerCase().startsWith(query.toLowerCase());
+};
+
+dmcfuncs.treeSelectOverflow = (count) => `+${count} hidden`;
+
+dmcfuncs.treeSelectEffectNode = function ({ node }) {
+    function EffectNode() {
+        React.useEffect(() => {
+            window.treeSelectEffects[node.value] = true;
+            return () => {
+                window.treeSelectEffects[node.value] = false;
+            };
+        }, []);
+        return React.createElement('span', null, node.label);
+    }
+
+    return React.createElement(EffectNode);
+};
+window.treeSelectEffects = {};
+
 dmcfuncs.timeMask = () => [
     /[0-2]/,
     /\d/,

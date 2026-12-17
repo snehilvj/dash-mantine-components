@@ -98,6 +98,9 @@ def list_of_strings_prop(*_):
 def dict_prop(*_):
     return "typing.Dict[str, typing.Any]"
 
+def node_or_function_prop(*_):
+    return "typing.Union[ComponentType, typing.Dict[str, typing.Any]]"
+
 def list_of_dicts_prop(*_):
     return "typing.Sequence[typing.Dict[str, typing.Any]]"
 
@@ -260,6 +263,10 @@ custom_props = {
     },
     "TagsInput": {
         "data": combobox_data_prop,
+        **default_types,
+    },
+    "TreeSelect": {
+        "maxDisplayedValuesContent": node_or_function_prop,
         **default_types,
     },
     "Highlight": {
