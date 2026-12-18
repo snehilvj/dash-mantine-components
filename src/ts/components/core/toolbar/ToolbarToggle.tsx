@@ -8,7 +8,7 @@ import { getLoadingState } from '../../../utils/dash3';
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Toggle content, usually an icon */
     children?: React.ReactNode;
-    /** If set, the toggle is displayed in active state */
+    /** If set, the toggle is displayed in active state. A standalone `ToolbarToggle` does not flip this by itself; use a callback from `n_clicks` to `active` to get toggle behavior, or use `ToolbarToggleGroup` for managed selection. */
     active?: boolean;
     /** If set, the toggle is disabled */
     disabled?: boolean;
