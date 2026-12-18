@@ -52,4 +52,13 @@ def test_001jv_json_viewer(dash_duo):
     assert len(dash_duo.find_elements(".mantine-JsonViewer-type")) > 0
     assert len(dash_duo.find_elements(".mantine-JsonViewer-controls")) == 1
 
+    # clicking a value fires onValueSelect, which sets selectedPath/selectedValue
+    dash_duo.wait_for_text_to_equal("#out", "none")
+    values = dash_duo.find_elements(".mantine-JsonViewer-value")
+    name_value = next(v for v in values if "dmc" in v.text)
+    name_value.click()
+
+    # selectedPath for the "name" value is the list ["name"]
+    dash_duo.wait_for_text_to_equal("#out", "name")
+
     assert dash_duo.get_logs() == []
