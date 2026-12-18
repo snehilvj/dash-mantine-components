@@ -1,3 +1,5 @@
+import re
+
 import dash_mantine_components as dmc
 from dash import Dash, _dash_renderer
 
@@ -40,7 +42,38 @@ def test_001ol_overflow_list(dash_duo):
     assert dash_duo.get_logs() == []
 
 
-def test_002ol_overflow_list_custom_render(dash_duo):
+def test_002ol_overflow_list_width_based(dash_duo):
+    # No maxVisibleItems: the collapse is driven purely by width measurement.
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.OverflowList(
+                id="ol",
+                data=ITEMS,
+                w=150,
+            ),
+        ]
+    )
+
+    dash_duo.start_server(app)
+    dash_duo.wait_for_element(".mantine-OverflowList-root")
+
+    root = dash_duo.find_element("#ol")
+    text = root.text
+
+    # the first item fits and is visible
+    assert "Item 0" in text
+
+    # the container is too narrow for all 10 items, so later items are hidden
+    # and collapsed into a "+N" indicator (default collapseFrom="end")
+    assert "Item 9" not in text
+    assert re.search(r"\+\d+", text), f"no overflow indicator in {text!r}"
+
+    assert dash_duo.get_logs() == []
+
+
+def test_003ol_overflow_list_custom_render(dash_duo):
     app = Dash(__name__)
 
     app.layout = dmc.MantineProvider(
