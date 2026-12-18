@@ -14,7 +14,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     rootName?: string | false;
     /** Number of levels to expand by default, `1` by default */
     defaultExpandDepth?: number;
-    /** Expanded node paths. Updated as the user expands and collapses nodes. */
+    /** Expanded node paths, updated as the user expands and collapses nodes. Each path is a single string with its segments joined by a NUL character (`"\0"`), e.g. `"meta\u0000stars"`. Note this differs from `selectedPath`, which is a list of segments. */
     expandedPaths?: string[];
     /** Max number of items to show before truncation, `100` by default */
     maxDisplayLength?: number;
@@ -54,7 +54,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     collapseAllLabel?: string;
     /** Show expand all / collapse all controls, `False` by default */
     withControls?: boolean;
-    /** Map of JSON paths to highlight type (`'added'` or `'removed'`) */
+    /** Map of JSON paths to highlight type (`'added'` or `'removed'`). Keys are path segments joined by a NUL character (`"\0"`), not dots, e.g. `{"meta\u0000stars": "added"}` highlights `data["meta"]["stars"]`. */
     highlightItems?: Record<string, 'added' | 'removed'>;
     /** When `True`, all nodes are expanded and expand/collapse is disabled, `False` by default */
     allExpanded?: boolean;
@@ -62,7 +62,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withLineNumbers?: boolean;
     /** Show expand/collapse chevrons, `False` by default */
     withChevrons?: boolean;
-    /** (read-only) Path of the most recently selected value */
+    /** (read-only) Path of the most recently selected value, as a list of segments, e.g. `["meta", "stars"]`. Note this differs from `expandedPaths`, whose entries are NUL-joined strings. */
     selectedPath?: string[];
     /** (read-only) The most recently selected value */
     selectedValue?: any;
