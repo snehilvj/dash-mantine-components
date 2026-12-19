@@ -1,7 +1,9 @@
 import {
     Notifications,
+    createNotificationsStore,
     notifications,
-    notificationsStore,
+    type NotificationData,
+    type PromiseNotificationOptions,
 } from '@mantine/notifications';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
@@ -14,8 +16,32 @@ import {
 } from '../../../utils/dash3';
 import { MantineColor, MantineRadius } from '@mantine/core';
 
-// Define appNotificationHolder as a mutable object
-const appNotificationHolder: Record<string, any> = {};
+function createContainerNotifications() {
+    const store = createNotificationsStore();
+    return {
+        store,
+        api: {
+            show: (notification: NotificationData) =>
+                notifications.show(notification, store),
+            update: (notification: NotificationData) =>
+                notifications.update(notification, store),
+            hide: (id: string) => notifications.hide(id, store),
+            clean: () => notifications.clean(store),
+            cleanQueue: () => notifications.cleanQueue(store),
+            promise: <T,>(
+                promise: Promise<T>,
+                options: PromiseNotificationOptions<T>
+            ) => notifications.promise(promise, options, store),
+            updateState: (update: Parameters<typeof notifications.updateState>[1]) =>
+                notifications.updateState(store, update),
+        },
+    };
+}
+
+const mountedContainers = new Map<
+    ReturnType<typeof createContainerNotifications>,
+    string | undefined
+>();
 const allowedActions = ['show', 'update'] as const;
 const allowedPositions = [
     'top-left',
@@ -28,26 +54,27 @@ const allowedPositions = [
 export type Action = (typeof allowedActions)[number];
 export type Position = (typeof allowedPositions)[number];
 
-// Create a proxy for appNotifications
-export const appNotifications = new Proxy(appNotificationHolder, {
-    get(target, key) {
-        if (typeof key === 'symbol') {
-            return undefined; // Prevent errors when symbols are used
-        }
-        if (key === 'store') {
-            // Call the function when 'state' is accessed
-            return target[key]();
-        }
-        return target[key];
+export const appNotifications = {
+    get api() {
+        return mountedContainers.keys().next().value?.api;
     },
-    set(target, key, value) {
-        if (typeof key === 'symbol') {
-            return false; // Prevent errors when symbols are used
-        }
-        target[key] = value;
-        return true;
+    get store() {
+        return mountedContainers.keys().next().value?.store.getState();
     },
-});
+    forContainer(id: string | Record<string, unknown>) {
+        const key = stringifyId(id);
+        for (const [container, containerId] of Array.from(mountedContainers)) {
+            if (containerId === key) {
+                return {
+                    api: container.api,
+                    get store() {
+                        return container.store.getState();
+                    },
+                };
+            }
+        }
+    },
+};
 
 interface Notification extends BoxProps, StylesApiProps {
     /** Controls notification line or icon color, key of `theme.colors` or any valid CSS color, `theme.primaryColor` by default */
@@ -125,6 +152,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const NOTIFICATIONS_PATH = '__dmc_notifications';
 const COMPONENT_PROPS = ['message', 'icon', 'title'];
 let autoKey = 0;
+let autoContainerKey = 0;
 
 /** NotificationContainer */
 const NotificationContainer = (props: Props) => {
@@ -137,6 +165,28 @@ const NotificationContainer = (props: Props) => {
         cleanQueue,
         ...others
     } = props;
+    const [container] = useState(createContainerNotifications);
+    const [instanceKey] = useState(() => `container-${autoContainerKey++}`);
+    const { api, store } = container;
+    const containerId = props.id == null ? undefined : stringifyId(props.id);
+    const containerPath = containerId ?? instanceKey;
+
+    useEffect(() => {
+        if (containerId !== undefined) {
+            for (const existingId of Array.from(mountedContainers.values())) {
+                if (existingId === containerId) {
+                    console.warn(
+                        `NotificationContainer: id "${containerId}" is already registered by another mounted NotificationContainer.`
+                    );
+                    break;
+                }
+            }
+        }
+        mountedContainers.set(container, containerId);
+        return () => {
+            mountedContainers.delete(container);
+        };
+    }, [container, containerId]);
 
     useEffect(() => {
         // Note - the type checking can be removed when it's handled properly in Dash
@@ -186,16 +236,16 @@ const NotificationContainer = (props: Props) => {
                 if (rendered.hasOwnProperty(prop)) {
                     rendered[prop] = renderTempDashComponent(
                         rendered[prop],
-                        [NOTIFICATIONS_PATH],
+                        [NOTIFICATIONS_PATH, containerPath],
                         `${layoutKey}:${prop}`
                     );
                 }
             });
-            notifications[action || 'show'](rendered);
+            api[action || 'show'](rendered);
         });
 
         setProps({ sendNotifications: [] }); // Avoid duplicate processing
-    }, [sendNotifications]);
+    }, [api, sendNotifications]);
 
     useEffect(() => {
         if (hideNotifications === undefined || hideNotifications === null)
@@ -209,35 +259,30 @@ const NotificationContainer = (props: Props) => {
         }
 
         hideNotifications.forEach((id) => {
-            notifications.hide(stringifyId(id));
+            api.hide(stringifyId(id));
         });
 
         setProps({ hideNotifications: [] });
-    }, [hideNotifications]);
+    }, [api, hideNotifications]);
 
     useEffect(() => {
         if (cleanQueue) {
-            notifications.cleanQueue();
+            api.cleanQueue();
             setProps({ cleanQueue: false });
         }
-    }, [cleanQueue]);
+    }, [api, cleanQueue]);
 
     useEffect(() => {
         if (clean) {
-            notifications.clean();
+            api.clean();
             setProps({ clean: false });
         }
-    }, [clean]);
-
-    useEffect(() => {
-        appNotifications['api'] = notifications;
-        appNotifications['store'] = notificationsStore.getState;
-    }, []);
+    }, [api, clean]);
 
     return (
         <Notifications
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            store={notificationsStore}
+            store={store}
             {...others}
         />
     );
