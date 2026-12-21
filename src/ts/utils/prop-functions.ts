@@ -22,6 +22,12 @@ const funcPropsMap = {
     OverflowList: ['renderItem', 'renderOverflow', 'getItemKey'],
     Select: ['renderOption', 'filter'],
     MultiSelect: ['renderOption', 'filter', 'renderPill'],
+    TreeSelect: [
+        'filter',
+        'renderPill',
+        'renderNode',
+        'maxDisplayedValuesContent',
+    ],
     TagsInput: ['renderOption', 'filter', 'renderPill'],
     Autocomplete: ['renderOption', 'filter'],
     MiniCalendar: ['getDayProps'],
