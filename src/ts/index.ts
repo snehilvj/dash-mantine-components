@@ -204,6 +204,12 @@ import TabsPanel from './components/core/tabs/TabsPanel';
 import TabsTab from './components/core/tabs/TabsTab';
 import Timeline from './components/core/timeline/Timeline';
 import TimelineItem from './components/core/timeline/TimelineItem';
+import Toolbar from './components/core/toolbar/Toolbar';
+import ToolbarDivider from './components/core/toolbar/ToolbarDivider';
+import ToolbarGroup from './components/core/toolbar/ToolbarGroup';
+import ToolbarToggle from './components/core/toolbar/ToolbarToggle';
+import ToolbarToggleGroup from './components/core/toolbar/ToolbarToggleGroup';
+import ToolbarToggleItem from './components/core/toolbar/ToolbarToggleItem';
 import FloatingTooltip from './components/core/tooltip/FloatingTooltip';
 import Tooltip from './components/core/tooltip/Tooltip';
 import DateInput from './components/dates/DateInput';
@@ -431,6 +437,12 @@ export {
     TimelineItem,
     Title,
     Toggle,
+    Toolbar,
+    ToolbarDivider,
+    ToolbarGroup,
+    ToolbarToggle,
+    ToolbarToggleGroup,
+    ToolbarToggleItem,
     Tree,
     Tooltip,
     UnstyledButton,
