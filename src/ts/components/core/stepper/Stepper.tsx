@@ -8,7 +8,7 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import { omit } from 'ramda';
+import { omit } from '../../../utils/fp';
 import React from 'react';
 import {
     getChildLayout,

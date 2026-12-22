@@ -7,7 +7,7 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import { path } from 'ramda';
+import { path } from '../../../utils/fp';
 import React, { useEffect, useRef, useState } from 'react';
 import {
     setPersistence,

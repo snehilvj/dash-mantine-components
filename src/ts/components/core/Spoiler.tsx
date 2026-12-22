@@ -12,7 +12,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     showLabel: React.ReactNode;
     /** Content displayed in the toggle button when content is expanded (to collapse) */
     hideLabel: React.ReactNode;
-    /** Initial expanded state in uncontrolled mode. If `true`, content starts expanded. If `false`, content starts collapsed default false */
+    /** Deprecated. Use `expanded` instead.*/
     defaultExpanded?: boolean;
     /** Controlled expanded state value */
     expanded?: boolean;

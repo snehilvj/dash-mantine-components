@@ -4,11 +4,19 @@
 
 ### Changed
 - Removed the Dash 2 fallback code and the `dash-extensions-js` dependency. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
+- Removed the `ramda` dependency, replacing the few helpers DMC used with native JS. [PR 792](https://github.com/snehilvj/dash-mantine-components/pull/792) by @codelikepreety
+
+### Fixed
+- Fixed `Menu` and `SubMenu` getting stuck when `opened` was set (for example from a callback): the user could not close them and `opened` did not update. They now update `opened` when they open or close. [PR 803](https://github.com/snehilvj/dash-mantine-components/pull/803) by @codelikepreety
+
+### Deprecated
+- `Spoiler`'s `defaultExpanded` prop is deprecated and has no effect; use `expanded` to set the initial state. [#800](https://github.com/snehilvj/dash-mantine-components/issues/800) by @codelikepreety
 
 # 3.1.0
 
 ### New Components
 - Added `Toolbar` components. [PR 799](https://github.com/snehilvj/dash-mantine-components/pull/799) by @budescode
+- Added `OverflowList` component. [PR 787](https://github.com/snehilvj/dash-mantine-components/pull/787) by @budescode
 - Added `Lightbox` component. [PR 760](https://github.com/snehilvj/dash-mantine-components/pull/760) by @rudibroekhuizen
 - Added `RollingNumber` component. [PR 758](https://github.com/snehilvj/dash-mantine-components/pull/758) by @budescode
 - Added `Toggle` component. [PR 762](https://github.com/snehilvj/dash-mantine-components/pull/762) by @budescode

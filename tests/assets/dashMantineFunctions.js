@@ -170,3 +170,17 @@ dmcfuncs.timeMask = () => [
     /[0-5]/,
     /\d/,
 ];
+
+// OverflowList custom renderItem: render each item as a badge
+dmcfuncs.renderOverflowItem = function (item) {
+    return React.createElement(dmc.Badge, { className: "ol-item" }, item);
+};
+
+// OverflowList custom renderOverflow: render the hidden count as a badge
+dmcfuncs.renderOverflowBadge = function (items) {
+    return React.createElement(
+        dmc.Badge,
+        { className: "ol-overflow" },
+        `${items.length} hidden`
+    );
+};
