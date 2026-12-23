@@ -142,3 +142,37 @@ def test_003to_tour_controlled_start(dash_duo):
     dash_duo.wait_for_text_to_equal(".mantine-Tour-title", "Welcome")
 
     assert dash_duo.get_logs() == []
+
+
+def test_004to_tour_component_content(dash_duo):
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        [
+            _targets(),
+            dmc.Tour(
+                id="tour",
+                active=True,
+                steps=[
+                    {"target": "#target-a", "title": "Plain", "body": "Text"},
+                    {
+                        "target": "#target-b",
+                        "title": dmc.Text("Component title", id="comp-title"),
+                        "body": dmc.Badge("Component body", id="comp-body"),
+                    },
+                ],
+            ),
+        ]
+    )
+
+    dash_duo.start_server(app)
+
+    dash_duo.wait_for_text_to_equal(".mantine-Tour-title", "Plain")
+
+    # navigating to a step with Dash components as title and body renders them
+    dash_duo.find_elements(".mantine-Tour-navigationButton")[-1].click()
+    dash_duo.wait_for_text_to_equal("#comp-title", "Component title")
+    dash_duo.wait_for_text_to_equal(".mantine-Tour-stepCounter", "2 of 2")
+    assert dash_duo.find_element("#comp-body").text.lower() == "component body"
+
+    assert dash_duo.get_logs() == []

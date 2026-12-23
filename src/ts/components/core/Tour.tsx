@@ -7,11 +7,7 @@ import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React from 'react';
-import {
-    getContextPath,
-    getLoadingState,
-    newRenderDashComponent,
-} from '../../utils/dash3';
+import { getLoadingState } from '../../utils/dash3';
 
 interface TourStepData {
     /** CSS selector of the target element to highlight, e.g. `"#my-button"`. The selector is resolved when the step becomes active, so the element does not need to exist when the tour is rendered */
@@ -94,8 +90,6 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Tour = (props: Props) => {
     const { setProps, loading_state, steps, active, step, ...others } = props;
 
-    const componentPath = getContextPath();
-
     return (
         <MantineTour
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
@@ -114,21 +108,9 @@ const Tour = (props: Props) => {
                     spotlightPadding={item.spotlightPadding}
                     spotlightRadius={item.spotlightRadius}
                     withBeacon={item.withBeacon}
-                    title={newRenderDashComponent(item.title, index, [
-                        ...componentPath,
-                        'props',
-                        'steps',
-                        index,
-                        'title',
-                    ])}
+                    title={item.title}
                 >
-                    {newRenderDashComponent(item.body, index, [
-                        ...componentPath,
-                        'props',
-                        'steps',
-                        index,
-                        'body',
-                    ])}
+                    {item.body}
                 </MantineTour.Step>
             ))}
         </MantineTour>
