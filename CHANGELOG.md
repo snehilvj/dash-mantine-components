@@ -2,6 +2,9 @@
 
 # UNRELEASED
 
+### New Components
+- Added `Tour` component. [PR 805](https://github.com/snehilvj/dash-mantine-components/pull/805) by @budescode
+
 ### Changed
 - Removed the Dash 2 fallback code and the `dash-extensions-js` dependency. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
 - Removed the `ramda` dependency, replacing the few helpers DMC used with native JS. [PR 792](https://github.com/snehilvj/dash-mantine-components/pull/792) by @codelikepreety
