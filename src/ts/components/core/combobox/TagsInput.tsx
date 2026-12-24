@@ -1,5 +1,5 @@
 import {
-    ComboboxStringData,
+    ComboboxGenericData,
     TagsInput as MantineTagsInput,
 } from '@mantine/core';
 import { useDidUpdate } from '@mantine/hooks';
@@ -7,7 +7,7 @@ import { BoxProps } from 'props/box';
 import { ComboboxLikeProps } from 'props/combobox';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { __ClearButtonProps } from 'props/button';
-import { __BaseInputProps } from 'props/input';
+import { __BaseInputProps, ClearSectionMode } from 'props/input';
 import { ScrollAreaProps } from 'props/scrollarea';
 import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
@@ -23,7 +23,7 @@ interface Props
         DashBaseProps,
         PersistenceProps {
     /** Data displayed in the dropdown */
-    data?: ComboboxStringData;
+    data?: ComboboxGenericData;
     /** Controlled component value */
     value?: string[];
     /** Controlled search value */
@@ -46,6 +46,14 @@ interface Props
     scrollAreaProps?: ScrollAreaProps;
     /** Determines whether the value typed in by the user but not submitted should be accepted when the input is blurred, true by default */
     acceptValueOnBlur?: boolean;
+    /** If set, the dropdown opens when the input receives focus default `True` */
+    openOnFocus?: boolean;
+    /** If set, selected values can be reordered by dragging pills. Disabled when `disabled` or `readOnly` is set. @default false */
+    withPillsReorder?: boolean;
+    /** A function to render content of the pill.  See https://www.dash-mantine-components.com/functions-as-props */
+    renderPill?: any;
+    /** Determines how the clear button and rightSection are rendered default 'both' */
+    clearSectionMode?: ClearSectionMode;
 }
 
 /** TagsInput captures a list of values from user with free input and suggestions */
@@ -58,8 +66,12 @@ const TagsInput = ({
     data,
     searchValue,
     value,
+    comboboxProps,
     ...others
 }: Props) => {
+    if (value != null && !Array.isArray(value)) {
+        throw new Error('TagsInput: `value` must be a list');
+    }
     const [selected, setSelected] = useState(value ?? []);
     const [options, setOptions] = useState(data ?? []);
     const [searchVal, setSearchVal] = useState(searchValue);
@@ -95,6 +107,10 @@ const TagsInput = ({
             value={selected}
             searchValue={searchVal}
             onSearchChange={setSearchVal}
+            comboboxProps={{
+                keepMountedMode: 'display-none',
+                ...comboboxProps,
+            }}
         />
     );
 };

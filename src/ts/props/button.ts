@@ -3,7 +3,7 @@ import React from 'react';
 
 export interface __BaseButtonProps {
     /** Key of `theme.radius` or any valid CSS value to set border-radius. Numbers are converted to rem. `theme.defaultRadius` by default. */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Sets `disabled` and `data-disabled` attributes on the button element */
     disabled?: boolean;
     /** `X` icon `width` and `height`, `80%` by default */
@@ -12,6 +12,8 @@ export interface __BaseButtonProps {
     children?: React.ReactNode;
     /** Replaces default close icon. If set, `iconSize` prop is ignored. */
     icon?: React.ReactNode;
+    /** props passed down to `Button` component **/
+    ButtonProps?: object;
 }
 
 export interface __CloseButtonProps extends __BaseButtonProps {

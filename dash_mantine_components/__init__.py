@@ -12,7 +12,7 @@ from . import styles
 from ._imports_ import *
 from ._imports_ import __all__
 from .figure_templates import add_figure_templates
-from .theme import DEFAULT_THEME
+from .theme import DEFAULT_THEME, pre_render_color_scheme
 
 if not hasattr(_dash, "__plotly_dash") and not hasattr(_dash, "development"):
     print(
@@ -30,6 +30,7 @@ with open(_filepath) as f:
 
 package_name = package["name"].replace(" ", "_").replace("-", "_")
 __version__ = package["version"]
+mantine_version = package['dependencies']['@mantine/core']
 
 # Add async components here.
 async_resources = [
@@ -47,6 +48,12 @@ async_resources = [
     "CodeHighlightTabs",
     "InlineCodeHighlight",
     "RichTextEditor",
+    "Heatmap",
+    "FunnelChart",
+    "Schedule",
+    "Lightbox",
+    "Carousel",
+    "CarouselSlide"
 ]
 async_chunks = [f"async-{async_resource}" for async_resource in async_resources]
 
@@ -90,4 +97,9 @@ for _component in __all__:
     setattr(locals()[_component], "_js_dist", _js_dist)
     setattr(locals()[_component], "_css_dist", _css_dist)
 
-__all__ = __all__ + ["DEFAULT_THEME", "styles", "add_figure_templates"]
+__all__ = __all__ + [
+    "DEFAULT_THEME",
+    "styles",
+    "add_figure_templates",
+    "pre_render_color_scheme",
+]

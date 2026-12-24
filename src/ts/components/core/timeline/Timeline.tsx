@@ -7,13 +7,12 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import { omit, isEmpty } from 'ramda';
+import { omit } from '../../../utils/fp';
 import React from 'react';
 import {
     getLoadingState,
     getChildProps,
     newRenderDashComponents,
-    getContextPath,
 } from '../../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
@@ -24,7 +23,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Key of `theme.colors` or any valid CSS color to control active item colors, `theme.primaryColor` by default */
     color?: MantineColor;
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, numbers are converted to rem, `'xl'` by default */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Controls size of the bullet, `20` by default */
     bulletSize?: number | string;
     /** Controls how the content is positioned relative to the bullet, `'left'` by default */
@@ -40,7 +39,6 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 /** Timeline */
 const Timeline = (props: Props) => {
     const { setProps, loading_state, children, ...others } = props;
-    const componentPath = getContextPath();
 
     return (
         <MantineTimeline
@@ -51,10 +49,8 @@ const Timeline = (props: Props) => {
                 const childProps = getChildProps(child);
                 const renderedProps = newRenderDashComponents(
                     omit(['children'], childProps),
-                    ['title', 'bullet'],
-                    !isEmpty(componentPath)
-                        ? [...child?.props?.componentPath]
-                        : []
+                    ['title', 'bullet', 'opposite'],
+                    [...child?.props?.componentPath]
                 );
 
                 return (

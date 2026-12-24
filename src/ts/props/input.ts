@@ -9,6 +9,8 @@ export interface __InputWrapperProps {
     description?: React.ReactNode;
     /** Contents of `Input.Error` component. If not set, error is not rendered. */
     error?: React.ReactNode;
+    /** Determines whether the input should have success styles */
+    success?: React.ReactNode;
     /** Adds required attribute to the input and a red asterisk on the right side of label, `false` by default */
     required?: boolean;
     /** Determines whether the required asterisk should be displayed. Overrides `required` prop. Does not add required attribute to the input. `false` by default */
@@ -19,6 +21,8 @@ export interface __InputWrapperProps {
     descriptionProps?: Record<string, any>;
     /** Props passed down to the `Input.Error` component */
     errorProps?: Record<string, any>;
+    /** Props passed down to the `Input.Success` component */
+    successProps?: Record<string, any>;
     /** Controls order of the elements, `['label', 'description', 'input', 'error']` by default */
     inputWrapperOrder?: ('label' | 'input' | 'description' | 'error')[];
 }
@@ -55,7 +59,7 @@ export interface __InputProps {
     /** Sets `required` attribute on the `input` element */
     required?: boolean;
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, numbers are converted to rem, `theme.defaultRadius` by default */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Sets `disabled` attribute on the `input` element */
     disabled?: boolean;
     /** Controls input `height` and horizontal `padding`, `'sm'` by default */
@@ -64,12 +68,18 @@ export interface __InputProps {
     pointer?: boolean;
     /** Determines whether the input should have red border and red text color when the `error` prop is set, `true` by default */
     withErrorStyles?: boolean;
+    /** Determines whether the input should have green border when the `success` prop is set @default true */
+    withSuccessStyles?: boolean;
     /** Placeholder */
     placeholder?: string;
     /** Name prop */
     name?: string;
     /** Props passed down to the `Input` component */
     inputProps?: Record<string, any>;
+    /** Displays loading indicator in the left or right section default False */
+    loading?: boolean;
+    /** Position of the loading indicator default 'right' */
+    loadingPosition?: 'left' | 'right';
 }
 
 export interface __BaseInputProps
@@ -80,3 +90,9 @@ export interface __BaseInputProps
     /** Readonly */
     readOnly?: boolean;
 }
+
+
+export type ClearSectionMode =
+  | 'both' // render rightSection + clear button – default
+  | 'rightSection' // render only user-supplied rightSection
+  | 'clear'; // render only clear button

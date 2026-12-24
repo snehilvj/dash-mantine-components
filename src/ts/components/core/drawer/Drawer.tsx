@@ -2,16 +2,19 @@ import { Drawer as MantineDrawer, MantineRadius } from '@mantine/core';
 import { DashBaseProps } from 'props/dash';
 import { ModalBaseOverlayProps, ModalBaseProps } from 'props/modal';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { getLoadingState } from '../../../utils/dash3';
 
 type DrawerPosition = 'bottom' | 'left' | 'right' | 'top';
 
-interface Props extends StylesApiProps, ModalBaseProps, DashBaseProps {
+interface Props
+    extends Omit<StylesApiProps, 'attributes'>,
+        ModalBaseProps,
+        DashBaseProps {
     /** Side of the screen on which drawer will be opened, `'left'` by default */
     position?: DrawerPosition;
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, numbers are converted to rem, `0` by default */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Drawer container offset from the viewport end, `0` by default */
     offset?: number | string;
     /** Drawer title */
@@ -28,30 +31,25 @@ interface Props extends StylesApiProps, ModalBaseProps, DashBaseProps {
     closeButtonProps?: object;
 }
 
-/** Drawer */
+/** Drawer - Display overlay area at any side of the screen */
 const Drawer = ({
     setProps,
     loading_state,
     opened = false,
     children,
+    keepMountedMode = 'display-none',
     ...others
 }: Props) => {
-    const [open, setOpen] = useState(opened);
-
-    useEffect(() => {
-        setOpen(opened);
-    }, [opened]);
-
     const onClose = () => {
-        setOpen(false);
         setProps({ opened: false });
     };
 
     return (
         <MantineDrawer
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            opened={open}
+            opened={opened}
             onClose={onClose}
+            keepMountedMode={keepMountedMode}
             {...others}
         >
             {children}

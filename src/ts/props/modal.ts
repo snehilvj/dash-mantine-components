@@ -12,6 +12,12 @@ import { TransitionProps } from './transition';
 export interface ModalBaseProps extends BoxProps {
     /** If set modal/drawer will not be unmounted from the DOM when it is hidden, `display: none` styles will be added instead, `false` by default */
     keepMounted?: boolean;
+    /** Controls how the element is hidden when `keepMounted` is set:
+     * `'activity'` – hidden with React 19 `Activity` component,
+     * `'display-none'` – hidden with `display: none`
+     * default 'display-none'
+     */
+    keepMountedMode?: 'activity' | 'display-none';
     /** Determines whether modal/drawer is opened */
     opened: boolean;
     /** Determines whether scroll should be locked when `opened={true}`, `true` by default */
@@ -72,7 +78,7 @@ export interface ModalProps extends ModalBaseProps {
     /** Left/right modal offset, `5vw` by default */
     xOffset?: React.CSSProperties['marginLeft'];
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Determines whether the modal should be centered vertically, `false` by default */
     centered?: boolean;
     /** Determines whether the modal should take the entire screen, `false` by default */

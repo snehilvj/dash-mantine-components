@@ -42,7 +42,7 @@ const Menu = (props: Props) => {
     const { children, setProps, ...others } = props;
 
     return (
-        <MantineMenu {...others}>
+        <MantineMenu onChange={(opened) => setProps({ opened })} {...others}>
             {React.Children.map(children, (child: any, index) => {
                 const { type: childType, props: childProps } =
                     getChildLayout(child);

@@ -8,7 +8,7 @@ import { BoxProps } from 'props/box';
 import { ComboboxLikeProps } from 'props/combobox';
 import { DashBaseProps, PersistenceProps, DebounceProps } from 'props/dash';
 import { __ClearButtonProps } from 'props/button';
-import { __BaseInputProps } from 'props/input';
+import { __BaseInputProps, ClearSectionMode } from 'props/input';
 import { ScrollAreaProps } from 'props/scrollarea';
 import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
@@ -36,6 +36,8 @@ interface Props
     nothingFoundMessage?: React.ReactNode;
     /** Determines whether check icon should be displayed near the selected option label, `true` by default */
     withCheckIcon?: boolean;
+    /** If set, unchecked labels are aligned with the checked one @default `false` */
+    withAlignedLabels?: boolean;
     /** Position of the check icon relative to the option label, `'left'` by default */
     checkIconPosition?: 'left' | 'right';
     /** Determines whether picked options should be removed from the options list, `false` by default */
@@ -50,9 +52,19 @@ interface Props
     hiddenInputValuesDivider?: string;
     /** Props passed down to the underlying `ScrollArea` component in the dropdown */
     scrollAreaProps?: ScrollAreaProps;
+    /** Clear search value when item is selected. Default True */
+    clearSearchOnChange?: boolean;
+    /** If set, the dropdown opens when the input receives focus default `True` */
+    openOnFocus?: boolean;
+    /** If set, selected values can be reordered by dragging pills. Disabled when `disabled` or `readOnly` is set. @default false */
+    withPillsReorder?: boolean;
+    /** A function to render content of the pill.  See https://www.dash-mantine-components.com/functions-as-props */
+    renderPill?: any;
+    /** Determines how the clear button and rightSection are rendered default 'both' */
+    clearSectionMode?: ClearSectionMode;
 }
 
-/** MultiSelect */
+/** MultiSelect - Custom searchable multi select */
 const MultiSelect = ({
     setProps,
     persistence,
@@ -64,8 +76,12 @@ const MultiSelect = ({
     n_blur = 0,
     data = [],
     value = [],
+    comboboxProps,
     ...others
 }: Props) => {
+    if (value != null && !Array.isArray(value)) {
+        throw new Error('MultiSelect: `value` must be a list');
+    }
     const [selected, setSelected] = useState(value ?? []);
     const [options, setOptions] = useState(data ?? []);
     const { ref, focused } = useFocusWithin();
@@ -101,23 +117,26 @@ const MultiSelect = ({
         });
     };
 
+    useDidUpdate(() => {
+        const newOptions = Array.isArray(data) ? data : [];
+        setOptions(newOptions);
+
+        const rawValue = Array.isArray(value) ? value : [];
+        const newSelected = filterSelected(newOptions, rawValue) ?? [];
+        setSelected(newSelected);
+
+        setProps({ value: newSelected });
+    }, [data]);
+
+   useDidUpdate(() => {
+        if (value !== debounced) {
+            setSelected(value ?? []);
+        }
+    }, [value]);
+
     const handleSearchChange = (newSearchVal) => {
         setProps({ searchValue: newSearchVal });
     };
-
-    useDidUpdate(() => {
-        setOptions(data);
-        const filteredSelected = filterSelected(data, selected);
-        setSelected(filteredSelected ?? []);
-    }, [data]);
-
-    useDidUpdate(() => {
-        setSelected(value ?? []);
-    }, [value]);
-
-    useDidUpdate(() => {
-        setProps({ data: options });
-    }, [options]);
 
     return (
         <div ref={ref}>
@@ -132,6 +151,10 @@ const MultiSelect = ({
                 onChange={setSelected}
                 value={selected}
                 onSearchChange={handleSearchChange}
+                comboboxProps={{
+                    keepMountedMode: 'display-none',
+                    ...comboboxProps,
+                }}
             />
         </div>
     );

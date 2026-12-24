@@ -5,8 +5,9 @@ from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.keys import Keys
 from dash import Dash, html, callback, Output, Input, _dash_renderer
 import dash_mantine_components as dmc
+import time
 
-_dash_renderer._set_react_version("18.2.0")
+_dash_renderer._set_react_version("19.2.4")
 
 debounce = dmc.Stack(
     [
@@ -31,6 +32,15 @@ debounce = dmc.Stack(
             value=["g"],
             debounce=2000,
         ),
+        dmc.MultiSelect(
+            id="debounce-clearable",
+            data=["g", "h", "i"],
+            value=["g"],
+            debounce=True,
+            clearable=True,
+            mt="200px"
+        ),
+        dmc.Box(id="out-debounce-clearable"),
     ]
 )
 
@@ -44,12 +54,14 @@ def test_001mu_multi_select_debounce(dash_duo):
         Output("out-true", "children"),
         Output("out-false", "children"),
         Output("out-2000", "children"),
+        Output("out-debounce-clearable", "children"),
         Input("debounce-true", "value"),
         Input("debounce-false", "value"),
         Input("debounce-2000", "value"),
+        Input("debounce-clearable", "value"),
     )
-    def update(d_true, d_false, d_2000):
-        return json.dumps(d_true), json.dumps(d_false), json.dumps(d_2000)
+    def update(d_true, d_false, d_2000, d_clearable):
+        return json.dumps(d_true), json.dumps(d_false), json.dumps(d_2000), json.dumps(d_clearable)
 
     dash_duo.start_server(app)
     # debounce=True
@@ -60,7 +72,6 @@ def test_001mu_multi_select_debounce(dash_duo):
     elem = dash_duo.find_element("#debounce-true")
     actions = ActionChains(dash_duo.driver)
     actions.move_to_element(elem).click().perform()
-
     # # select item from dropdown
     # # Get all the options on the page
     options = dash_duo.find_elements(".mantine-MultiSelect-option")
@@ -68,7 +79,6 @@ def test_001mu_multi_select_debounce(dash_duo):
 
     # verify the output has not been updated because debounce=True
     dash_duo.wait_for_text_to_equal("#out-true", '["a"]')
-
     # make  input lose focus
     elem.send_keys(Keys.TAB)
     # verify the output has been updated after input loses focus
@@ -85,7 +95,6 @@ def test_001mu_multi_select_debounce(dash_duo):
     dash_duo.wait_for_text_to_equal("#out-false", '["d", "e"]')
     # make  input lose focus and closes dropdown
     elem.send_keys(Keys.TAB)
-
     # debounce is an number
     # expect that a long debounce does not call back in a short amount of time
     elem = dash_duo.find_element("#debounce-2000")
@@ -100,6 +109,15 @@ def test_001mu_multi_select_debounce(dash_duo):
 
     # but do expect that it is eventually called
     dash_duo.wait_for_text_to_equal("#out-2000", '["g", "h"]')
+
+    # debounce=True with clearable
+    dash_duo.wait_for_text_to_equal("#out-debounce-clearable", '["g"]')
+
+    clear_button = dash_duo.find_element(".mantine-InputClearButton-root")
+    clear_button.click()
+
+    # The value should be updated immediately.
+    dash_duo.wait_for_text_to_equal("#out-debounce-clearable", "[]")
 
     assert dash_duo.get_logs() == []
 

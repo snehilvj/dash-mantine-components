@@ -1,10 +1,10 @@
 import pytest
 from selenium.common.exceptions import TimeoutException
 from selenium.webdriver.common.keys import Keys
-from dash import Dash, html, callback, Output, Input, _dash_renderer
+from dash import Dash, html, callback, Output, Input, State, _dash_renderer, ctx
 import dash_mantine_components as dmc
 
-_dash_renderer._set_react_version("18.2.0")
+_dash_renderer._set_react_version("19.2.4")
 
 
 debounce = dmc.Stack(
@@ -30,6 +30,14 @@ debounce = dmc.Stack(
             debounce=2000,
         ),
         dmc.Box(id="out-2000"),
+        dmc.Select(
+            id="debounce-clearable",
+            data=["g", "h", "i"],
+            value="g",
+            debounce=True,
+            clearable=True
+        ),
+        dmc.Box(id="out-debounce-clearable"),
     ]
 )
 
@@ -43,12 +51,14 @@ def test_001se_select(dash_duo):
         Output("out-true", "children"),
         Output("out-false", "children"),
         Output("out-2000", "children"),
+        Output("out-debounce-clearable", "children"),
         Input("debounce-true", "value"),
         Input("debounce-false", "value"),
         Input("debounce-2000", "value"),
+        Input("debounce-clearable", "value"),
     )
-    def update(d_true, d_false, d_2000):
-        return d_true, d_false, d_2000
+    def update(d_true, d_false, d_2000, d_clearable):
+        return d_true, d_false, d_2000, d_clearable
 
     dash_duo.start_server(app)
     # debounce=True
@@ -95,6 +105,15 @@ def test_001se_select(dash_duo):
     # but do expect that it is eventually called
     dash_duo.wait_for_text_to_equal("#out-2000", "h")
 
+    # debounce=True with clearable
+    dash_duo.wait_for_text_to_equal("#out-debounce-clearable", "g")
+
+    clear_button = dash_duo.find_element(".mantine-InputClearButton-root")
+    clear_button.click()
+
+    # The value should be updated immediately.
+    dash_duo.wait_for_text_to_equal("#out-debounce-clearable", "")
+
     assert dash_duo.get_logs() == []
 
 
@@ -140,11 +159,83 @@ def test_002se_select(dash_duo):
     assert dash_duo.get_logs() == []
 
 
+# test for clearSearchOnFocus prop
+def test_003se_select(dash_duo):
+    app = Dash()
+
+    component = dmc.Select(
+        data=["Pandas", "NumPy", "TensorFlow", "PyTorch"],
+        value="Pandas",
+        searchable=True,
+        clearSearchOnFocus=True,
+        id="select"
+    )
+
+    app.layout = dmc.MantineProvider(component)
+
+    dash_duo.start_server(app)
+
+    select_input = dash_duo.find_element("#select")
+    assert select_input.get_attribute("value") == "Pandas"
+    select_input.click()
+    assert select_input.get_attribute("value") == ""
+
+    assert dash_duo.get_logs() == []
 
 
+# check that value and data update at the same time when data is updated
+def test_004se_select(dash_duo):
+    app = Dash()
 
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.Text(id="dmc-triggered"),
+            dmc.Select(
+                id="dmc-dropdown",
+                data=["three", "four", "five"],
+                value="four",
+            ),
+            dmc.Button("change options", id="change-options"),
+        ]
+    )
 
+    @app.callback(
+        Output("dmc-dropdown", "data"),
+        Input("change-options", "n_clicks"),
+        prevent_initial_call=True,
+    )
+    def change_options(n_clicks):
+        return ["one", "two", "three"]
 
+    # accumulate triggered history instead of overwriting
+    @app.callback(
+        Output("dmc-triggered", "children"),
+        Input("dmc-dropdown", "value"),
+        Input("dmc-dropdown", "data"),
+        State("dmc-triggered", "children"),
+    )
+    def dmc_select_value(value, data, prev):
+        prev = prev or ""
+        return prev + "|" + str(ctx.triggered)
+
+    dash_duo.start_server(app)
+
+    # Initial trigger on app load
+    dash_duo.wait_for_text_to_equal(
+        "#dmc-triggered", "|[{'prop_id': '.', 'value': None}]"
+    )
+
+    dash_duo.find_element("#change-options").click()
+
+    # Expect only one new entry appended -- to show callback triggerd only once
+    dash_duo.wait_for_text_to_equal(
+        "#dmc-triggered",
+        "|[{'prop_id': '.', 'value': None}]"
+        + "|[{'prop_id': 'dmc-dropdown.data', 'value': ['one', 'two', 'three']}, "
+        + "{'prop_id': 'dmc-dropdown.value', 'value': None}]",
+    )
+
+    assert dash_duo.get_logs() == []
 
 
 

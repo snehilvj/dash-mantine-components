@@ -20,6 +20,9 @@ rm -rf dist build
 ```
 
 2. Run a new build
+
+Be sure to use dash>=4.0.0 so types are correct
+
 ```
 npm install
 npm run build
@@ -73,11 +76,5 @@ My notes from a discussion with alexj
 
 Anything that’s not a major should be safe to just bump. The ones to pay attention to:
 - react* -  since these all are going to be provided by Dash in actual use anyway, best to pin to  what Dash uses.
-- ramda - sometimes makes breaking changes in “major” releases so it’s worth looking at their changelog and seeing if we’re using anything they changed.
-- types/ramda - just match ramda
 - style-loader and css-loader - these are used together within the webpack config. IIRC these particular upgrades don’t require any changes to the config for our normal usage, so most likely it’ll just work. If the bundle builds without errors you’re fine, otherwise need to look at the docs for these packages.
 - typescript - even if it's not a major bump, sometimes they tighten up their error checking in minor releases so the bundle fails to build and something about type annotations needs to be updated
-
-Others:
-- "dash-extensions-js": "^0.0.8" is required for the `renderDashComponent` function in Dash 2.  Do not upgrade unless support for dash 2 is dropped or the newer version of dash-extensions is dash 2 compatible
-

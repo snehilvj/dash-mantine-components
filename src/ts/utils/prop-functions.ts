@@ -1,5 +1,3 @@
-import { path } from 'ramda';
-
 /**
  * Utility to allow passing a function as a prop from a dash app.
  * Must  be a dict with a key of "function"
@@ -17,12 +15,17 @@ import { path } from 'ramda';
  */
 
 const funcPropsMap = {
+    MantineProvider: ['getStyleNonce', 'getRootElement', 'cssVariablesResolver'],
     Slider: ['label', 'scale'],
+    MaskInput: ['transform', 'modify', 'mask'],
     RangeSlider: ['label', 'scale'],
+    OverflowList: ['renderItem', 'renderOverflow', 'getItemKey'],
     Select: ['renderOption', 'filter'],
-    MultiSelect: ['renderOption', 'filter'],
-    TagsInput: ['renderOption', 'filter'],
+    MultiSelect: ['renderOption', 'filter', 'renderPill'],
+    TagsInput: ['renderOption', 'filter', 'renderPill'],
     Autocomplete: ['renderOption', 'filter'],
+    MiniCalendar: ['getDayProps'],
+    Pagination: ['formatLabel'],
     DatePicker: [
         'getYearControlProps',
         'getMonthControlProps',
@@ -34,24 +37,110 @@ const funcPropsMap = {
         'getMonthControlProps',
         'getDayProps',
         'renderDay',
+        'valueFormat',
+    ],
+    InlineDateTimePicker: [
+        'getYearControlProps',
+        'getMonthControlProps',
+        'getDayProps',
+        'renderDay',
+        'valueFormat',
     ],
     DatePickerInput: [
         'getYearControlProps',
         'getMonthControlProps',
         'getDayProps',
         'renderDay',
+        'valueFormatter',
     ],
     DateInput: [
         'getYearControlProps',
         'getMonthControlProps',
         'getDayProps',
         'renderDay',
+        'valueFormat',
+        'dateParser',
     ],
-    MonthPickerInput: ['getYearControlProps', 'getMonthControlProps'],
-    YearPickerInput: ['getYearControlProps'],
+    MonthPickerInput: ['getYearControlProps', 'getMonthControlProps', 'valueFormatter'],
+    YearPickerInput: ['getYearControlProps', 'valueFormatter'],
+    AreaChart: [
+        'xAxisProps',
+        'yAxisProps',
+        'gridProps',
+        'rightYAxisProps',
+        'tooltipProps',
+        'valueFormatter',
+        'brushProps',
+    ],
+    BarChart: [
+        'xAxisProps',
+        'yAxisProps',
+        'gridProps',
+        'rightYAxisProps',
+        'tooltipProps',
+        'valueLabelProps',  
+        'getBarColor',
+        'brushProps',
+    ],
+    BubbleChart: [
+        'xAxisProps',
+        'xAxisProps',
+        'zAxisProps',
+        'tooltipProps',
+        'valueFormatter',
+    ],
+    CompositeChart: [
+        'xAxisProps',
+        'yAxisProps',
+        'gridProps',
+        'rightYAxisProps',
+        'tooltipProps',
+        'valueFormatter',
+        'brushProps',
+    ],
+    FunnelChart: [
+        "tooltipProps",
+        "valueFormatter",
+        "funnelChartProps",
+    ],
+    LineChart: [
+        'xAxisProps',
+        'yAxisProps',
+        'gridProps',
+        'rightYAxisProps',
+        'tooltipProps',
+        'valueFormatter',
+        'brushProps',
+    ],
+    ScatterChart: [
+        'xAxisProps',
+        'yAxisProps',
+        'gridProps',
+        'rightYAxisProps',
+        'tooltipProps',
+        'valueFormatter',
+    ],
+    Heatmap: [
+        'getTooltipLabel',
+        'tooltipProps',
+        'getRectProps',
+    ],
+    Lightbox: ['labels', 'slides'],
+    RadarChart: [
+        'tooltipProps',
+        'legendProps',
+        'radarProps',
+        'polarGridProps',
+        'polarAngleAxisProps',
+        'polarRadiusAxisProps',
+        'dotProps',
+        'activeDotProps'
+    ]
 };
 
 // parses functions as props from other props
+// Note: parseFuncProps is for optional props. If other props includes required props,
+//       they must be passed to the component explicitly
 export function parseFuncProps(
     comp: string,
     props: Record<string, any>,
@@ -61,7 +150,7 @@ export function parseFuncProps(
 
     if (funcPropsMap[comp]) {
         funcPropsMap[comp].forEach((v) => {
-            if (path(v.split('.'), funcProps)) {
+            if (funcProps[v]) {
                 funcProps[v] = resolveProp(funcProps[v], context);
             }
         });
@@ -110,14 +199,20 @@ function resolveFunctionName(
 }
 
 /**
- * Resolves a prop or props object recursively.
+ * Resolves a prop or props object recursively, including arrays.
  */
 export function resolveProp(prop: any, context: Record<string, any> = {}): any {
-    // If it's a function reference object
+    // Resolve function reference objects
     if (isPlainObject(prop) && 'function' in prop) {
         return resolveFunctionName(prop, context);
     }
-    // If it's a plain object, recurse into its properties
+
+    // Resolve arrays, including objects nested inside arrays
+    if (Array.isArray(prop)) {
+        return prop.map((item) => resolveProp(item, context));
+    }
+
+    // Resolve plain objects recursively
     if (isPlainObject(prop)) {
         return Object.fromEntries(
             Object.entries(prop).map(([key, value]) => [
@@ -126,6 +221,6 @@ export function resolveProp(prop: any, context: Record<string, any> = {}): any {
             ])
         );
     }
-    // Otherwise, return as-is (primitive, array, etc.)
+
     return prop;
 }
