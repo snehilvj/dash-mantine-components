@@ -1,17 +1,10 @@
 import { Checkbox, MantineSize } from '@mantine/core';
-import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { InputWrapperProps } from 'props/input';
-import { StylesApiProps } from 'props/styles';
 import React from 'react';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
 
-interface Props
-    extends BoxProps,
-        StylesApiProps,
-        DashBaseProps,
-        PersistenceProps,
-        InputWrapperProps {
+interface Props extends InputWrapperProps, DashBaseProps, PersistenceProps {
     /** `Checkbox` components and any other elements */
     children: React.ReactNode;
     /** Controlled component value */

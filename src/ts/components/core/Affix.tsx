@@ -10,7 +10,7 @@ interface Props
         Omit<AffixBaseProps, 'portalProps'>,
         StylesApiProps,
         DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
 }
 

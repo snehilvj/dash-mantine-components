@@ -19,7 +19,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     language?: string;
     /** Determines whether copy button should be displayed, `true` by default */
     withCopyButton?: boolean;
-    /** Copy tooltip label, `'Copy code'` by default */
+    /** Copy tooltip label, `'Copy'` by default */
     copyLabel?: string;
     /** Copied tooltip label, `'Copied'` by default */
     copiedLabel?: string;

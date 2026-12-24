@@ -40,7 +40,7 @@ interface Props extends MantineProviderProps {
     useV8CssVariablesResolver?: boolean;
 }
 
-/* MantineProvider */
+/** MantineProvider */
 const MantineProvider = (props: Props) => {
     const { children, useV8CssVariablesResolver, ...others } = props;
 

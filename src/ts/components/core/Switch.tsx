@@ -15,7 +15,7 @@ interface Props
         StylesApiProps,
         DashBaseProps,
         PersistenceProps {
-    /** Content of the `label` associated with the radio */
+    /** Content of the `label` associated with the switch */
     label?: React.ReactNode;
     /** Inner label when the `Switch` is in unchecked state */
     offLabel?: React.ReactNode;
@@ -25,7 +25,7 @@ interface Props
     color?: MantineColor;
     /** Controls size of all elements */
     size?: MantineSize | (string & {});
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` "xl" by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `'xl'` by default */
     radius?: MantineRadius | number;
     /** Props passed down to the root element */
     wrapperProps?: Record<string, any>;
@@ -37,9 +37,9 @@ interface Props
     description?: React.ReactNode;
     /** Error displayed below the label */
     error?: React.ReactNode;
-    /** A checkbox can show it is currently unable to be interacted with */
+    /** Whether component is disabled */
     disabled?: boolean;
-    /** State of check box */
+    /** Checked state of the switch */
     checked?: boolean;
     /** If set, the indicator will be displayed inside thumb, `true` by default */
     withThumbIndicator?: boolean;

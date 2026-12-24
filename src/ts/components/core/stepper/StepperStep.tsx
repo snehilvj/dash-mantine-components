@@ -5,7 +5,7 @@ import { StylesApiProps } from 'props/styles';
 import React from 'react';
 
 interface Props extends BoxProps, DashBaseProps, StylesApiProps {
-    /** Step index, controlled by Stepper component **/
+    /** Step index, controlled by Stepper component */
     step?: number;
     /** Step state, controlled by Stepper component */
     state?: 'stepInactive' | 'stepProgress' | 'stepCompleted';
@@ -35,13 +35,13 @@ interface Props extends BoxProps, DashBaseProps, StylesApiProps {
     allowStepSelect?: boolean;
     /** Component orientation */
     orientation?: 'vertical' | 'horizontal';
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
 }
 
 /** StepperStep */
 const StepperStep = (props: Props) => {
-    const { children, setProps, loading_state, ...others } = props;
+    const { children } = props;
 
     return <>{children}</>;
 };

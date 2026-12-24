@@ -57,7 +57,7 @@ After setting up the environment, you can build the components (for Python, R, a
 npm run build
 ```
 
-When you add a new component in `src/lib/components`, be sure to **include it in** the `src/lib/index.js` file so it’s exported.
+When you add a new component in `src/ts/components`, be sure to **include it in** the `src/ts/index.ts` file so it’s exported.
 
 After making changes, build the components again using:
 

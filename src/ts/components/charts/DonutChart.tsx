@@ -33,7 +33,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withLabelsLine?: boolean;
     /** Controls thickness of the chart segments, `20` by default */
     thickness?: number;
-    /** Controls chart width and height, height is increased by 40 if `withLabels` prop is set. Cannot be less than `thickness`. `80` by default */
+    /** Controls chart width and height, height is increased by 40 if `withLabels` prop is set. Cannot be less than `thickness`. `160` by default */
     size?: number;
     /** Controls width of segments stroke, `1` by default */
     strokeWidth?: number;
@@ -63,7 +63,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     hoverData?: Record<string, any>;
     /** Name of the series that was clicked */
     clickSeriesName?: Record<string, any>;
-    /** Name of the series that is hovered*/
+    /** Name of the series that is hovered */
     hoverSeriesName?: Record<string, any>;
 }
 

@@ -25,7 +25,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 
 /** TimelineItem */
 const TimelineItem = (props: Props) => {
-    const { children, setProps, loading_state, ...others } = props;
+    const { children } = props;
 
     return <>{children}</>;
 };

@@ -15,7 +15,7 @@ interface Props
     checked?: boolean;
     /** Determines whether the card should have border, `true` by default */
     withBorder?: boolean;
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` "xl" by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
     radius?: MantineRadius | number;
     /** To be used with Radio group */
     value?: string;

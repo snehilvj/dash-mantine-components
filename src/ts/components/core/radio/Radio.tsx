@@ -30,13 +30,13 @@ interface Props
     description?: React.ReactNode;
     /** Error displayed below the label */
     error?: React.ReactNode;
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` "xl" by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `'xl'` by default */
     radius?: MantineRadius | number;
     /** Key of `theme.colors` or any valid CSS color to set icon color, by default value depends on `theme.autoContrast` */
     iconColor?: MantineColor;
     /** Determines whether icon color with filled variant should depend on `background-color`. If luminosity of the `color` prop is less than `theme.luminosityThreshold`, then `theme.white` will be used for text color, otherwise `theme.black`. Overrides `theme.autoContrast`. */
     autoContrast?: boolean;
-    /** Determines whether Radio disabled and non-selectable */
+    /** Determines whether Radio is disabled and non-selectable */
     disabled?: boolean;
     /** To be used with Radio group */
     value?: string;

@@ -9,9 +9,9 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     children?: React.ReactNode;
 }
 
-/* Typography Styles */
+/** Typography Styles */
 const Typography = (props: Props) => {
-    const { children, ...others } = props;
+    const { children, setProps, loading_state, ...others } = props;
 
     return (
         <MantineTypography {...others}>

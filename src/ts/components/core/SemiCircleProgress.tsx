@@ -1,6 +1,6 @@
 import {
     MantineColor,
-    SemiCircleProgress as MantineSemiCircleProgess,
+    SemiCircleProgress as MantineSemiCircleProgress,
 } from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
@@ -45,7 +45,7 @@ const SemiCircleProgress = (props: Props) => {
     const { setProps, loading_state, ...others } = props;
 
     return (
-        <MantineSemiCircleProgess
+        <MantineSemiCircleProgress
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...others}
         />

@@ -28,7 +28,7 @@ debounce = dmc.Stack(
 )
 
 
-def test_001ti_timeinput(dash_duo):
+def test_001tp_timepicker(dash_duo):
     app = Dash(__name__, external_stylesheets=dmc.styles.ALL)
 
     app.layout = dmc.MantineProvider(debounce)

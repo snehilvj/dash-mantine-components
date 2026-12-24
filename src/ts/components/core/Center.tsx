@@ -6,7 +6,7 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Determines whether `inline-flex` should be used instead of `flex`, `false` by default */
     inline?: boolean;

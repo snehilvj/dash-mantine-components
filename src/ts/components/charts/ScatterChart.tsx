@@ -47,7 +47,7 @@ export interface Props
     pointLabels?: 'x' | 'y';
     /** Name of the series that was clicked */
     clickSeriesName?: Record<string, any>;
-    /** Name of the series that is hovered*/
+    /** Name of the series that is hovered */
     hoverSeriesName?: Record<string, any>;
 }
 

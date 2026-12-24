@@ -71,8 +71,6 @@ const DateInput = ({
     n_blur = 0,
     value,
     debounce = false,
-    minDate,
-    maxDate,
     disabledDates,
     persistence,
     persisted_props,
@@ -134,8 +132,6 @@ const DateInput = ({
                 onKeyDown={handleKeyDown}
                 onChange={setDate}
                 value={date}
-                minDate={minDate}
-                maxDate={maxDate}
                 excludeDate={
                     Array.isArray(disabledDates)
                         ? isExcluded

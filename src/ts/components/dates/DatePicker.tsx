@@ -15,13 +15,14 @@ interface Props
         BoxProps,
         DatePickerBaseProps,
         StylesApiProps {
-    /** Specifies days that should be disabled */
-    disabledDates?: string[];
+    /** Specifies days that should be disabled.  Either a list of dates or a function. See https://www.dash-mantine-components.com/functions-as-props */
+    disabledDates?: any;
 }
 
 /** Inline date, multiple dates and dates range picker */
 const DatePicker = ({
     setProps,
+    loading_state,
     value,
     type,
     disabledDates,

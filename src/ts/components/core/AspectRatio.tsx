@@ -6,7 +6,7 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Aspect ratio, e.g. `16 / 9`, `4 / 3`, `1920 / 1080`, `1` by default */
     ratio?: number;

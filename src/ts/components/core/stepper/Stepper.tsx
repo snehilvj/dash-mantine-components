@@ -39,13 +39,13 @@ interface Props extends BoxProps, DashBaseProps, StylesApiProps {
     size?: MantineSize;
     /** Key of `theme.radius` or any valid CSS value to set steps border-radius, `"xl"` by default */
     radius?: MantineRadius | number;
-    /** Determines whether next steps can be selected, `true` by default **/
+    /** Determines whether next steps can be selected, `true` by default */
     allowNextStepsSelect?: boolean;
     /** Determines whether steps should wrap to the next line if no space is available, `true` by default */
     wrap?: boolean;
     /** Determines whether icon color with filled variant should depend on `background-color`. If luminosity of the `color` prop is less than `theme.luminosityThreshold`, then `theme.white` will be used for text color, otherwise `theme.black`. Overrides `theme.autoContrast`. */
     autoContrast?: boolean;
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** If set, all step content is kept mounted. React 19 `Activity` is used to preserve state while content is hidden. default False */
     keepMounted?: boolean;

@@ -18,7 +18,7 @@ interface Props extends InputWrapperProps, DashBaseProps, PersistenceProps {
     name?: string;
     /** If set, value cannot be changed */
     readOnly?: boolean;
-    /** Allow to deselect Chip in Radio mode */
+    /** Allow to deselect the selected Radio by clicking it again */
     deselectable?: boolean;
 }
 

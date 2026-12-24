@@ -138,7 +138,7 @@ const funcPropsMap = {
     ]
 };
 
-// parses functon as props from other props
+// parses functions as props from other props
 // Note: parseFuncProps is for optional props. If other props includes required props,
 //       they must be passed to the component explicitly
 export function parseFuncProps(

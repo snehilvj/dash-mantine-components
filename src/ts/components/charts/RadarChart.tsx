@@ -29,7 +29,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withPolarGrid?: boolean;
     /** Determines whether PolarAngleAxis component should be displayed, `true` by default */
     withPolarAngleAxis?: boolean;
-    /** Determines whether PolarRadiusAxisProps component should be displayed, `false` by default */
+    /** Determines whether PolarRadiusAxis component should be displayed, `false` by default */
     withPolarRadiusAxis?: boolean;
     /** Props passed down to recharts RadarChart component */
     radarChartProps?: object;

@@ -65,7 +65,15 @@ interface Props
 
 /** Capture pin code or one time password from the user */
 const PinInput = (props: Props) => {
-    const { setProps, loading_state, value, ...others } = props;
+    const {
+        setProps,
+        loading_state,
+        persistence,
+        persisted_props,
+        persistence_type,
+        value,
+        ...others
+    } = props;
 
     return (
         <MantinePinInput

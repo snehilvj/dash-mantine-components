@@ -1,10 +1,7 @@
 import { TimeInput as MantineTimeInput } from '@mantine/dates';
 import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
-import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps, DebounceProps } from 'props/dash';
 import { TimeInputProps } from 'props/dates';
-import { __BaseInputProps } from 'props/input';
-import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
 import { setPersistence, getLoadingState } from '../../utils/dash3';
 
@@ -12,10 +9,7 @@ interface Props
     extends DashBaseProps,
         PersistenceProps,
         DebounceProps,
-        TimeInputProps,
-        BoxProps,
-        Omit<__BaseInputProps, 'size'>,
-        StylesApiProps {
+        TimeInputProps {
     /** Value for controlled component */
     value?: string;
 }

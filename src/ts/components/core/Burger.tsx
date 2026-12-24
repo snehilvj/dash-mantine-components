@@ -16,7 +16,7 @@ interface Props
         PersistenceProps {
     /** Controls burger `width` and `height`, numbers are converted to rem, `'md'` by default */
     size?: MantineSize | (string & {}) | number;
-    /** Key of `theme.colors` of any valid CSS value, by default `theme.white` in dark color scheme and `theme.black` in light */
+    /** Key of `theme.colors` or any valid CSS value, by default `theme.white` in dark color scheme and `theme.black` in light */
     color?: MantineColor;
     /** Height of the burger lines */
     lineSize?: number;

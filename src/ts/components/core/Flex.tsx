@@ -6,7 +6,7 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** theme.spacing key, `gap` CSS property, or dict for responsive values */
     gap?: string | number | object;

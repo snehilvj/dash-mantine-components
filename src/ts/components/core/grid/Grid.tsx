@@ -13,7 +13,7 @@ import { getLoadingState } from '../../../utils/dash3';
 export type GridBreakpoints = Record<MantineSize, string>;
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Gutter between columns, key of `theme.spacing` or any valid CSS value, `'md'` by default */
     gap?: StyleProp<MantineSpacing>;
@@ -31,7 +31,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     columns?: number;
     /** Sets `overflow` CSS property on the root element, `'visible'` by default */
     overflow?: React.CSSProperties['overflow'];
-    /** Determines typeof of queries that are used for responsive styles, `'media'` by default */
+    /** Determines type of queries that are used for responsive styles, `'media'` by default */
     type?: 'media' | 'container';
     /** Breakpoints values, only applicable when `type="container"` is set, ignored when `type` is not set or `type="media"` is set. */
     breakpoints?: GridBreakpoints;

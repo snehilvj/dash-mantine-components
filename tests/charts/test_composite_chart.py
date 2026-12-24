@@ -68,7 +68,7 @@ def get_oranges_dot(dash_duo, index):
     return oranges_dots[index]
 
 
-def test_001co_composite(dash_duo):
+def test_001co_compositechart(dash_duo):
     app = Dash(__name__, external_stylesheets=dmc.styles.ALL)
 
     app.layout = dmc.MantineProvider(component)

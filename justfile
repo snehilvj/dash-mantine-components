@@ -35,5 +35,6 @@ clean:
     rm -rf dist
     rm -rf build
 
+# Format the source code with prettier
 format:
-    npx prettier --write src/ts/
+    npm run format

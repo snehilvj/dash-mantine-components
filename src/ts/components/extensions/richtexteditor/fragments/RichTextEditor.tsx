@@ -163,7 +163,7 @@ const RichTextEditor = ({
             selected: selectedValue,
         });
     };
-    // The native format of tiptap is (ProseMirror) JSON, se we store the internal state of the RTE component as JSON.
+    // The native format of tiptap is (ProseMirror) JSON, so we store the internal state of the RTE component as JSON.
     // As onUpdate is executed *before* the debounce, it's important that this call is not too expensive. A quick test
     // on my laptop shows ~ 0.1 ms (getJSON) vs. ~ 2 ms (getHTML) for ~ 10.000 words.
     const [value, setValue] = useState('');
@@ -294,7 +294,7 @@ const RichTextEditor = ({
         onUpdate: onUpdate,
         onBlur: onBlur,
         onSelectionUpdate: onSelectionUpdate,
-        onCreate: syncDashState,
+        onCreate: () => syncDashState(),
         shouldRerenderOnTransaction: true,
     });
 
@@ -369,7 +369,7 @@ const RichTextEditor = ({
                 sticky={toolbar.sticky}
                 stickyOffset={toolbar.stickyOffset}
             >
-                {toolbar.controlsGroups.map((controlGroup, index) => (
+                {(toolbar.controlsGroups ?? []).map((controlGroup, index) => (
                     <MantineRichTextEditor.ControlsGroup key={index}>
                         {controlGroup.map((ctl, i) =>
                             renderControl(ctl, i, editor, [

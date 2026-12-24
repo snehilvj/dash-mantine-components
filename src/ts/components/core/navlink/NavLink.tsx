@@ -38,7 +38,7 @@ interface Props
      *   - `children`: active if any nested NavLink is active.
      */
     active?: boolean | 'exact' | 'partial' | 'exact-with-search' | 'children';
-    /** Key of `theme.colors` of any valid CSS color to control active styles, `theme.primaryColor` by default */
+    /** Key of `theme.colors` or any valid CSS color to control active styles, `theme.primaryColor` by default */
     color?: MantineColor;
     /** href */
     href?: string;

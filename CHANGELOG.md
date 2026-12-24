@@ -350,12 +350,12 @@ The following was added in #625 by @AnnMarieW
   - `ModalStack` and `DrawerStack` accept the Dash props: `open`, `close`, `toggle`, and `closeAll` to control visibility, and a read-only `state` prop to track which children are open.
 
 - Added Props #609 by @AnnMarieW
-  - `headerControlOrderProp` to calendar components
+  - `headerControlsOrder` to calendar components
   - `presets` to `DatePicker` and  `DateTimePicker`
   - `autoContrast` to `Tooltip` and `FloatingTooltip`
   - `domain` to `Slider` and `RangeSlider`
   - `pushOnOverlap` to `RangeSlider`
-  - `bdrs` new style prop to for `borderRadius`
+  - `bdrs` new style prop for `borderRadius`
   - `getYearControlProps`, `getMonthControlProps`, `getDayProps`, `renderDay` to date components
 
 ### Fixed
@@ -376,7 +376,7 @@ The following was added in #625 by @AnnMarieW
 
 - Functions as Props  #580 by @AnnMarieW and @BSd3v
   - Components can now accept JavaScript functions via: `{"function": "myFunction"}`
-  - Functions must be defined in a .js file in  `/assets` in `window.dashMantineFunction` namespace
+  - Functions must be defined in a .js file in  `/assets` in `window.dashMantineFunctions` namespace
   - Supports passing `options` from Python, for example: ` {"function": "formatTemp", "options": {"unit": "F"}}`
   - Supported props:
       - label and scale in Slider and RangeSlider
@@ -389,7 +389,7 @@ The following was added in #625 by @AnnMarieW
 - New way to handle Notifications #539 by @BSd3v
   - Added new `NotificationContainer` that works more closely to upstream Notifications in Mantine.
   - Exposed the `notifications` api of Mantine for granular control at `dash_mantine_components.appNotifications.api`
-  - Exposed the `store` of notifications at `dash_mantine_components.store`
+  - Exposed the `store` of notifications at `dash_mantine_components.appNotifications.store`
   - Marked `Notification` and `NotificationProvider` for deprecation
 
 # 1.3.0
@@ -397,7 +397,7 @@ The following was added in #625 by @AnnMarieW
 ### Added
 - Added `tableProps` and `tabularNums` props to `Table` #587 by @AnnMarieW
 - Added `TableScrollContainer` component #587 by @AnnMarieW
--
+
 ### Fixed
 - Fixed issue for components as props for `Timeline`, `Stepper`, `CodeHighlight` and `SegmentedControl`. #555 by @BSd3v
 - Removed unused async files #587 by @AnnMarieW
@@ -419,7 +419,7 @@ The following was added in #625 by @AnnMarieW
 ### Fixed
 - Fixed issue where children of certain components could not be updated in a callback. Requires dash >=3.03 #558 by @AnnMarieW
 - Fixed issue where Navlink could not be updated in a callback if the href prop was not set initially.  #562 by @AnnMarieW
-- Fixed issue with components that used `useMemo` that couldn't be updated in a callback. #561 BY @AnnMarieW
+- Fixed issue with components that used `useMemo` that couldn't be updated in a callback. #561 by @AnnMarieW
 
 ### Changed
 - Upgraded to latest Mantine (7.17.4)
@@ -442,8 +442,8 @@ The following was added in #625 by @AnnMarieW
 - Complex components such as `CodeHighlightTabs`, and `Stepper` are now rendered by the dash ecosystem when using dash 3+. Dash 2 falls back on `dash-extensions-js` to render via `React.createElement` (by @emilhe). This enables the use of these components in callbacks as triggers. #531 @BSd3v
 - Upgraded to latest Mantine (7.17.2)
 
-### fixed
- - Fixed `TagsInput` initial value being cleared after user update (regression introduced in 1.0.0)  #533 by AnnMarieW
+### Fixed
+ - Fixed `TagsInput` initial value being cleared after user update (regression introduced in 1.0.0)  #533 by @AnnMarieW
 
 
 # 1.0.0
@@ -454,7 +454,7 @@ The following was added in #625 by @AnnMarieW
 
 ### Added
 
--   Added `middlewares` prop to `Tooltip` and `overscrollBehavior` prop to `ScrollArea` (New props as of Manitine 7.17). #520 by @AnnMarie
+-   Added `middlewares` prop to `Tooltip` and `overscrollBehavior` prop to `ScrollArea` (New props as of Mantine 7.17). #520 by @AnnMarieW
 
 ### Changed
 
@@ -504,7 +504,7 @@ The following was added in #625 by @AnnMarieW
 
 ### Fixed
 
--   Fixed debounce in `DatePickerInput` that stopped working in 0.15.2 #496 by @AnnMarie
+-   Fixed debounce in `DatePickerInput` that stopped working in 0.15.2 #496 by @AnnMarieW
 -   Enable components to be used in `children` and `icon` in the `closeButtonProps` and `clearButtonProps`. #493 by @AnnMarieW
 
 ### Changed
@@ -521,12 +521,12 @@ The following was added in #625 by @AnnMarieW
 -   Added props #478 by @AnnMarieW:
     -   `inline` prop to `Center`,
     -   `allowedInitialsColors` to `Avatar`
-    -   `defaultExpanded` to `CodeHightlightTabs`
+    -   `defaultExpanded` to `CodeHighlightTabs`
     -   `autoComplete` to `PasswordInput`
 -   Added props available in Mantine 7.16.0 #489 by @AnnMarieW
 
-    -   `withOverlay` and `overlayProps` to `Popover
-    -   `withPages` to `Pagination
+    -   `withOverlay` and `overlayProps` to `Popover`
+    -   `withPages` to `Pagination`
     -   `type` to `Carousel` enabling container queries
     -   `restrictToMarks` to `RangeSlider`
 
@@ -552,7 +552,7 @@ The following was added in #625 by @AnnMarieW
 
 -   Added the `add_figure_templates()` function which creates Mantine-styled Plotly figure templates for
     both light and dark modes using the default Mantine theme. It registers the templates with plotly.io.templates as
-    "mantine_light" and "mantine_dark", and optionally sets one of the themes as a default. #431 by @AnnMarie
+    "mantine_light" and "mantine_dark", and optionally sets one of the themes as a default. #431 by @AnnMarieW
 
 -   Added various props: `acceptValueOnBlur` to `TagsInput`, `gradient` to `LineChart`, `hideWithOnePage` to `Pagination`,
     `name` to `Avatar`, and `disabled` to `NumberInput`. #440 by @AnnMarieW
@@ -583,7 +583,7 @@ The following was added in #625 by @AnnMarieW
 
 -   Enabled custom icons in `Checkbox` Added `icon` and `indeterminateIcon` props #408 by @snehilvj
 -   New props: `barLabelColor` for the `BarChart` and `restrictToMarks` for the `Slider` #416 by @AnnMarieW
--   Added `position` prop to `Notification #419 by @AnnMarieW
+-   Added `position` prop to `Notification` #419 by @AnnMarieW
 
 ### Fixed
 
@@ -659,7 +659,7 @@ The following was added in #625 by @AnnMarieW
 -   New components #266 by @stpnvkirill
     -   MonthPickerInput
     -   YearPickerInput
--   Added `barProps` and `withValueLabels` for the BarCharts #300 by @AnnMarieW
+-   Added `barProps` and `withBarValueLabel` for the BarCharts #300 by @AnnMarieW
 
 ### Changed
 
@@ -725,7 +725,7 @@ The following was added in #625 by @AnnMarieW
 
 ### Added
 
--   Wild card aria-_and data-_ props to all components
+-   Wild card `aria-*` and `data-*` props to all components
 
 # 0.13.0a2
 

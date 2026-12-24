@@ -10,7 +10,7 @@ import React, { useEffect, useRef } from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Key of `theme.radius` or any valid CSS value to set border-radius, `theme.defaultRadius` by default */
     radius?: MantineRadius | number;

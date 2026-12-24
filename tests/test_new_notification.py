@@ -205,7 +205,7 @@ def test_004nc_notification_new_clearQueue_store(dash_duo):
 
 
 
-def test__005nc_notification_new_show_hide(dash_duo):
+def test_005nc_notification_new_show_hide(dash_duo):
     app = Dash()
 
     component = html.Div(

@@ -15,7 +15,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     size?: MantineSize | number | (string & {});
     /** Divider label, visible only when `orientation` is `horizontal` */
     label?: React.ReactNode;
-    /** Controls label position, `'left'` by default */
+    /** Controls label position, `'center'` by default */
     labelPosition?: 'left' | 'center' | 'right';
     /** Controls orientation, `'horizontal'` by default */
     orientation?: 'horizontal' | 'vertical';

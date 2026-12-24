@@ -2,10 +2,9 @@ import { Box, Menu } from '@mantine/core';
 import { __PopoverProps } from 'props/popover';
 import { StylesApiProps } from 'props/styles';
 import React from 'react';
-import { getLoadingState, getChildLayout } from '../../../utils/dash3';
+import { getChildLayout } from '../../../utils/dash3';
 
 interface Props extends __PopoverProps, StylesApiProps {
-    variant?: string;
     /** Menu content */
     children?: React.ReactNode;
     /** Controlled menu opened state */

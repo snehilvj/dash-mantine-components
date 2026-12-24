@@ -7,7 +7,7 @@ import React from 'react';
 import { getLoadingState } from '../../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Column span, `12` by default */
     span?: StyleProp<ColSpan>;

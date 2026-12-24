@@ -29,8 +29,7 @@ pip install dash-mantine-components
 ## Quickstart
 
 ```python
-import dash
-from dash import Dash, Input, Output, callback, html, no_update
+from dash import Dash, Input, Output, callback, no_update
 
 import dash_mantine_components as dmc
 
@@ -62,7 +61,7 @@ def update_output(d):
 
 
 if __name__ == "__main__":
-    app.run_server(debug=True)
+    app.run(debug=True)
 ```
 
 ## 📚 Documentation 

@@ -48,7 +48,7 @@ const Notification = (props: Props) => {
 
     useEffect(() => {
         console.warn(
-            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer'
+            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer`'
         );
         switch (action) {
             case 'show':

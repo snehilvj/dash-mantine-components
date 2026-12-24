@@ -70,8 +70,8 @@ interface Props
     thumbFromLabel?: string;
     /** Second thumb `aria-label` */
     thumbToLabel?: string;
-    /** Determines when the component should update its value property. If mouseup (the default) then the Rangeslider will only trigger its value when the user has finished dragging the Rangeslider. If drag, then the Rangeslider will update its value continuously as it is being dragged. */
-    updatemode: 'mouseup' | 'drag';
+    /** Determines when the component should update its value property. If mouseup (the default) then the RangeSlider will only trigger its value when the user has finished dragging the RangeSlider. If drag, then the RangeSlider will update its value continuously as it is being dragged. */
+    updatemode?: 'mouseup' | 'drag';
     /** Determines whether the selection should be only allowed from the given marks array, false by default */
     restrictToMarks?: boolean;
     /** Function to generate scale (See https://www.dash-mantine-components.com/functions-as-props) A transformation function to change the scale of the slider */

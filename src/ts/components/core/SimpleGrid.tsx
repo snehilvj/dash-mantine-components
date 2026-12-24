@@ -10,7 +10,7 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Number of columns, `1` by default */
     cols?: StyleProp<number>;
@@ -18,7 +18,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     spacing?: StyleProp<MantineSpacing>;
     /** Spacing between rows, `'md'` by default */
     verticalSpacing?: StyleProp<MantineSpacing>;
-    /** Determines typeof of queries that are used for responsive styles, 'media' by default */
+    /** Determines type of queries that are used for responsive styles, `'media'` by default */
     type?: 'media' | 'container';
     /** Minimum column width when using auto-fit/auto-fill. When set, cols prop is ignored */
     minColWidth?: string | number;

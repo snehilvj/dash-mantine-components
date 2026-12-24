@@ -3,7 +3,7 @@ import dash_mantine_components as dmc
 from dash import Dash
 
 
-def test_001fu_funtions_as_props(dash_duo):
+def test_001fu_functions_as_props(dash_duo):
     app = Dash(__name__)
 
     app.layout = dmc.MantineProvider([

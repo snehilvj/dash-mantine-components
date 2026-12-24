@@ -14,7 +14,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
         | 'bottom-left'
         | 'bottom-right'
         | 'bottom-center';
-    /** Auto close timeout for all notifications in ms, `false` to disable auto close, can be overwritten for individual notifications in `notifications.show` function, `4000` by defualt */
+    /** Auto close timeout for all notifications in ms, `false` to disable auto close, can be overwritten for individual notifications in `notifications.show` function, `4000` by default */
     autoClose?: number | false;
     /** Notification transition duration in ms, `250` by default */
     transitionDuration?: number;
@@ -36,7 +36,7 @@ const NotificationProvider = (props: Props) => {
 
     useEffect(() => {
         console.warn(
-            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer'
+            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer`'
         );
     }, []);
 

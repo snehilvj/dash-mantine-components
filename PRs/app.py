@@ -11,8 +11,8 @@ This sample app uses the unreleased version of dash-mantine-components based on 
 
 ### How to Use:  
 
-1.  Replace this app with your own code.  
-1.  The app is hosted live on PyCafe.  
+1. Replace this app with your own code.  
+2. The app is hosted live on PyCafe.  
 3. If you have a PyCafe account, you can save the app to your account. Otherwise, simply copy the URL.
 4. Share the link in the pull request or anywhere else.
     

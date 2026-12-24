@@ -42,7 +42,7 @@ export interface Props
     lineProps?: any;
     /** Determines whether points with `null` values should be connected, `true` by default */
     connectNulls?: boolean;
-    /** Additional components that are rendered inside recharts `AreaChart` component */
+    /** Additional components that are rendered inside recharts `LineChart` component */
     children?: React.ReactNode;
     /** Click data */
     clickData?: Record<string, any>;
@@ -50,15 +50,15 @@ export interface Props
     hoverData?: Record<string, any>;
     /** Name of the series that was clicked */
     clickSeriesName?: Record<string, any>;
-    /** Name of the series that is hovered*/
+    /** Name of the series that is hovered */
     hoverSeriesName?: Record<string, any>;
-    /**Determines whether a hovered series is highlighted. False by default. Mirrors the behaviour when hovering about chart legend items*/
+    /** Determines whether a hovered series is highlighted. False by default. Mirrors the behaviour when hovering over chart legend items */
     highlightHover?: boolean;
-    /** Determines whether each point should have associated label, False by default  */
+    /** Determines whether each point should have associated label, `false` by default */
     withPointLabels?: boolean;
     /** Data used to generate gradient stops, [{ offset: 0, color: 'red' }, { offset: 100, color: 'blue' }] by default */
     gradientStops?: LineChartGradientStop[];
-    /** Controls styles of the line 'default' | 'gradient'.   'default' by default */
+    /** Controls styles of the line 'default' | 'gradient'. 'default' by default */
     type?: LineChartType;
 }
 

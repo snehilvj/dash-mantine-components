@@ -34,7 +34,7 @@ interface Props
     valueFormat?: string | object;
     /** Controlled component value */
     value?: string;
-    /** Props passed the TimePicker component */
+    /** Props passed down to the TimePicker component */
     timePickerProps?: object;
     /** Props passed down to the submit button */
     submitButtonProps?: Omit<ActionIconProps, 'n_click'> & any;
@@ -63,8 +63,6 @@ const DateTimePicker = ({
     value,
     debounce = 0,
     n_submit = 0,
-    minDate,
-    maxDate,
     disabledDates,
     persistence,
     persisted_props,
@@ -98,8 +96,6 @@ const DateTimePicker = ({
             onChange={setDate}
             value={date}
             onKeyDown={handleKeyDown}
-            minDate={minDate}
-            maxDate={maxDate}
             excludeDate={
                 Array.isArray(disabledDates)
                     ? isExcluded

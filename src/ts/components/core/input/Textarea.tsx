@@ -2,7 +2,7 @@ import { Textarea as MantineTextarea } from '@mantine/core';
 import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { DashBaseProps, PersistenceProps, DebounceProps } from 'props/dash';
 import { TextareaProps } from 'props/text';
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
 
 interface Props

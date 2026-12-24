@@ -23,7 +23,7 @@ interface Props
     color?: MantineColor;
     /** Controls size of the component, `'sm'` by default */
     size?: MantineSize | (string & {});
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` `theme.defaultRadius` by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
     radius?: MantineRadius | number;
     /** Props passed down to the root element */
     wrapperProps?: Record<string, any>;

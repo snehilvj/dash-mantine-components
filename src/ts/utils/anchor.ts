@@ -40,7 +40,7 @@ export const onClick = (
 
     if (!href) return;
 
-    if (href && isAbsoluteUrl(href)) {
+    if (isAbsoluteUrl(href)) {
         return;
     }
 

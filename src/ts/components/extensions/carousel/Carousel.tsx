@@ -43,7 +43,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     autoplay?: boolean | Record<string, any>;
     /** Enables autoScroll with optional configuration */
     autoScroll?: boolean | Record<string, any>;
-    /** Determines typeof of queries that are used for responsive styles, 'media' by default */
+    /** Determines type of queries that are used for responsive styles, `'media'` by default */
     type?: 'media' | 'container';
     /** options to pass to the embla component */
     emblaOptions?: object;

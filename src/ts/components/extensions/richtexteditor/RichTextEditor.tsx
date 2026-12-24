@@ -114,7 +114,7 @@ export interface Props
         StylesApiProps,
         DashBaseProps,
         PersistenceProps {
-    /** JSON object (ProseMirror) representation of the editor content. Affected by debounce. If both json and html are provide, json takes precedence. */
+    /** JSON object (ProseMirror) representation of the editor content. Affected by debounce. If both json and html are provided, json takes precedence. */
     json?: object;
 
     /** HTML string representation of the editor content. Affected by debounce. If both json and html are provided, json takes precedence. */

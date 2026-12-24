@@ -117,6 +117,7 @@ const Leaf = (props: RenderTreeNodePayload & LeafProps) => {
     );
 };
 
+/** Tree */
 const Tree = ({
     checkboxes,
     checked,

@@ -32,10 +32,6 @@ package_name = package["name"].replace(" ", "_").replace("-", "_")
 __version__ = package["version"]
 mantine_version = package['dependencies']['@mantine/core']
 
-_current_path = _os.path.dirname(_os.path.abspath(__file__))
-
-_this_module = _sys.modules[__name__]
-
 # Add async components here.
 async_resources = [
     "AreaChart",
@@ -101,4 +97,9 @@ for _component in __all__:
     setattr(locals()[_component], "_js_dist", _js_dist)
     setattr(locals()[_component], "_css_dist", _css_dist)
 
-__all__ += [DEFAULT_THEME, styles, add_figure_templates, pre_render_color_scheme]
+__all__ = __all__ + [
+    "DEFAULT_THEME",
+    "styles",
+    "add_figure_templates",
+    "pre_render_color_scheme",
+]

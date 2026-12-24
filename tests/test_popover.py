@@ -62,7 +62,7 @@ def test_001po_popover(dash_duo):
     assert dash_duo.get_logs() == []
 
 # test for issue #557
-def test002po_popover(dash_duo):
+def test_002po_popover(dash_duo):
 
     app = Dash(__name__)
 

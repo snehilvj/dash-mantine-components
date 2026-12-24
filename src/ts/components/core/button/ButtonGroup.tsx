@@ -10,7 +10,7 @@ interface Props extends BoxProps, DashBaseProps, StylesApiProps {
     children?: React.ReactNode;
     /** Orientation of the group, `horizontal` by default */
     orientation?: 'horizontal' | 'vertical';
-    /** `border-width` of the child `Button` components. Numbers are converted to rem. Default value in `1`. */
+    /** `border-width` of the child `Button` components. Numbers are converted to rem. Default value is `1`. */
     borderWidth?: number | string;
 }
 
