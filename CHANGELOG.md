@@ -1,5 +1,333 @@
 # Change Log
 
+# UNRELEASED
+
+### Changed
+- Removed the Dash 2 fallback code and the `dash-extensions-js` dependency. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
+- Removed the `ramda` dependency, replacing the few helpers DMC used with native JS. [PR 792](https://github.com/snehilvj/dash-mantine-components/pull/792) by @codelikepreety
+
+### Fixed
+- Fixed `Menu` and `SubMenu` getting stuck when `opened` was set (for example from a callback): the user could not close them and `opened` did not update. They now update `opened` when they open or close. [PR 803](https://github.com/snehilvj/dash-mantine-components/pull/803) by @codelikepreety
+
+### Deprecated
+- `Spoiler`'s `defaultExpanded` prop is deprecated and has no effect; use `expanded` to set the initial state. [#800](https://github.com/snehilvj/dash-mantine-components/issues/800) by @codelikepreety
+
+# 3.1.0
+
+### New Components
+- Added `OverflowList` component. [PR 787](https://github.com/snehilvj/dash-mantine-components/pull/787) by @budescode
+- Added `Lightbox` component. [PR 760](https://github.com/snehilvj/dash-mantine-components/pull/760) by @rudibroekhuizen
+- Added `RollingNumber` component. [PR 758](https://github.com/snehilvj/dash-mantine-components/pull/758) by @budescode
+- Added `Toggle` component. [PR 762](https://github.com/snehilvj/dash-mantine-components/pull/762) by @budescode
+- Added `Schedule` component. [PR 755](https://github.com/snehilvj/dash-mantine-components/pull/755) by @SchutteAndrew
+- Added `InlineDateTimePicker` component [PR 773](https://github.com/snehilvj/dash-mantine-components/pull/773) by @jksinton
+- Added `FloatingWindow` components [PR 776](https://github.com/snehilvj/dash-mantine-components/pull/776) by @odorikakeru
+- Added `Scroller` component. [PR 774](https://github.com/snehilvj/dash-mantine-components/pull/774) by @budescode
+- Added `MaskInput` component. [PR 763](https://github.com/snehilvj/dash-mantine-components/pull/763) by @budescode
+
+### Added
+- Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
+- Added persistence support for FloatingWindow size and position [PR 788](https://github.com/snehilvj/dash-mantine-components/pull/788) by @AnnMarieW
+
+### Changed
+- Removed the unused `separate` prop from `MaskInput`. It was a no-op in Mantine 9 and is removed from `useMask` in Mantine v10. [PR 791](https://github.com/snehilvj/dash-mantine-components/pull/791) by @budescode
+- Changed the default `keepMountedMode` to `"display-none"` to improve React 19 compatibility with third-party Dash components. Set `keepMountedMode="activity"`
+to opt in to React 19's Activity behavior. [PR 770](https://github.com/snehilvj/dash-mantine-components/pull/770) by @AnnMarieW
+
+### Fixed
+- Fix `CardSection` styling for horizontal and vertical `Card` layouts. [PR 766](https://github.com/snehilvj/dash-mantine-components/pull/766) by @AnnMarieW
+- Fix the `theme` prop type  [PR 782](https://github.com/snehilvj/dash-mantine-components/pull/782) by @AnnMarieW
+ -Added a user-friendly error message when running DMC v3 without the required React 19 version  [PR 786](https://github.com/snehilvj/dash-mantine-components/pull/786) by @AnnMarieW
+
+### Changed
+
+- Improved bundle loading performance by making Carousel asynchronous and moving `Schedule` and `Lightbox` stylesheets into their respective async chunks. [PR 769](https://github.com/snehilvj/dash-mantine-components/pull/769) by @AnnMarieW
+
+
+# 3.0.0
+
+**See live examples and complete changelog in [Dash Mantine Components v3 Release](https://www.dash-mantine-components.com/release-3-0-0)**
+
+### Breaking Changes
+
+See the [Mantine v9 migration guide](https://mantine.dev/guides/7x-to-8x/) for additional details on upstream changes.
+
+See the [Dash Mantine Components Migration Guide](https://www.dash-mantine-components.com/migration) for details on migrating Dash apps.
+
+- DMC v3 requires Dash >= 4.5 and React 19.2.4. PR738
+- `TypographyStylesProvider` renamed to `Typography`. PR738
+- `Grid`: Renamed `gutter` to `gap`. PR738
+- `Popover` and `Tooltip`: Removed `positionDependencies`. PR738
+- `Spoiler`: Renamed `initialState` to `defaultExpanded`. PR746
+- Default theme updates for light variant colors, border radius, and font weights. See the migration guide for details.
+
+### New Components
+
+- Added `Pill` component. PR746
+- Added `Marquee` component. [PR 753](https://github.com/snehilvj/dash-mantine-components/pull/753) by @budescode 
+- Added `Splitter`: Provides a resizable split-pane layout. [PR750](https://github.com/snehilvj/dash-mantine-components/pull/753) by @datenzauberai
+
+### Added
+- `Collapse`: Updated the internal prop from `in` to `expanded`. The DMC API continues to use `opened`. Added `orientation="horizontal"` and `keepMounted`. PR738
+- `Card`: Added `orientation="horizontal"`.
+- `Checkbox.Group`: Added `maxSelectedValues`.
+- Input components: Added `loading` and `loadingPosition`.
+- `MultiSelect` and `TagsInput`: Added `renderPill` and `withPillsReorder`.
+- Clearable inputs: Added `clearSectionMode`.
+- `PasswordInput`: Added `visibilityToggleFocusable`.
+- `ColorInput`: Added `fullWidth`
+- `Highlight`: Added per-term colors, `wholeWord`, `caseInsensitive`, and `accentInsensitive`.
+- `Pagination`: Added `startValue`, support for input size values, responsive layout, and function support for `formatLabel`.
+- `Slider` and `RangeSlider`: Added vertical orientation and support for hidden marks. `Slider` also adds `thumbLabel`, `thumbProps`, and `startPointValue`. `RangeSlider` adds `thumbLabel`, `thumbValueText`, and `hiddenInputProps`.
+- `SimpleGrid`: Added `minColWidth`, `autoFlow`, and `autoRows`.
+- `DatePicker`: Added `fullWidth` to the calendar.
+- Date pickers: Added function support for `valueFormat` and `valueFormatter`, plus `withNativeLevelSupport` and `yearsSelectRange`.
+- `DateTimePicker`: Added `type="range"`.
+- `MonthPickerInput` and `YearPickerInput`: Added `presets`.
+- `TimePicker`: Added `type="duration"` and closes the dropdown when a preset is selected.
+- `ScrollArea`: Added `startScrollPosition` and `verticalScrollbarPosition`.
+- `Stepper`, `Tree`, `Accordion`, `NavLink`, and `Tabs.Panel`: Added `keepMounted`.
+- `Stepper`: Added `labelPosition`
+- `Accordion`: Added `disableCollapse`.
+- `Indicator`: Added `maxValue`, `showZero`, and support for `offset={{x, y}}`.
+- `NumberInput`: Added `selectAllOnFocus`.
+- `RingProgress`: Added `sectionGap`, `startAngle`, and `transitionDuration`.
+- `List`: Added `start` and `reversed`.
+- `JsonInput`: Added `indentSpaces`.
+- `Rating`: Added `allowClear`.
+- `Grid`: Added `rowGap`, `columnGap`, and `GridCol.align`.
+- `Checkbox`: Added `readOnly` and `withErrorStyles`.
+- `Spoiler`: Added `showAriaLabel` and `hideAriaLabel`.
+- `ColorPicker`: Added `name` and `hiddenInputProps`.
+- `MantineProvider`: Added `useV8CssVariablesResolver` and enabled function values for `cssVariablesResolver` and `getRootElement`.
+- `SegmentedControl`: Added support for generic and primitive value types.
+- `Select` and `MultiSelect`: Added support for primitive values.
+- `MultiSelect`: Added support for `ComboboxGenericData`.
+- `Tree`: Added support for `withLines`.
+- `Text` and `Blockquote`: Added `textWrap`.
+- `Textarea`: Added `bottomSection` and `bottomSectionProps`.
+- `CodeHighlight`: Added `withLineNumbers`, `radius`, `withBorder`, and `withFirstLineIndentation`.
+- `Combobox`: Added `floatingHeight`.
+- `Notifications`: Added `autoClose`, `withAutoCloseProgress`, `allowDragDismiss`, `allowScrollDismiss`, `pauseOnHover`, and `layout`.
+- `Tooltip`: Added `interactive`.
+- `Popover`: Added `hideDetached`, `preventPositionChangeWhenVisible`, and `clickOutsideCapture`.
+- `Hovercard`: `events`, `interactive`, `role` and `returnFocus` 
+- `Timeline`: Added `opposite` and `alternate`.
+- `DonutChart` and `PieChart`: Added `withLegend`, `legendProps`, and `labelsType="name"`.
+- `Funnel`: Added `withLegend` and `legendProps`.
+- `Heatmap`: Added `withLegend`, `legendLabels`, and `monthLabelsPosition`.
+- Inputs: Added success state support.
+- Chart components: Added `accessibilityLayer`, `withBrush`, `brushProps`, `referenceAreas`, and `referenceDots` to shared chart props.
+- `AreaChart`, `BarChart`, `CompositeChart`, and `LineChart`: Added `brushDragEnd`.
+
+
+### Updated
+
+- Updated to Mantine 9.7.4 and Recharts 3.1.2. PR756
+- Updated `clickData` and `hoverData` for Recharts v3.
+- Updated webpack to handle `jsx-runtime` for React 19, following Dash PR #3880. Added a runtime error message when React 19 is not used. PR738
+- Updated GitHub workflows to use React 19. PR738
+- Updated `DEFAULT_THEME` for Mantine 9. PR746
+- `ScatterChart`: Removed invalid props.
+- Simplified state handling in several controlled components. [PR752 ](https://github.com/snehilvj/dash-mantine-components/pull/752) by AnnMarieW
+
+### PRs for Mantine 9 Updates by @AnnMarieW
+ - [#738](https://github.com/snehilvj/dash-mantine-components/pull/738)  Initial update including breaking changes.
+ - [#746](https://github.com/snehilvj/dash-mantine-components/pull/746)  Adding props and new features (mostly from Mantine 9.0.0)
+ - [#748](https://github.com/snehilvj/dash-mantine-components/pull/748)  Adding props and new features (mostly from Mantine 9.1 through 9.7)
+
+# 2.8.1
+
+### Added
+
+- Added `debouncedChecked` prop to `Tree` component #742 by @AnnMarieW
+
+### Fixed
+- Fixed  `preset` type in datepicker components #740 by @AnnMarieW
+- Fixed `Select` with `debounce` and `clearable` so clearing the value updates correctly. #744 by @AnnMarieW
+- Fixed `polarAngleAxisProps` in `RadarChart` so functions are accepted. #747 by @budescode
+
+# 2.8.0
+
+### Added
+
+- Added Heatmap component #725 by @AnnMarieW
+- Enable functions in `valueLabelProps` in `BarChart`  #724 by @almostBurtMacklin 
+
+- Updated RadarChart: #726 by @AnnMarieW
+  - allow for functions in props passed to Recharts.
+  - added props: `withTooltip`, `tooltipProps`, `tooltipAnimationDuration`, `withDots`, `dotProps`, `activeDotProps`
+
+- Added `getStyleNonce` prop to `MantineProvider`  #731 by @AnnMarieW
+
+### Fixed
+
+- Fixed a CSS specificity issue where Highlight.js styles associated with `dcc.Markdown` could override the dark theme styling of `dmc.CodeHighlight`. #732 by @AnnMarieW
+
+# 2.7.0
+
+### Added
+
+- Added  two features to `NavLink` to improve route-based active state without requiring callbacks. #719 by @AnnMarieW
+  - `active="exact-with-search"` matches both pathname and query parameters.
+  - `active="children"` sets parent link to active if any child links are active.
+  
+- Added `buttonProps` to `Button`, `ActionIcon`, `UnstyledButton`, `CopyButton` components to allow passing props directly to the underlying button element. #716 by @AnnMarieW
+
+
+### Changed
+- Updated to Mantine 8.3.18  Last Mantine V8 release.
+
+# 2.6.1
+
+### Fixed
+
+- Add missing import of `dmc-code.css` to `InlineCodeHighlight`. #704 by @antonymilne
+- Unknown code highlight language now defaults to `plaintext` rather than `markdown`. #704
+
+
+### Changed
+- Updated to Mantine 8.3.17 #705
+
+# 2.6.0
+
+### Added
+- Added `ColorSchemeToggle` to switch between light and dark themes without a callback.  The current scheme is persisted
+in localStorage (mantine-color-scheme-value).  Also added the `pre_render_color_scheme()` helper, which sets the color
+scheme before the app renders on page load or refresh, preventing flashes of the wrong theme. #693 by @AnnMarieW
+
+
+### Fixed
+- Fixed `NumberInput` clamping when `max=None` #697 by @AnnMarieW
+- Fixed prop types in `Grid` and `SimpleGrid` #698 by @AnnMarieW
+
+### Changed
+- Updated to Mantine 8.3.14 #699
+
+# 2.5.1  
+
+### Fixed
+- Fixed more Python type generation by including improvements available in latest dash version. #692
+
+
+# 2.5.0
+
+### Added
+- Added `TableOfContents` component #513 by @deadkex
+
+- Exposed `MantineCore` and `MantineHooks` on the global window object for use in custom Dash 
+components. This enables building custom Dash components that depend on Mantine components or hooks while remaining
+compatible with Dash Mantine Components. #653 by @BSd3v
+
+- AppShell: Add static `mode` support for nested app shells
+- Added `selectFirstOptionOnDropdownOpen` and `openOnFocus`props to Combobox based components.
+
+### Fixed
+- Fixed `PinInput` so that `value` can be set initially and in a callback. #684 by @AnnMarieW
+- Fixed Python type generation, #688  and #685 by @AnnMarieW
+
+### Changed
+- Updated to Mantine 8.3.13
+
+# 2.4.1
+
+### Added
+- Added `withAlignedLabels` prop to support offsetting the selected check icon in `Select` and `MultiSelect` #675 by @AnnMarieW.
+- Added `anchorProps` prop to `Anchor` by @jksinton 
+
+### Fixed
+- Fixed race condition in debounced value updates #671 by @AnnMarieW
+
+### Changed
+- Updated to Mantine (8.3.10),  Recharts (2.15.4), and TipTap (3.14.0) #675 
+
+# 2.4.0
+
+### Added
+
+- Two new copy to clipboard components #662 by @AnnMarieW
+    - `CopyButton` a ready-to-use copy button with customizable text, icons, and colors to indicate copy state.
+    - `CustomCopyButton` a fully customizable component using JavaScript function props for advanced use-cases.
+
+- Added function as prop support for `xAxisProps`, `yAxisProps`, `gridProps`, `rightYAxisProps` (and `zAxisProps` for BubbleChart) in `AreaChart`, `BarChart`, `BubbleChart`, `CompositeChart`, `LineChart`, and `ScatterChart`. #661 by @AnnMarieW
+
+- RichTextEditor updates:
+    - Added `dash_mantine_components.getEditor(id)` function to access the Tiptap editor instance in clientside callbacks. #666 by @AnnMarieW
+    - Added `focus` prop to control the cursor of the `Rich Text Editor` #665 by @chgiesse
+    - Added `editable` prop to `Rich Text Editor` #665
+    - Enabled code highlighting with the `CodeBlockLowlight` extension #663 by @AnnMarieW
+
+### Fixed
+
+- removed random react key generation which led to keys never match up between renders and would force component rerenders. #664 chgiesse
+
+### Changed
+
+- Updated to latest Mantine (8.3.6) #667 by @AnnMarieW
+
+
+# 2.3.0
+
+### Added
+
+- New `scrollTo` prop for `ScrollArea` #645 by @AnnMarieW
+- New `ScrollAreaAutoheight` component. #645
+
+- added `DirectionProvider` to handle RTL (right-to-left) text direction.  #650 by @AnnMarieW
+- added `debounce` prop to `Autocomplete #654 by @AnnMarieW
+- added support for new text style features from TipTap 3: BackgroundColor, FontFamily, FontSize, LineHeight.  #657 By @AnnMarieW
+
+The following new features available in Mantine 8.3.0 were added in #655 by @AnnMarieW
+- `MiniCalendar` component
+- `orientation` prop for `Progress`.  Now supports both horizontal and vertical orientation
+- `clearSearchOnChange` prop for `MultiSelect` - to clear search input when an item is selected
+- `reverseTimeControlsList`  prop for `TimePicker` -  to reverse the order of time controls in the dropdown. Use this option if you want the order of controls to match keyboard controls (up and down arrow) direction.
+
+### Fixed
+
+- BarChart: Added default `valueFormatter` to prevent rendering issues when `valueFormatter` is undefined. #464 by @AnnMarieW
+
+
+### Changed
+
+- Updated to latest Mantine (8.3.1) #650 by @AnnMarieW
+- `RichTextEditor` now uses Tiptap 3 (Mantine 8.3.0 recommendation). . No known breaking changes, but customizations may be affected.  See our [migration guide,](https://www.dash-mantine-components.com/migration).  #657 by @AnnMarieW
+
+# 2.2.1
+
+### Fixed
+
+- Fixed `MultiSelect` and `Select` so that changes to the `data` and `value` are batched so they only trigger a single callback. #637 by @AnnMarieW
+- Fixed a regression where Navlinks with `children` did not open/close on click. #633 by @AnnMarieW
+
+### Changed
+- Upgraded to latest Mantine (8.2.7) #638 by @AnnMarieW
+
+# 2.2.0
+
+See details and examples in the [DMC 2.2.0 Release Announcement](https://www.dash-mantine-components.com/release-2-2-0)
+
+### Added
+
+- Added support for custom toolbar controls in `RichTextEditor` #629 by @BSd3v
+- Added `clearSearchOnFocus` prop to `Select`  #627 by @AnnMarieW
+
+The following was added in #625 by @AnnMarieW
+- `attributes` prop – Pass custom attributes to inner elements of components that support the Styles API.
+- `strategy` prop for `Container` – Added `strategy="grid"` option for grid-based layouts with breakout features.
+- `target` prop for `Tooltip` – Specify tooltip targets using a selector, HTML element, or ref, as an alternative to children.
+- `chevronIconSize` prop for `Accordion` – Control the size of the default chevron icon independently from `chevronSize`.
+- `keepMounted` prop for `Collapse` – Keep collapsed content in the DOM while hidden.
+- `autoSelectOnBlur` prop for `Select` and `Autocomplete` – Automatically select the highlighted option when the input loses focus.
+
+
+### Fixed
+- Fixed CSS for `CodeHighlight` so it works when `dcc.Markdown` and/or `dash-ag-grid` are also used in the same app. #625 by @AnnMarieW
+
+
+### Changed
+- Upgraded to latest Mantine (8.2.5) #632 by @AnnMarieW
+
 # 2.2.0rc1
 
 ### Fixed
@@ -20,7 +348,7 @@
 - Added  Modal Stack and Drawer Stack components  #606 by @AnnMarieW
   - Introduced `ModalStack` / `ManagedModal` and `DrawerStack` / `ManagedDrawer` for managing stacked modals and drawers.
   - `ModalStack` and `DrawerStack` accept the Dash props: `open`, `close`, `toggle`, and `closeAll` to control visibility, and a read-only `state` prop to track which children are open.
- 
+
 - Added Props #609 by @AnnMarieW
   - `headerControlOrderProp` to calendar components
   - `presets` to `DatePicker` and  `DateTimePicker`
@@ -69,7 +397,7 @@
 ### Added
 - Added `tableProps` and `tabularNums` props to `Table` #587 by @AnnMarieW
 - Added `TableScrollContainer` component #587 by @AnnMarieW
-- 
+-
 ### Fixed
 - Fixed issue for components as props for `Timeline`, `Stepper`, `CodeHighlight` and `SegmentedControl`. #555 by @BSd3v
 - Removed unused async files #587 by @AnnMarieW
@@ -100,7 +428,7 @@
 
 ### Fixed
 
-- Reverted PR #523, which introduced errors in the `Notification` component (reported in issue #542).  
+- Reverted PR #523, which introduced errors in the `Notification` component (reported in issue #542).
 - Resolved an issue in the `Stepper` component where it failed to render correctly when using custom icons or other components as props.  #544 by @BSd3v
 
 # 1.1.0
@@ -111,10 +439,10 @@
 
 ### Changed
 
-- Complex components such as `CodeHighlightTabs`, and `Stepper` are now rendered by the dash ecosystem when using dash 3+. Dash 2 falls back on `dash-extensions-js` to render via `React.createElement` (by @emilhe). This enables the use of these components in callbacks as triggers. #531 @BSd3v 
+- Complex components such as `CodeHighlightTabs`, and `Stepper` are now rendered by the dash ecosystem when using dash 3+. Dash 2 falls back on `dash-extensions-js` to render via `React.createElement` (by @emilhe). This enables the use of these components in callbacks as triggers. #531 @BSd3v
 - Upgraded to latest Mantine (7.17.2)
 
-### fixed 
+### fixed
  - Fixed `TagsInput` initial value being cleared after user update (regression introduced in 1.0.0)  #533 by AnnMarieW
 
 

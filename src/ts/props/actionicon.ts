@@ -19,7 +19,7 @@ export interface ActionIconProps extends BoxProps, StylesApiProps {
     /** Key of `theme.colors` or any valid CSS color. Default value is `theme.primaryColor`.  */
     color?: MantineColor;
     /** Key of `theme.radius` or any valid CSS value to set border-radius. Numbers are converted to rem. `theme.defaultRadius` by default. */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Gradient data used when `variant="gradient"`, default value is `theme.defaultGradient` */
     gradient?: MantineGradient;
     /** Sets `disabled` and `data-disabled` attributes on the button element */
@@ -28,4 +28,6 @@ export interface ActionIconProps extends BoxProps, StylesApiProps {
     children?: React.ReactNode;
     /** Determines whether button text color with filled variant should depend on `background-color`. If luminosity of the `color` prop is less than `theme.luminosityThreshold`, then `theme.white` will be used for text color, otherwise `theme.black`. Overrides `theme.autoContrast`. */
     autoContrast?: boolean;
+    /** Props passed down to the `Button` component */
+    buttonProps?: object;
 }

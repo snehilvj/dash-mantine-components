@@ -1,3 +1,44 @@
+import React from "react";
+
+if (Number.parseInt(React.version.split(".")[0], 10) < 19) {
+    const message = document.createElement("div");
+
+    message.style.cssText = `      
+        padding: 20px;
+        background: #F6F8FA;
+        color: #343541;       
+        font-size: 16px;
+        white-space: pre-wrap;      
+    `;
+
+    message.textContent = `
+REQUIRES REACT 19
+
+dash-mantine-components v3 requires:
+- Dash 4.5 or later
+- React 19.2.4 or later
+
+
+1. Set the React version in your app:
+
+   import dash
+   dash._dash_renderer._set_react_version("19.2.4")
+
+   app = dash.Dash()
+   
+2.  Or set the REACT_VERSION environment variable when running your app
+
+   REACT_VERSION=19.2.4 python app.py
+
+Your app is currently using React ${React.version}.
+For more information, see https://www.dash-mantine-components.com/migration
+`;
+
+    document.body.prepend(message);
+}
+
+
+
 import AreaChart from './components/charts/AreaChart';
 import BarChart from './components/charts/BarChart';
 import BubbleChart from './components/charts/BubbleChart';
@@ -20,6 +61,7 @@ import Burger from './components/core/Burger';
 import Center from './components/core/Center';
 import Code from './components/core/Code';
 import Collapse from './components/core/Collapse';
+import ColorSchemeToggle from './components/core/ColorSchemeToggle';
 import Container from './components/core/Container';
 import Divider from './components/core/Divider';
 import Drawer from './components/core/drawer/Drawer';
@@ -27,7 +69,11 @@ import DrawerStack from './components/core/drawer/DrawerStack';
 import ManagedDrawer from './components/core/drawer/ManagedDrawer';
 import Fieldset from './components/core/Fieldset';
 import Flex from './components/core/Flex';
+import FloatingWindow from './components/core/floating-window/FloatingWindow';
+import FloatingWindowResizeHandle from './components/core/floating-window/FloatingWindowResizeHandle';
+import FunnelChart from './components/charts/FunnelChart';
 import Group from './components/core/Group';
+import Heatmap from './components/charts/Heatmap';
 import Highlight from './components/core/Highlight';
 import Indicator from './components/core/Indicator';
 import InputWrapper from './components/core/input/InputWrapper';
@@ -35,22 +81,30 @@ import Kbd from './components/core/Kbd';
 import Loader from './components/core/Loader';
 import LoadingOverlay from './components/core/LoadingOverlay';
 import Mark from './components/core/Mark';
+import Marquee from './components/core/Marquee';
 import Modal from './components/core/modal/Modal';
 import ModalStack from './components/core/modal/ModalStack';
 import ManagedModal from './components/core/modal/ManagedModal';
-import NavLink from './components/core/NavLink';
+import NavLink from './components/core/navlink/NavLink';
 import NumberFormatter from './components/core/NumberFormatter';
 import Overlay from './components/core/Overlay';
+import OverflowList from './components/core/OverflowList';
 import Pagination from './components/core/Pagination';
 import Paper from './components/core/Paper';
+import Pill from './components/core/Pill';
 import Rating from './components/core/Rating';
 import RingProgress from './components/core/RingProgress';
-import ScrollArea from './components/core/ScrollArea';
+import RollingNumber from './components/core/RollingNumber';
+import ScrollArea from './components/core/scrollarea/ScrollArea';
+import ScrollAreaAutosize from './components/core/scrollarea/ScrollAreaAutosize';
+import Scroller from './components/core/Scroller';
 import SegmentedControl from './components/core/SegmentedControl';
 import SimpleGrid from './components/core/SimpleGrid';
 import Skeleton from './components/core/Skeleton';
 import Space from './components/core/Space';
 import Spoiler from './components/core/Spoiler';
+import Splitter from './components/core/splitter/Splitter';
+import SplitterPane from './components/core/splitter/SplitterPane';
 import Stack from './components/core/Stack';
 import Switch from './components/core/Switch';
 import Text from './components/core/Text';
@@ -75,7 +129,10 @@ import ActionIcon from './components/core/button/ActionIcon';
 import ActionIconGroup from './components/core/button/ActionIconGroup';
 import Button from './components/core/button/Button';
 import ButtonGroup from './components/core/button/ButtonGroup';
+import CopyButton from './components/core/button/CopyButton';
+import CustomCopyButton from './components/core/button/CustomCopyButton';
 import UnstyledButton from './components/core/button/UnstyledButton';
+import Toggle from './components/core/button/Toggle';
 import Card from './components/core/card/Card';
 import CardSection from './components/core/card/CardSection';
 import Checkbox from './components/core/checkbox/Checkbox';
@@ -97,6 +154,7 @@ import HoverCardTarget from './components/core/hovercard/HoverCardTarget';
 import BackgroundImage from './components/core/image/BackgroundImage';
 import Image from './components/core/image/Image';
 import JsonInput from './components/core/input/JsonInput';
+import MaskInput from './components/core/input/MaskInput';
 import NumberInput from './components/core/input/NumberInput';
 import PasswordInput from './components/core/input/PasswordInput';
 import PinInput from './components/core/input/PinInput';
@@ -152,7 +210,9 @@ import DateInput from './components/dates/DateInput';
 import DatePicker from './components/dates/DatePicker';
 import DatePickerInput from './components/dates/DatePickerInput';
 import DateTimePicker from './components/dates/DateTimePicker';
+import InlineDateTimePicker from './components/dates/InlineDateTimePicker';
 import DatesProvider from './components/dates/DatesProvider';
+import MiniCalendar from './components/dates/MiniCalendar';
 import MonthPickerInput from './components/dates/MonthPickerInput';
 import YearPickerInput from './components/dates/YearPickerInput';
 import TimeGrid from './components/dates/TimeGrid';
@@ -163,6 +223,7 @@ import CarouselSlide from './components/extensions/carousel/CarouselSlide';
 import CodeHighlight from './components/extensions/codehighlight/CodeHighlight';
 import CodeHighlightTabs from './components/extensions/codehighlight/CodeHighlightTabs';
 import InlineCodeHighlight from './components/extensions/codehighlight/InlineCodeHighlight';
+import Lightbox from './components/extensions/lightbox/Lightbox';
 import Notification from './components/extensions/notifications/Notification';
 import NotificationProvider from './components/extensions/notifications/NotificationProvider';
 import NotificationContainer, {
@@ -173,7 +234,12 @@ import NavigationProgressProvider from './components/extensions/nprogress/Naviga
 import MantineProvider from './components/styles/MantineProvider';
 import ChipGroup from './components/core/chip/ChipGroup';
 import RichTextEditor from './components/extensions/richtexteditor/RichTextEditor';
-import TypographyStylesProvider from './components/styles/TypographyStylesProvider';
+import { getEditor } from './utils/editorRegistry';
+import Schedule from './components/extensions/schedule/Schedule';
+import Typography from './components/styles/Typography';
+import DirectionProvider from './components/styles/DirectionProvider';
+import TableOfContents from "./components/core/TableOfContents"
+
 
 export {
     Accordion,
@@ -207,6 +273,8 @@ export {
     Burger,
     Button,
     ButtonGroup,
+    CopyButton,
+    CustomCopyButton,
     Card,
     CardSection,
     Carousel,
@@ -221,6 +289,7 @@ export {
     Code,
     CodeHighlight,
     CodeHighlightTabs,
+    ColorSchemeToggle,
     InlineCodeHighlight,
     Collapse,
     ColorInput,
@@ -239,14 +308,19 @@ export {
     ManagedDrawer,
     Fieldset,
     Flex,
+    FloatingWindow,
+    FloatingWindowResizeHandle,
     FloatingTooltip,
+    FunnelChart,
     Grid,
     GridCol,
     Group,
+    Heatmap,
     Highlight,
     HoverCard,
     HoverCardDropdown,
     HoverCardTarget,
+    InlineDateTimePicker,
     Image,
     Indicator,
     InputWrapper,
@@ -257,14 +331,18 @@ export {
     ListItem,
     Loader,
     LoadingOverlay,
+    MiniCalendar,
     MantineProvider,
     Mark,
+    Marquee,
+    MaskInput,
     Menu,
     MenuDivider,
     MenuDropdown,
     MenuItem,
     MenuLabel,
     MenuTarget,
+    Schedule,
     SubMenu,
     SubMenuDropdown,
     SubMenuItem,
@@ -280,13 +358,16 @@ export {
     Notification,
     NotificationProvider,
     NotificationContainer,
+    Lightbox,
     NumberFormatter,
     NumberInput,
     Overlay,
+    OverflowList,
     Pagination,
     Paper,
     PasswordInput,
     PieChart,
+    Pill,
     PinInput,
     Popover,
     PopoverDropdown,
@@ -303,9 +384,12 @@ export {
     RangeSlider,
     Rating,
     RingProgress,
+    RollingNumber,
     SemiCircleProgress,
     ScatterChart,
     ScrollArea,
+    ScrollAreaAutosize,
+    Scroller,
     SegmentedControl,
     Select,
     SimpleGrid,
@@ -314,11 +398,14 @@ export {
     Space,
     Sparkline,
     Spoiler,
+    Splitter,
+    SplitterPane,
     Stack,
     Stepper,
     StepperCompleted,
     StepperStep,
     Switch,
+    TableOfContents,
     Table,
     TableCaption,
     TableTbody,
@@ -343,12 +430,15 @@ export {
     Timeline,
     TimelineItem,
     Title,
+    Toggle,
     Tree,
     Tooltip,
     UnstyledButton,
     VisuallyHidden,
     YearPickerInput,
-    RichTextEditor,
-    TypographyStylesProvider,
-    appNotifications,
+     RichTextEditor,
+     getEditor,
+     Typography,
+     appNotifications,
+     DirectionProvider,
 };

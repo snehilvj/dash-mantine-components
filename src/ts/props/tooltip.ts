@@ -4,7 +4,7 @@ import { StylesApiProps } from './styles';
 
 export interface TooltipBaseProps extends BoxProps, StylesApiProps {
     /** Target element, must support `ref` prop and `...others` */
-    children: React.ReactNode;
+    children?: React.ReactNode;
     /** Tooltip position relative to target element (`Tooltip` component) or mouse (`Tooltip.Floating` component) */
     position?: FloatingPosition;
     /** Tooltip content */
@@ -12,7 +12,7 @@ export interface TooltipBaseProps extends BoxProps, StylesApiProps {
     /** Determines whether tooltip should be rendered within `Portal`, `true` by default */
     withinPortal?: boolean;
     /** Key of `theme.radius` or any valid CSS value to set border-radius, numbers are converted to rem, `theme.defaultRadius` by default */
-    radius?: MantineRadius;
+    radius?: MantineRadius | number;
     /** Key of `theme.colors` or any valid CSS color, controls tooltip background, by default set based on current color scheme */
     color?: MantineColor;
     /** Determines whether content should be wrapped on to the next line, `false` by default */
@@ -31,4 +31,6 @@ export interface TooltipBaseProps extends BoxProps, StylesApiProps {
      * Overrides theme.autoContrast.
      */
     autoContrast?: boolean;
+    /** Selector, ref of an element or element itself that should be used for positioning */
+    target?: React.RefObject<HTMLElement | null> | HTMLElement | null | string;
 }
