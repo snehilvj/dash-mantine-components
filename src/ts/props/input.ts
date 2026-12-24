@@ -72,15 +72,6 @@ export interface __InputProps {
     inputProps?: Record<string, any>;
 }
 
-export interface InputProps extends BoxProps, __InputProps, StylesApiProps {
-    /** Determines whether the input should have error styles and `aria-invalid` attribute */
-    error?: React.ReactNode;
-    /** Determines whether the input can have multiple lines, for example when `component="textarea"`, `false` by default */
-    multiline?: boolean;
-    /** Determines whether `aria-` and other accessibility attributes should be added to the input, `true` by default */
-    withAria?: boolean;
-}
-
 export interface __BaseInputProps
     extends __InputWrapperProps,
         Omit<__InputProps, 'wrapperProps'> {

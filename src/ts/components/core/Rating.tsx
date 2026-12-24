@@ -38,7 +38,15 @@ interface Props
 }
 
 /** Rating */
-const Rating = ({ setProps, loading_state, value = 0, ...others }: Props) => {
+const Rating = ({
+    setProps,
+    loading_state,
+    persistence,
+    persisted_props,
+    persistence_type,
+    value = 0,
+    ...others
+}: Props) => {
     const [val, setVal] = useState(value);
 
     useDidUpdate(() => {

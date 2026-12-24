@@ -4,9 +4,9 @@
  * For more details, refer to the Dash documentation:
  * Dash 3 for Component Developers - https://dash.plotly.com/dash-3-for-component-developers
  */
-import React, { useState, createElement } from 'react';
+import React, { createElement } from 'react';
 import { DashBaseProps } from 'props/dash';
-import { dissoc, has, includes, isEmpty, isNil, mergeRight, type } from 'ramda';
+import { includes, isEmpty, isNil, type } from 'ramda';
 
 const SIMPLE_COMPONENT_TYPES = ['String', 'Number', 'Null', 'Boolean'];
 const isSimpleComponent = (component) =>

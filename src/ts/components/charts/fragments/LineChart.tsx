@@ -14,7 +14,6 @@ const LineChart = ({
     hoverData,
     clickSeriesName,
     hoverSeriesName,
-    series,
     highlightHover = false,
     lineChartProps,
     activeDotProps,
@@ -108,7 +107,6 @@ const LineChart = ({
         <MantineLineChart
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
             lineChartProps={newProps}
-            series={series}
             activeDotProps={{
                 ...activeDotProps,
                 onClick: handleDotClick,

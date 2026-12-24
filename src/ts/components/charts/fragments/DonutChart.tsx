@@ -1,6 +1,6 @@
 import { DonutChart as MantineDonutChart } from '@mantine/charts';
 import '@mantine/charts/styles.css';
-import React, { useState } from 'react';
+import React from 'react';
 import { getPieClickData, isEventValid } from '../../../utils/charts';
 import { getLoadingState } from '../../../utils/dash3';
 import { Props } from '../DonutChart';

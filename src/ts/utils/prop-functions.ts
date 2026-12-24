@@ -51,7 +51,7 @@ const funcPropsMap = {
     YearPickerInput: ['getYearControlProps'],
 };
 
-// parses functon as props from other props
+// parses functions as props from other props
 export function parseFuncProps(
     comp: string,
     props: Record<string, any>,
@@ -61,7 +61,7 @@ export function parseFuncProps(
 
     if (funcPropsMap[comp]) {
         funcPropsMap[comp].forEach((v) => {
-            if (path([v.split('.')], funcProps)) {
+            if (path(v.split('.'), funcProps)) {
                 funcProps[v] = resolveProp(funcProps[v], context);
             }
         });

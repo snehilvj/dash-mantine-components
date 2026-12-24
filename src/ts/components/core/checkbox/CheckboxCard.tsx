@@ -1,7 +1,6 @@
 import {
     CheckboxCard as MantineCheckboxCard,
     MantineRadius,
-    MantineSize,
 } from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
@@ -20,7 +19,7 @@ interface Props
     defaultChecked?: boolean;
     /** Determines whether the card should have border, `true` by default */
     withBorder?: boolean;
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` `theme.defaultRadius` by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
     radius?: MantineRadius;
     /** To be used with checkbox group */
     value?: string;

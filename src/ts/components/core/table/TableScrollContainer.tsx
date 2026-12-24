@@ -17,9 +17,9 @@ interface Props extends BoxProps, DashBaseProps {
     children?: React.ReactNode;
 }
 
-/** Table ScrollArea */
+/** TableScrollContainer */
 const TableScrollContainer = (props: Props) => {
-    const { setProps, children, ...others } = props;
+    const { setProps, loading_state, children, ...others } = props;
 
     return (
         <Table.ScrollContainer {...others}>{children}</Table.ScrollContainer>

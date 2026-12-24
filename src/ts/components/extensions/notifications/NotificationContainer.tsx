@@ -1,21 +1,18 @@
 import {
     Notifications,
     notifications,
-    useNotifications,
     notificationsStore,
 } from '@mantine/notifications';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
     getLoadingState,
     newRenderDashComponents,
-    getContextPath,
     stringifyId,
 } from '../../../utils/dash3';
 import { MantineColor, MantineRadius } from '@mantine/core';
-import { omit, equals } from 'ramda';
 
 // Define appNotificationHolder as a mutable object
 const appNotificationHolder: Record<string, any> = {};
@@ -38,7 +35,7 @@ export const appNotifications = new Proxy(appNotificationHolder, {
             return undefined; // Prevent errors when symbols are used
         }
         if (key === 'store') {
-            // Call the function when 'state' is accessed
+            // Call the function when 'store' is accessed
             return target[key]();
         }
         return target[key];
@@ -87,7 +84,7 @@ interface Notification extends BoxProps, StylesApiProps {
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Notifications position, `'bottom-right'` by default */
     position?: Position;
-    /** Auto close timeout for all notifications in ms, `false` to disable auto close, can be overwritten for individual notifications in `notifications.show` function, `4000` by defualt */
+    /** Auto close timeout for all notifications in ms, `false` to disable auto close, can be overwritten for individual notifications in `notifications.show` function, `4000` by default */
     autoClose?: number | false;
     /** Notification transition duration in ms, `250` by default */
     transitionDuration?: number;
@@ -125,8 +122,6 @@ const NotificationContainer = (props: Props) => {
         ...others
     } = props;
 
-    const componentPath = getContextPath();
-
     useEffect(() => {
         // Note - the type checking can be removed when it's handled properly in Dash
         if (sendNotifications === undefined || sendNotifications === null)
@@ -136,7 +131,6 @@ const NotificationContainer = (props: Props) => {
             throw new Error(
                 `Expected 'sendNotifications' to be a list of dictionaries but received: ${JSON.stringify(sendNotifications)}`
             );
-            return;
         }
 
         sendNotifications.forEach((notification) => {
@@ -147,7 +141,6 @@ const NotificationContainer = (props: Props) => {
                 throw new Error(
                     `Invalid action: '${action}' passed to action prop; should be one of '${allowedActions.join("','")}'`
                 );
-                return;
             }
             if (
                 !allowedPositions.includes(
@@ -157,7 +150,6 @@ const NotificationContainer = (props: Props) => {
                 throw new Error(
                     `Invalid position: '${realNotification?.position}' passed to position prop; should be one of '${allowedPositions.join("','")}'`
                 );
-                return;
             }
 
             // handle pattern matching  ids
@@ -185,7 +177,6 @@ const NotificationContainer = (props: Props) => {
             throw new Error(
                 `Expected 'hideNotifications' to be a list of ids but received: ${JSON.stringify(hideNotifications)}`
             );
-            return;
         }
 
         hideNotifications.forEach((id) => {

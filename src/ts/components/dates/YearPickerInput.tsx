@@ -15,7 +15,7 @@ interface Props
         DateInputSharedProps,
         YearPickerBaseProps,
         StylesApiProps {
-    /** Dayjs format to display input value, "MMMM D, YYYY" by default  */
+    /** Dayjs format to display input value, "YYYY" by default */
     valueFormat?: string;
     /** An integer that represents the number of times that this element has been submitted */
     n_submit?: number;
@@ -31,8 +31,6 @@ const YearPickerInput = ({
     value,
     type,
     debounce = 0,
-    minDate,
-    maxDate,
     persistence,
     persisted_props,
     persistence_type,
@@ -62,8 +60,6 @@ const YearPickerInput = ({
             onChange={setDate}
             value={date}
             type={type}
-            minDate={minDate}
-            maxDate={maxDate}
             {...parseFuncProps('YearPickerInput', others)}
         />
     );

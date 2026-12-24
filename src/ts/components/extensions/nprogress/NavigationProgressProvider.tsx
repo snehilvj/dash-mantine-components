@@ -6,7 +6,7 @@ import React from 'react';
 interface Props extends DashBaseProps {
     /** Initial progress value, `0` by default */
     initialProgress?: number;
-    /** Key of `theme.colors` of any other valid CSS color, `theme.primaryColor` by default */
+    /** Key of `theme.colors` or any other valid CSS color, `theme.primaryColor` by default */
     color?: MantineColor;
     /** Controls height of the progress bar */
     size?: number;

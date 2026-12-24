@@ -41,13 +41,13 @@ interface Props extends BoxProps, DashBaseProps, StylesApiProps {
     size?: MantineSize;
     /** Key of `theme.radius` or any valid CSS value to set steps border-radius, `"xl"` by default */
     radius?: MantineRadius;
-    /** Determines whether next steps can be selected, `true` by default **/
+    /** Determines whether next steps can be selected, `true` by default */
     allowNextStepsSelect?: boolean;
     /** Determines whether steps should wrap to the next line if no space is available, `true` by default */
     wrap?: boolean;
     /** Determines whether icon color with filled variant should depend on `background-color`. If luminosity of the `color` prop is less than `theme.luminosityThreshold`, then `theme.white` will be used for text color, otherwise `theme.black`. Overrides `theme.autoContrast`. */
     autoContrast?: boolean;
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
 }
 
@@ -65,6 +65,8 @@ const Stepper = ({
         setAct(active);
     }, [active]);
 
+    const componentPath = getContextPath();
+
     return (
         <MantineStepper
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
@@ -73,7 +75,6 @@ const Stepper = ({
             {...others}
         >
             {React.Children.map(children, (child: any, index) => {
-                const componentPath = getContextPath();
                 const { type: childType, props: childProps } =
                     getChildLayout(child);
 

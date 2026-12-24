@@ -21,7 +21,7 @@ interface Props
     size?: MantineSize;
     /** Props passed down to the root element */
     wrapperProps?: Record<string, any>;
-    /** Key of `theme.radius` or any valid CSS value to set `border-radius,` "xl" by default */
+    /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `'xl'` by default */
     radius?: MantineRadius;
     /** Key of `theme.colors` or any valid CSS color to set icon color, by default value depends on `theme.autoContrast` */
     iconColor?: MantineColor;
@@ -29,7 +29,7 @@ interface Props
     autoContrast?: boolean;
     /** Determines whether the component should have checked styles */
     checked?: boolean;
-    /** Determines whether Radio disabled and non-selectable */
+    /** Determines whether Radio is disabled and non-selectable */
     disabled?: boolean;
 }
 

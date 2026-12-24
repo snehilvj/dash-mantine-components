@@ -13,7 +13,7 @@ const LazyPieChart = React.lazy(
 export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Data used to render chart */
     data: PieChartCell[];
-    /** Determines whether the tooltip should be displayed when one of the section is hovered, `true` by default */
+    /** Determines whether the tooltip should be displayed when one of the section is hovered, `false` by default */
     withTooltip?: boolean;
     /** Tooltip animation duration in ms, `0` by default */
     tooltipAnimationDuration?: number;
@@ -31,7 +31,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     withLabels?: boolean;
     /** Determines whether segments labels should have lines that connect the segment with the label, `true` by default */
     withLabelsLine?: boolean;
-    /** Controls chart width and height, height is increased by 40 if `withLabels` prop is set. Cannot be less than `thickness`. `80` by default */
+    /** Controls chart width and height, height is increased by 40 if `withLabels` prop is set. `160` by default */
     size?: number;
     /** Controls width of segments stroke, `1` by default */
     strokeWidth?: number;
@@ -55,7 +55,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     hoverData?: Record<string, any>;
     /** Name of the series that was clicked */
     clickSeriesName?: Record<string, any>;
-    /** Name of the series that is hovered*/
+    /** Name of the series that is hovered */
     hoverSeriesName?: Record<string, any>;
 }
 

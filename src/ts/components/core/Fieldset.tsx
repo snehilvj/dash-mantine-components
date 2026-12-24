@@ -6,13 +6,13 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /** disables all inputs and buttons inside the fieldset:*/
+    /** Disables all inputs and buttons inside the fieldset */
     disabled?: boolean;
     /** Fieldset legend */
     legend?: React.ReactNode;
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
     radius?: MantineRadius;
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
 }
 

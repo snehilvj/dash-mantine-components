@@ -1,7 +1,6 @@
 import { BubbleChartDataKey } from '@mantine/charts';
 import { MantineColor } from '@mantine/core';
 import { BoxProps } from 'props/box';
-import { GridChartBaseProps } from 'props/charts';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React, { Suspense } from 'react';
@@ -43,7 +42,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     clickData?: Record<string, any>;
     /** Hover data */
     hoverData?: Record<string, any>;
-    /** A function to format values on Y axis and inside the tooltip. See https://www.dash-mantine-components.com/functions-as-props */
+    /** A function to format z axis values inside the tooltip. See https://www.dash-mantine-components.com/functions-as-props */
     valueFormatter?: any;
 }
 

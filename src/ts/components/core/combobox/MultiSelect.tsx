@@ -125,7 +125,7 @@ const MultiSelect = ({
                 data-dash-is-loading={
                     getLoadingState(loading_state) || undefined
                 }
-                {...parseFuncProps('Select', others)}
+                {...parseFuncProps('MultiSelect', others)}
                 onKeyDown={handleKeyDown}
                 onBlur={handleBlur}
                 data={options}

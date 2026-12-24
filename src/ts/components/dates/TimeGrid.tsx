@@ -1,9 +1,7 @@
 import { TimeGrid as MantineTimeGrid, getTimeRange } from '@mantine/dates';
 import { useDidUpdate } from '@mantine/hooks';
-import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { TimeGridProps } from 'props/dates';
-import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
 import { setPersistence } from '../../utils/dash3';
 
@@ -15,6 +13,7 @@ interface Props extends DashBaseProps, PersistenceProps, TimeGridProps {
 /** TimeGrid captures time value from the user with a predefined set of options */
 const TimeGrid = ({
     setProps,
+    loading_state,
     value = '',
     timeRangeData,
     data,

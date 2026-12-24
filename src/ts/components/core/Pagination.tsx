@@ -8,7 +8,7 @@ import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React from 'react';
-import { setPersistence, getLoadingState } from '../../utils/dash3';
+import { setPersistence } from '../../utils/dash3';
 
 interface Props
     extends BoxProps,

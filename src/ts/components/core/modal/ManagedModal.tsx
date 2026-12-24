@@ -1,25 +1,18 @@
-import { Modal as MantineModal } from '@mantine/core';
 import { DashBaseProps } from 'props/dash';
 import { ModalProps } from 'props/modal';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
-import { getLoadingState } from '../../../utils/dash3';
+import React from 'react';
 
 interface Props
     extends Omit<DashBaseProps, 'id'>,
         Omit<ModalProps, 'opened'>,
         StylesApiProps {
-    /** Unique ID to identify this component. Required for use with StackModal */
+    /** Unique ID to identify this component. Required for use with ModalStack */
     id: string;
 }
 
-/**  Managed Model for StackModal */
-const ManagedModal = ({
-    children,
-    setProps,
-    loading_state,
-    ...others
-}: Props) => {
+/** Managed Modal for ModalStack */
+const ManagedModal = ({ children }: Props) => {
     return <>{children}</>;
 };
 

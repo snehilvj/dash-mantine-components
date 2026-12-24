@@ -30,7 +30,7 @@ interface Props
      * - `partial`: Active if `pathname` starts with `href` (for subpages).
      */
     active?: boolean | 'exact' | 'partial';
-    /** Key of `theme.colors` of any valid CSS color to control active styles, `theme.primaryColor` by default */
+    /** Key of `theme.colors` or any valid CSS color to control active styles, `theme.primaryColor` by default */
     color?: MantineColor;
     /** href */
     href?: string;
@@ -87,7 +87,7 @@ const NavLink = ({
         pathnameToActive(window.location.pathname);
 
         if (typeof active === 'string') {
-            History.onChange(() => {
+            return History.onChange(() => {
                 pathnameToActive(window.location.pathname);
             });
         }

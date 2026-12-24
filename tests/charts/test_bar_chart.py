@@ -113,7 +113,7 @@ def test_002ba_barchart(dash_duo):
     assert dash_duo.get_logs() == []
 
 
-def test_value_labels_on_bar_chart(dash_duo):
+def test_003ba_barchart_value_labels(dash_duo):
     component = dmc.Group(
         [
             dmc.Title(

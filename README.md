@@ -32,14 +32,14 @@ pip install dash-mantine-components
 from datetime import date
 
 import dash
-from dash import Dash, Input, Output, callback, html
+from dash import Dash, Input, Output, callback
 from dash.exceptions import PreventUpdate
 
 import dash_mantine_components as dmc
 
 dash._dash_renderer._set_react_version('18.2.0')
 
-app = Dash(__name__, external_stylesheets=dmc.styles.ALL)
+app = Dash(__name__)
 
 app.layout = dmc.MantineProvider(
     [
@@ -67,7 +67,7 @@ def update_output(d):
 
 
 if __name__ == "__main__":
-    app.run_server(debug=True)
+    app.run(debug=True)
 ```
 
 ## 📚 Documentation 

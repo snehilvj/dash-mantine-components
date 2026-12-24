@@ -18,7 +18,7 @@ interface Props extends MantineProviderProps {
     id?: string;
 }
 
-/* MantineProvider */
+/** MantineProvider */
 const MantineProvider = (props: Props) => {
     const { children, ...others } = props;
 

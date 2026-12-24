@@ -44,8 +44,6 @@ const DatePickerInput = ({
     type = 'default',
     value,
     debounce = false,
-    minDate,
-    maxDate,
     disabledDates,
     popoverProps,
     persistence,
@@ -104,8 +102,6 @@ const DatePickerInput = ({
                 onChange={setDate}
                 value={date}
                 type={type}
-                minDate={minDate}
-                maxDate={maxDate}
                 excludeDate={
                     Array.isArray(disabledDates)
                         ? isExcluded

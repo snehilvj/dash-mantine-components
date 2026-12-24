@@ -2,8 +2,9 @@ import { Table } from '@mantine/core';
 import { TableElementProps } from 'props/table';
 import React from 'react';
 
+/** TableTh */
 const TableTh = (props: TableElementProps) => {
-    const { setProps, tableProps, children, ...others } = props;
+    const { setProps, loading_state, tableProps, children, ...others } = props;
 
     return (
         <Table.Th {...others} {...tableProps}>

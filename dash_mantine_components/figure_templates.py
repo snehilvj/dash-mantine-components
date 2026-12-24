@@ -28,7 +28,7 @@ def add_figure_templates(default=None):
 
     colors = DEFAULT_THEME["colors"]
     font_family = DEFAULT_THEME["fontFamily"]
-    # pallet generated from https://www.learnui.design/tools/data-color-picker.html#palette
+    # palette generated from https://www.learnui.design/tools/data-color-picker.html#palette
     custom_colorscale = [
         "#1864ab",  # blue[9]
         "#7065b9",
@@ -69,7 +69,7 @@ def add_figure_templates(default=None):
     }
 
     def make_template(name):
-        #Start with either a light or dark Plotly template
+        # Start with either a light or dark Plotly template
         base = "plotly_white" if name == "light" else "plotly_dark"
         template = copy.deepcopy(pio.templates[base])
 
@@ -110,7 +110,7 @@ def add_figure_templates(default=None):
         return template
 
 
-    # #register templates
+    # register templates
     pio.templates["mantine_light"] = make_template("light")
     pio.templates["mantine_dark"] = make_template("dark")
 

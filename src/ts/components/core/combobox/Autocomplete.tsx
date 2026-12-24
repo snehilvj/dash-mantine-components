@@ -37,6 +37,9 @@ interface Props
 const Autocomplete = ({
     setProps,
     loading_state,
+    persistence,
+    persisted_props,
+    persistence_type,
     data = [],
     value,
     ...others

@@ -19,11 +19,15 @@ interface Props
         DateInputSharedProps,
         MonthPickerBaseProps,
         StylesApiProps {
-    /** Dayjs format to display input value, "MMMM D, YYYY" by default  */
+    /** Dayjs format to display input value, "MMMM YYYY" by default */
     valueFormat?: string;
     /** An integer that represents the number of times that this element has been submitted */
     n_submit?: number;
-    /** Debounce time in ms */
+    /**
+     * (boolean | number; default False): If True, changes to input will be sent back to the Dash server only on enter or when losing focus.
+     * If it's False, it will send the value back on every change. If a number, it will not send anything back to the Dash server until
+     * the user has stopped typing for that number of milliseconds.
+     */
     debounce?: boolean | number;
 }
 
@@ -33,10 +37,8 @@ const MonthPickerInput = ({
     loading_state,
     n_submit = 0,
     value,
-    type,
+    type = 'default',
     debounce = false,
-    minDate,
-    maxDate,
     popoverProps,
     persistence,
     persisted_props,
@@ -89,8 +91,6 @@ const MonthPickerInput = ({
                 onChange={setDate}
                 value={date}
                 type={type}
-                minDate={minDate}
-                maxDate={maxDate}
                 popoverProps={{ returnFocus: true, ...popoverProps }}
                 {...parseFuncProps('MonthPickerInput', others)}
             />

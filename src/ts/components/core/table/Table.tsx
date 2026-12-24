@@ -27,7 +27,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     horizontalSpacing?: MantineSpacing;
     /** Vertical cells spacing, key of `theme.spacing` or any valid CSS value for padding, numbers are converted to rem, default value is `xs` */
     verticalSpacing?: MantineSpacing;
-    /** Determines whether every odd/even row background should be changed to `strippedColor`, if set to `true`, then `odd` value will be used, `false` by default  */
+    /** Determines whether every odd/even row background should be changed to `stripedColor`, if set to `true`, then `odd` value will be used, `false` by default  */
     striped?: boolean | 'odd' | 'even';
     /** Background color of striped rows, key of `theme.colors` or any valid CSS color */
     stripedColor?: MantineColor;

@@ -89,7 +89,7 @@ const TagsInput = ({
     return (
         <MantineTagsInput
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            {...parseFuncProps('Select', others)}
+            {...parseFuncProps('TagsInput', others)}
             data={options}
             onChange={setSelected}
             value={selected}

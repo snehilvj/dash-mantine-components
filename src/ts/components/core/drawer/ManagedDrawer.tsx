@@ -1,9 +1,8 @@
-import { Drawer as MantineDrawer, MantineRadius } from '@mantine/core';
+import { MantineRadius } from '@mantine/core';
 import { DashBaseProps } from 'props/dash';
 import { ModalBaseOverlayProps, ModalBaseProps } from 'props/modal';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
-import { getLoadingState } from '../../../utils/dash3';
+import React from 'react';
 
 type DrawerPosition = 'bottom' | 'left' | 'right' | 'top';
 
@@ -33,13 +32,8 @@ interface Props
     closeButtonProps?: object;
 }
 
-/**  Managed Drawer for DrawerStack */
-const ManagedDrawer = ({
-    children,
-    setProps,
-    loading_state,
-    ...others
-}: Props) => {
+/** Managed Drawer for DrawerStack */
+const ManagedDrawer = ({ children }: Props) => {
     return <>{children}</>;
 };
 

@@ -14,7 +14,6 @@ const AreaChart = ({
     hoverData,
     clickSeriesName,
     hoverSeriesName,
-    series,
     highlightHover = false,
     areaChartProps,
     activeDotProps,
@@ -109,7 +108,6 @@ const AreaChart = ({
         <MantineAreaChart
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
             areaChartProps={newProps}
-            series={series}
             activeDotProps={{
                 ...activeDotProps,
                 onClick: handleDotClick,

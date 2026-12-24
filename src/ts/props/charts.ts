@@ -8,9 +8,9 @@ export interface GridChartBaseProps {
     dataKey: string;
     /** Reference lines that should be displayed on the chart */
     referenceLines?: object[];
-    /** Determines whether x-axis should be hidden, `true` by default */
+    /** Determines whether x-axis should be displayed, `true` by default */
     withXAxis?: boolean;
-    /** Determines whether y-axis should be hidden, `true` by default */
+    /** Determines whether y-axis should be displayed, `true` by default */
     withYAxis?: boolean;
     /** Props passed down to the `XAxis` recharts component */
     xAxisProps?: object;
@@ -46,11 +46,11 @@ export interface GridChartBaseProps {
     xAxisLabel?: string;
     /** A label to display next to the y-axis */
     yAxisLabel?: string;
-    /** Determines whether additional y-axis should be displayed on the right side of the chart, false by default*/
+    /** Determines whether additional y-axis should be displayed on the right side of the chart, `false` by default */
     withRightYAxis?: boolean;
     /** Props passed down to the YAxis recharts component rendered on the right side */
     rightYAxisProps?: any;
-    /** Props passed down to the YAxis recharts component rendered on the right side */
+    /** A label to display next to the right y-axis */
     rightYAxisLabel?: any;
     /** A function to format values on Y axis and inside the tooltip. See https://www.dash-mantine-components.com/functions-as-props */
     valueFormatter?: any;

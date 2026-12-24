@@ -6,7 +6,7 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-    /* Content */
+    /** Content */
     children?: React.ReactNode;
     /** Controls `justify-content` CSS property, `'flex-start'` by default */
     justify?: React.CSSProperties['justifyContent'];

@@ -31,7 +31,7 @@ Do not add that yet because it doesn't handle Mantine prop types correctly.
 
 Push updated `package-lock.json`
 
-2. Build source distribution.  
+3. Build source distribution.  
 ```
 npm run dist
 
@@ -39,22 +39,22 @@ npm run dist
 Confirm that this excluded metadata.json file which reduces the package size
 
 
-3. Test your tarball by copying it into a new environment and installing it locally, for example:
+4. Test your tarball by copying it into a new environment and installing it locally, for example:
 ```
 pip install dash-mantine-components-0.14.5.tar.gz
 ```
 
-4. Run the docs with the new release locally
+5. Run the docs with the new release locally
 
-4. Prepare release on the GitHub UI - For more information see [Managing Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+6. Prepare release on the GitHub UI - For more information see [Managing Releases](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
 When in doubt, do an alpha release first
 
-5. Publish on PyPI
+7. Publish on PyPI
 ```
 $ twine upload dist/*
 ```
 
-6. Publish on NPM 
+8. Publish on NPM 
 
 ```
 $ npm publish
@@ -72,7 +72,7 @@ $ npm publish
 My notes from a discussion with alexj
 
 Anything that’s not a major should be safe to just bump. The ones to pay attention to:
-- rect* -  since these all are going to be provided by Dash in actual use anyway, best to pin to  what Dash uses.
+- react* -  since these all are going to be provided by Dash in actual use anyway, best to pin to  what Dash uses.
 - ramda - sometimes makes breaking changes in “major” releases so it’s worth looking at their changelog and seeing if we’re using anything they changed.
 - types/ramda - just match ramda
 - style-loader and css-loader - these are used together within the webpack config. IIRC these particular upgrades don’t require any changes to the config for our normal usage, so most likely it’ll just work. If the bundle builds without errors you’re fine, otherwise need to look at the docs for these packages.

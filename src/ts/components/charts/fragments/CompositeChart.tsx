@@ -93,17 +93,17 @@ const CompositeChart = ({
             chartProps = lineProps ?? {};
         }
 
-        if (dimmed) {
-            chartProps.fillOpacity = 0.1;
-            chartProps.strokeOpacity = 0.2;
-        }
-
         const returnProps: any = {
             ...chartProps,
             onClick: handleSeriesClick,
             onMouseOver: handleSeriesHover,
             onMouseOut: handleHoverEnd,
         };
+
+        if (dimmed) {
+            returnProps.fillOpacity = 0.1;
+            returnProps.strokeOpacity = 0.2;
+        }
 
         return returnProps;
     };

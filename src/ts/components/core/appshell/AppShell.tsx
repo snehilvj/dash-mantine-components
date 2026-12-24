@@ -16,7 +16,7 @@ import { getLoadingState } from '../../../utils/dash3';
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Determines whether associated components should have a border, `true` by default */
     withBorder?: boolean;
-    /** Controls padding of the main section, `0` by default. !important!: use `padding` prop instead of `p`. */
+    /** Controls padding of the main section, `0` by default. !important: use `padding` prop instead of `p`. */
     padding?: MantineSpacing | AppShellResponsiveSize;
     /** AppShell.Navbar configuration, controls width, breakpoints and collapsed state. Required if you use AppShell.Navbar component. */
     navbar?: AppShellNavbarConfiguration;
@@ -30,13 +30,13 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     transitionDuration?: number;
     /** Timing function of all transitions, `ease` by default */
     transitionTimingFunction?: React.CSSProperties['transitionTimingFunction'];
-    /** `z-index` of all associated elements, `200` by default */
+    /** `z-index` of all associated elements, `100` by default */
     zIndex?: string | number;
     /** Determines how Navbar/Aside are arranged relative to Header/Footer, `default` by default */
     layout?: 'default' | 'alt';
-    /** If set, Navbar, Aside, Header and Footer components be hidden */
+    /** If set, Navbar, Aside, Header and Footer components will be hidden */
     disabled?: boolean;
-    /** Determines whether Header and Footer components should include styles to offset scrollbars. Based on `react-remove-scroll`. `true` by default */
+    /** Determines whether Header and Footer components should include styles to offset scrollbars. Based on `react-remove-scroll`. `true` by default for `layout="default"`, `false` for `layout="alt"` */
     offsetScrollbars?: boolean;
     /** Content */
     children: React.ReactNode;

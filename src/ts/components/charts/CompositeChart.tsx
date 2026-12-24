@@ -25,20 +25,20 @@ export interface Props
     data: Record<string, any>[];
     /** An array of objects with `name`, `color` and `type` keys. Determines which data should be consumed from the `data` array. */
     series: CompositeChartSeries[];
-    /** Controls how curve of lines and area series are displayed, `'montone'` by default */
+    /** Controls how curve of lines and area series are displayed, `'monotone'` by default */
     curveType?: CompositeChartCurveType;
-    /** Additional components that are rendered inside `Composite` component */
+    /** Additional components that are rendered inside recharts `ComposedChart` component */
     children?: React.ReactNode;
-    /** Click data for entire dataKey*/
+    /** Click data for entire dataKey */
     clickData?: Record<string, any>;
-    /** Hover data for entire dataKey*/
+    /** Hover data for entire dataKey */
     hoverData?: Record<string, any>;
     /** Determines whether a label with value should be displayed on top of a curve,
      This feature is supported only for Line and Area series */
     withPointLabels?: boolean;
-    /** Determines whether a label with bar value should be displayed on top of each bar, incompatible with `type="stacked"` and `type="percent"`, `false` by default */
+    /** Determines whether a label with bar value should be displayed on top of each bar, `false` by default */
     withBarValueLabel?: boolean;
-    /** Props passed down to recharts `Composite` component */
+    /** Props passed down to recharts `ComposedChart` component */
     composedChartProps?: object;
     /** Props passed down to recharts `Line` component */
     lineProps?: object;
@@ -52,9 +52,9 @@ export interface Props
     activeDotProps?: any;
     /** Name of the series that was clicked */
     clickSeriesName?: Record<string, any>;
-    /** Name of the series that is hovered*/
+    /** Name of the series that is hovered */
     hoverSeriesName?: Record<string, any>;
-    /**Determines whether a hovered series is highlighted. False by default. Mirrors the behaviour when hovering about chart legend items*/
+    /** Determines whether a hovered series is highlighted. False by default. Mirrors the behaviour when hovering over chart legend items */
     highlightHover?: boolean;
     /** Determines whether dots should be displayed, `true` by default */
     withDots?: boolean;

@@ -33,7 +33,7 @@ interface CalendarHeaderSettings {
     withPrevious?: boolean;
     /** Component size */
     size?: MantineSize;
-    /** Controls order, `['previous', 'level', 'next']`` by default */
+    /** Controls order, `['previous', 'level', 'next']` by default */
     headerControlsOrder?: ('next' | 'previous' | 'level')[];
 }
 
@@ -110,7 +110,7 @@ interface MonthSettings {
     size?: MantineSize;
     /** Determines whether controls should be separated by spacing, true by default */
     withCellSpacing?: boolean;
-    /**Determines whether week numbers should be displayed, false by default */
+    /** Determines whether week numbers should be displayed, false by default */
     withWeekNumbers?: boolean;
     /** A function that passes props down Day component  based on date. (See https://www.dash-mantine-components.com/functions-as-props) */
     getDayProps?: any;
