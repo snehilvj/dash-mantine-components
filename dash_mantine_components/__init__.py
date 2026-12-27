@@ -55,6 +55,7 @@ async_resources = [
     "Heatmap",
     "FunnelChart",
     "Schedule",
+    "ResourcesSchedule",
     "Lightbox",
     "Carousel",
     "CarouselSlide"

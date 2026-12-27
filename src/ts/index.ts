@@ -236,6 +236,7 @@ import ChipGroup from './components/core/chip/ChipGroup';
 import RichTextEditor from './components/extensions/richtexteditor/RichTextEditor';
 import { getEditor } from './utils/editorRegistry';
 import Schedule from './components/extensions/schedule/Schedule';
+import ResourcesSchedule from './components/extensions/schedule/ResourcesSchedule';
 import Typography from './components/styles/Typography';
 import DirectionProvider from './components/styles/DirectionProvider';
 import TableOfContents from "./components/core/TableOfContents"
@@ -343,6 +344,7 @@ export {
     MenuLabel,
     MenuTarget,
     Schedule,
+    ResourcesSchedule,
     SubMenu,
     SubMenuDropdown,
     SubMenuItem,
