@@ -35,8 +35,6 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     active?: boolean;
     /** Index of the current step. Updated as the user navigates; set it from a callback to control the tour programmatically */
     step?: number;
-    /** Uncontrolled default step index, `0` by default */
-    defaultStep?: number;
     /** Tour mode. `'guided'` shows steps sequentially, `'beacon'` shows clickable beacons on every target. `'guided'` by default */
     mode?: 'guided' | 'beacon';
     /** Whether to display the overlay, `True` by default */
