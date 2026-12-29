@@ -2,7 +2,6 @@ import { ResourcesSchedule as MantineResourcesSchedule } from '@mantine/schedule
 import type {
     ScheduleEventData,
     ScheduleLabelsOverride,
-    ScheduleLayout,
     ScheduleResourceData,
     ScheduleResourceGroup,
 } from '@mantine/schedule';
@@ -124,8 +123,6 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     locale?: string;
     /** Labels override for i18n */
     labels?: ScheduleLabelsOverride;
-    /** Layout mode */
-    layout?: ScheduleLayout;
 
     /** Border radius */
     radius?: string | number;
@@ -138,6 +135,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const ResourcesSchedule = ({
     setProps,
     events = [],
+    eventClickData,
     date,
     view,
     dayViewProps,
