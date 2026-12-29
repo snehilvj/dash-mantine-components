@@ -11,6 +11,7 @@
 
 ### Fixed
 - Fixed `Menu` and `SubMenu` getting stuck when `opened` was set (for example from a callback): the user could not close them and `opened` did not update. They now update `opened` when they open or close. [PR 803](https://github.com/snehilvj/dash-mantine-components/pull/803) by @codelikepreety
+- Fixed `flexGrow` having no effect on `MultiSelect`, `DateInput`, `DatePickerInput` and `MonthPickerInput` inside a flex container. [#463](https://github.com/snehilvj/dash-mantine-components/issues/463)
 
 ### Deprecated
 - `Spoiler`'s `defaultExpanded` prop is deprecated and has no effect; use `expanded` to set the initial state. [#800](https://github.com/snehilvj/dash-mantine-components/issues/800) by @codelikepreety
