@@ -167,6 +167,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Schedule = ({
     setProps,
     events = [],
+    eventClickData,
     date,
     view,
     withAgenda,
