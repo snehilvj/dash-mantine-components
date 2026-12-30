@@ -27,6 +27,7 @@ interface ResourcesDayViewDashProps {
     withCurrentTimeIndicator?: boolean;
     withCurrentTimeBubble?: boolean;
     withHeader?: boolean;
+    labels?: ScheduleLabelsOverride;
 
     headerFormat?: string;
     slotWidth?: string | number;
@@ -48,6 +49,7 @@ interface ResourcesWeekViewDashProps {
     dayWidth?: string | number;
     startScrollDate?: string;
     startScrollDateTime?: string;
+    scrollAreaProps?: Record<string, any>;
 
     startTime?: string;
     endTime?: string;
@@ -65,6 +67,7 @@ interface ResourcesWeekViewDashProps {
     withCurrentTimeIndicator?: boolean;
     withCurrentTimeBubble?: boolean;
     withHeader?: boolean;
+    labels?: ScheduleLabelsOverride;
 
     highlightBusinessHours?: boolean;
     businessHours?: [string, string];
@@ -123,6 +126,8 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     locale?: string;
     /** Labels override for i18n */
     labels?: ScheduleLabelsOverride;
+    /**Interaction mode Default value: default */
+     mode?: 'default' | 'static';
 
     /** Border radius */
     radius?: string | number;
