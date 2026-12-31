@@ -51,6 +51,7 @@ async_resources = [
     "CodeHighlight",
     "CodeHighlightTabs",
     "InlineCodeHighlight",
+    "JsonViewer",
     "RichTextEditor",
     "Heatmap",
     "FunnelChart",
