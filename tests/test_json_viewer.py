@@ -1,3 +1,5 @@
+import json
+
 import dash_mantine_components as dmc
 from dash import Dash, Input, Output, _dash_renderer, callback, html
 
@@ -60,5 +62,56 @@ def test_001jv_json_viewer(dash_duo):
 
     # selectedPath for the "name" value is the list ["name"]
     dash_duo.wait_for_text_to_equal("#out", "name")
+
+    assert dash_duo.get_logs() == []
+
+
+def test_002jv_persistence(dash_duo):
+    app = Dash(__name__)
+
+    app.layout = dmc.MantineProvider(
+        [
+            dmc.JsonViewer(
+                id="jv",
+                value=DATA,
+                withControls=True,
+                defaultExpandDepth=1,
+                persistence=True,
+                persistence_type="local",
+            ),
+            html.Div(id="state"),
+        ]
+    )
+
+    @callback(
+        Output("state", "children"),
+        Input("jv", "expandedPaths"),
+    )
+    def show(paths):
+        return json.dumps(paths) if paths else "none"
+
+    dash_duo.start_server(app)
+
+    # component is lazy-loaded, so wait for the root to appear
+    dash_duo.wait_for_element(".mantine-JsonViewer-root")
+
+    # no interaction yet, so expandedPaths is unset
+    dash_duo.wait_for_text_to_equal("#state", "none")
+
+    # "Expand all" is the first control button; clicking it writes the
+    # full set of expandable paths back to expandedPaths
+    controls = dash_duo.find_elements(".mantine-JsonViewer-control")
+    assert len(controls) == 2
+    controls[0].click()
+
+    dash_duo.wait_for_contains_text("#state", "meta")
+    expanded = dash_duo.find_element("#state").text
+    assert expanded not in ("none", "[]")
+
+    # refresh: persistence should restore expandedPaths, so the callback
+    # fires on load with the same value instead of resetting to "none"
+    dash_duo.driver.refresh()
+    dash_duo.wait_for_element(".mantine-JsonViewer-root")
+    dash_duo.wait_for_text_to_equal("#state", expanded)
 
     assert dash_duo.get_logs() == []

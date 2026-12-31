@@ -1,13 +1,18 @@
 import { BoxProps } from 'props/box';
-import { DashBaseProps } from 'props/dash';
+import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React, { Suspense } from 'react';
+import { setPersistence } from '../../../utils/dash3';
 
 const LazyJsonViewer = React.lazy(
     () => import(/* webpackChunkName: "JsonViewer" */ './fragments/JsonViewer')
 );
 
-export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
+export interface Props
+    extends BoxProps,
+        StylesApiProps,
+        DashBaseProps,
+        PersistenceProps {
     /** JSON data to display */
     value: any;
     /** Label displayed for the root node, `False` by default */
@@ -76,5 +81,7 @@ const JsonViewer = (props: Props) => {
         </Suspense>
     );
 };
+
+setPersistence(JsonViewer, ['expandedPaths']);
 
 export default JsonViewer;

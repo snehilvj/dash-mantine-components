@@ -6,8 +6,16 @@ import { Props } from '../JsonViewer';
 
 /** Display JSON data as an interactive, collapsible tree */
 const JsonViewer = (props: Props) => {
-    const { setProps, loading_state, selectedPath, selectedValue, ...others } =
-        props;
+    const {
+        setProps,
+        loading_state,
+        selectedPath,
+        selectedValue,
+        persistence,
+        persisted_props,
+        persistence_type,
+        ...others
+    } = props;
 
     return (
         <MantineJsonViewer
