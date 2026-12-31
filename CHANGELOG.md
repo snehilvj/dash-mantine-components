@@ -5,6 +5,7 @@
 ### New Components
 - Added `Tour` component. [PR 805](https://github.com/snehilvj/dash-mantine-components/pull/805) by @budescode
 - Added `ResourcesSchedule` component [PR 808](https://github.com/snehilvj/dash-mantine-components/pull/808) by @AnnMarieW
+- Added `JsonViewer` component. [PR 784](https://github.com/snehilvj/dash-mantine-components/pull/784) by @budescode
 
 ### Changed
 - Removed the Dash 2 fallback code and the `dash-extensions-js` dependency. DMC requires Dash >= 4.5. [PR 795](https://github.com/snehilvj/dash-mantine-components/pull/795) by @codelikepreety
@@ -28,7 +29,6 @@
 - Added `FloatingWindow` components [PR 776](https://github.com/snehilvj/dash-mantine-components/pull/776) by @odorikakeru
 - Added `Scroller` component. [PR 774](https://github.com/snehilvj/dash-mantine-components/pull/774) by @budescode
 - Added `MaskInput` component. [PR 763](https://github.com/snehilvj/dash-mantine-components/pull/763) by @budescode
-- Added `JsonViewer` component. [PR 784](https://github.com/snehilvj/dash-mantine-components/pull/784) by @budescode
 
 ### Added
 - Added support for regex array masks in `MaskInput`, allowing custom input formats such as time (HH:MM) using functions-as-props. [PR 783](https://github.com/snehilvj/dash-mantine-components/pull/783) by @AnnMarieW
