@@ -56,11 +56,15 @@ def test_001fu_funnelhart(dash_duo):
     actions = ActionChains(dash_duo.driver)
     actions.move_to_element(areas[0]).click().perform()
 
+    # wait for the callback to update the output before reading it
+    dash_duo.wait_for_contains_text("#clickdata", '"name"')
     clickdata = json.loads(dash_duo.find_element("#clickdata").text)
     assert clickdata["name"] == "USA"
     assert clickdata["value"] == 400
     assert clickdata["color"] == "indigo.6"
 
+    # wait for the callback to update the output before reading it
+    dash_duo.wait_for_contains_text("#hoverdata", '"name"')
     hoverdata = json.loads(dash_duo.find_element("#hoverdata").text)
     assert hoverdata["name"] == "USA"
     assert hoverdata["value"] == 400

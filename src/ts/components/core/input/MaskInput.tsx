@@ -14,8 +14,8 @@ interface Props
         __BaseInputProps,
         DashBaseProps,
         PersistenceProps {
-    /** Mask pattern. Built-in tokens: `9` digit, `a` letter, `A` uppercase letter, `*` letter or digit, `#` digit or sign. Other characters are literals, `\\` escapes a token character, and `?` marks the remaining slots as optional. Example: `'(999) 999-9999'` */
-    mask: string;
+    /** Mask pattern. A string of built-in tokens or a function that returns a string or an array of strings and RegExp objects. See https://www.dash-mantine-components.com/functions-as-props */
+    mask: string  | Record<string, any>;
     /** Raw (unmasked) value, e.g. `'5551234567'` for mask `'(999) 999-9999'`. Can be set from a callback. */
     value?: string;
     /** (read-only) Value as displayed in the input, e.g. `'(555) 123-4567'` */
@@ -32,8 +32,6 @@ interface Props
     showMaskOnFocus?: boolean;
     /** Clear value on blur when mask is incomplete, `False` by default */
     autoClear?: boolean;
-    /** When `True`, raw and display values are decoupled */
-    separate?: boolean;
     /** A function to transform each character before validation and insertion, e.g. to uppercase. See https://www.dash-mantine-components.com/functions-as-props */
     transform?: any;
     /** A function called before masking on each keystroke, can return overrides for mask options. See https://www.dash-mantine-components.com/functions-as-props */
@@ -64,7 +62,6 @@ const MaskInput = ({
     mask,
     tokens,
     slotChar,
-    separate,
     inputProps,
     ...others
 }: Props) => {
@@ -74,8 +71,18 @@ const MaskInput = ({
           )
         : undefined;
 
-    const resolvedFuncs = parseFuncProps('MaskInput', others);
+    const resolvedFuncs = parseFuncProps('MaskInput',  { ...others, mask });
+
+    const resolvedMask = resolvedFuncs.mask;
+
+    // Mantine expects a mask value, not a function. This allows regex masks to be defined in JS.
+    const finalMask =
+        typeof resolvedMask === 'function'
+            ? resolvedMask()
+            : resolvedMask;
+
     const resolvedModify = resolvedFuncs.modify;
+
 
     // isMaskComplete(masked, { modify }) internally calls modify("") with an empty
     // raw value, so a dynamic mask that depends on the prefix would never see it.
@@ -83,17 +90,15 @@ const MaskInput = ({
     const checkComplete = (masked: string, raw: string): boolean => {
         const opts = resolvedModify
             ? {
-                  mask: mask ?? '',
+                  mask: finalMask ?? '',
                   tokens: regexTokens,
                   slotChar,
-                  separate,
                   modify: () => resolvedModify(raw),
               }
             : {
-                  mask: mask ?? '',
+                  mask: finalMask ?? '',
                   tokens: regexTokens,
                   slotChar,
-                  separate,
               };
         return isMaskComplete(masked, opts);
     };
@@ -148,17 +153,16 @@ const MaskInput = ({
             key={remountKey}
             ref={inputRef}
             {...inputProps}
+            {...resolvedFuncs}
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            mask={mask}
+            mask={finalMask}
             tokens={regexTokens}
             slotChar={slotChar}
-            separate={separate}
             defaultValue={value ?? ''}
             onChangeRaw={handleChangeRaw}
             onKeyDown={handleKeyDown}
             onBlur={handleBlur}
             autoComplete={autoComplete}
-            {...resolvedFuncs}
         />
     );
 };

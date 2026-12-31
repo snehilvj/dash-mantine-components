@@ -37,9 +37,8 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Forces a re-scan of headings for dynamic content. Can be triggered in a callback.*/
     reinitialize?: boolean;
     /**
-     * Component id to observe for loading completion (Dash >= 3 only).
+     * Component id to observe for loading completion.
      * Defaults to Dash Pages content container '_pages_content'.
-     * For Dash 2 use reinitialize prop instead.
      */
     target_id?: string;
 }

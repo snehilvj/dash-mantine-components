@@ -16,7 +16,6 @@ import {
     newRenderDashComponent,
     getContextPath,
 } from '../../utils/dash3';
-import { isEmpty } from 'ramda';
 
 interface Props
     extends BoxProps,
@@ -75,9 +74,7 @@ const SegmentedControl = (props: Props) => {
                 label: newRenderDashComponent(
                     item['label'],
                     index,
-                    !isEmpty(componentPath)
-                        ? [...componentPath, 'props', 'data', index, 'label']
-                        : []
+                    [...componentPath, 'props', 'data', index, 'label']
                 ),
                 disabled: item['disabled'],
             };

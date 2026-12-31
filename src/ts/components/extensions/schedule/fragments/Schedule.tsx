@@ -5,6 +5,7 @@ import {
     ScheduleLabelsOverride,
     ScheduleLayout
 } from '@mantine/schedule';
+import '@mantine/schedule/styles.css';
 import type { DayOfWeek } from '@mantine/dates';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
@@ -166,6 +167,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Schedule = ({
     setProps,
     events = [],
+    eventClickData,
     date,
     view,
     withAgenda,

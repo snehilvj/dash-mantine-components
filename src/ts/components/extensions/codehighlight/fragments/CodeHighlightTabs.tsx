@@ -11,7 +11,6 @@ import {
     getContextPath,
 } from '../../../../utils/dash3';
 import { Props } from '../CodeHighlightTabs';
-import { isEmpty } from 'ramda';
 import { highlightJsAdapter } from '../../../../utils/highlightJsAdapter';
 
 /** Display code in tabs and highlight code with highlight.js */
@@ -26,9 +25,7 @@ const CodeHighlightTabs = (props: Props) => {
                 newRenderDashComponents(
                     item,
                     ['icon'],
-                    !isEmpty(componentPath)
-                        ? [...componentPath, 'props', 'code', index]
-                        : []
+                    [...componentPath, 'props', 'code', index]
                 )
             );
         });
@@ -37,9 +34,7 @@ const CodeHighlightTabs = (props: Props) => {
             newRenderDashComponents(
                 code,
                 ['icon'],
-                !isEmpty(componentPath)
-                    ? [...componentPath, 'props', 'code']
-                    : []
+                [...componentPath, 'props', 'code']
             )
         );
     }

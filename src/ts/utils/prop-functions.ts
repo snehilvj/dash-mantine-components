@@ -1,5 +1,3 @@
-import { path } from 'ramda';
-
 /**
  * Utility to allow passing a function as a prop from a dash app.
  * Must  be a dict with a key of "function"
@@ -19,8 +17,9 @@ import { path } from 'ramda';
 const funcPropsMap = {
     MantineProvider: ['getStyleNonce', 'getRootElement', 'cssVariablesResolver'],
     Slider: ['label', 'scale'],
-    MaskInput: ['transform', 'modify'],
+    MaskInput: ['transform', 'modify', 'mask'],
     RangeSlider: ['label', 'scale'],
+    OverflowList: ['renderItem', 'renderOverflow', 'getItemKey'],
     Select: ['renderOption', 'filter'],
     MultiSelect: ['renderOption', 'filter', 'renderPill'],
     TagsInput: ['renderOption', 'filter', 'renderPill'],
@@ -34,6 +33,13 @@ const funcPropsMap = {
         'renderDay',
     ],
     DateTimePicker: [
+        'getYearControlProps',
+        'getMonthControlProps',
+        'getDayProps',
+        'renderDay',
+        'valueFormat',
+    ],
+    InlineDateTimePicker: [
         'getYearControlProps',
         'getMonthControlProps',
         'getDayProps',
@@ -144,7 +150,7 @@ export function parseFuncProps(
 
     if (funcPropsMap[comp]) {
         funcPropsMap[comp].forEach((v) => {
-            if (path([v.split('.')], funcProps)) {
+            if (funcProps[v]) {
                 funcProps[v] = resolveProp(funcProps[v], context);
             }
         });
