@@ -31,7 +31,7 @@ const BarChart = ({
     const shouldHighlight = highlightHover && highlightedArea !== null;
 
     const handleBarClick = (seriesName, ev) => {
-        console.log('bar click', seriesName, ev);
+
         if (!ev?.payload) {
             return;
         }
@@ -43,7 +43,7 @@ const BarChart = ({
     };
 
     const handleBarHover = (seriesName, ev) => {
-        console.log('bar hover', seriesName, ev);
+
         if (!ev?.payload) {
             return;
         }
