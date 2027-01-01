@@ -82,7 +82,8 @@ const MonthPickerInput = ({
     };
 
     return (
-        <div ref={ref}>
+        // display: contents lets the Mantine root be the flex item of the parent
+        <div ref={ref} style={{ display: 'contents' }}>
             <MantineMonthPickerInput
                 data-dash-is-loading={
                     getLoadingState(loading_state) || undefined
