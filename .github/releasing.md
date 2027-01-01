@@ -6,8 +6,8 @@
 - [ ] check for any added props or significant changes from the Mantine changelog.  Open issues for any missing features.
 - [ ] Update other dependencies - see notes section below for details
 - [ ] Remove usage/demo apps used for testing
-
 - [ ] Review and update changelog - include PR numbers and contributor's GitHub username
+- [ ] If major release remove deprecated components and props
 
 
 ### Release
@@ -20,8 +20,6 @@ rm -rf dist build
 ```
 
 2. Run a new build
-
-Be sure to use dash>=4.0.0 so types are correct
 
 ```
 npm install
@@ -65,7 +63,7 @@ $ npm publish
 
 
 ### After release:
- - [ ] Update dmc-docs.  When the version changes, be sure to run `poetry update` and push the new `poetry.lock` file. The docs deploy automatically on Render
+ - [ ] Update dmc-docs.  The docs deploy automatically on Render
  - [ ] Update the version info on the home page
  - [ ] Include new contributors in the docs
  - [ ] Make announcement on Plotly forum and dmc Discord
@@ -75,6 +73,6 @@ $ npm publish
 My notes from a discussion with alexj
 
 Anything that’s not a major should be safe to just bump. The ones to pay attention to:
-- rect* -  since these all are going to be provided by Dash in actual use anyway, best to pin to  what Dash uses.
+- react* -  since these all are going to be provided by Dash in actual use anyway, best to pin to  what Dash uses.
 - style-loader and css-loader - these are used together within the webpack config. IIRC these particular upgrades don’t require any changes to the config for our normal usage, so most likely it’ll just work. If the bundle builds without errors you’re fine, otherwise need to look at the docs for these packages.
 - typescript - even if it's not a major bump, sometimes they tighten up their error checking in minor releases so the bundle fails to build and something about type annotations needs to be updated
