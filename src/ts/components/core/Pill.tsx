@@ -6,23 +6,23 @@ import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
-  /** Controls pill `font-size` and `padding` default 'sm' */
-  size?: MantineSize;
+    /** Controls pill `font-size` and `padding` default 'sm' */
+    size?: MantineSize;
 
-  /** Controls visibility of the remove button default False */
-  withRemoveButton?: boolean;
+    /** Controls visibility of the remove button default False */
+    withRemoveButton?: boolean;
 
-  /** Props passed down to the remove button */
-  removeButtonProps?: object;
+    /** Props passed down to the remove button */
+    removeButtonProps?: object;
 
-  /** Key of `theme.radius` or any valid CSS value to set border-radius. Numbers are converted to rem.  default 'xl' */
-  radius?: MantineRadius;
+    /** Key of `theme.radius` or any valid CSS value to set border-radius. Numbers are converted to rem.  default 'xl' */
+    radius?: MantineRadius;
 
-  /** Adds disabled attribute, applies disabled styles */
-  disabled?: boolean;
+    /** Adds disabled attribute, applies disabled styles */
+    disabled?: boolean;
 
-  /** content */
-  children?: React.ReactNode;
+    /** content */
+    children?: React.ReactNode;
 }
 
 /** Pill - Removable and non-removable tags */

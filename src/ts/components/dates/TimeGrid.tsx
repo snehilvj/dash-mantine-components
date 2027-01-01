@@ -6,10 +6,8 @@ import { StylesApiProps } from 'props/styles';
 import React from 'react';
 import { setPersistence } from '../../utils/dash3';
 
-
 interface Props
-    extends
-        DashBaseProps,
+    extends DashBaseProps,
         PersistenceProps,
         TimeGridProps,
         BoxProps,
@@ -29,7 +27,6 @@ const TimeGrid = ({
     persistence_type,
     ...others
 }: Props) => {
-
     return (
         <MantineTimeGrid
             onChange={(value) => setProps({ value })}

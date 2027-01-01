@@ -13,11 +13,7 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 const Typography = (props: Props) => {
     const { children, ...others } = props;
 
-    return (
-        <MantineTypography {...others}>
-            {children}
-        </MantineTypography>
-    );
+    return <MantineTypography {...others}>{children}</MantineTypography>;
 };
 
 export default Typography;

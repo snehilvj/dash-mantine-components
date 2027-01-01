@@ -1,4 +1,8 @@
-import { PinInput as MantinePinInput, MantineSize, MantineRadius } from '@mantine/core';
+import {
+    PinInput as MantinePinInput,
+    MantineSize,
+    MantineRadius,
+} from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';

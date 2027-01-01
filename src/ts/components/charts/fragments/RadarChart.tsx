@@ -3,18 +3,24 @@ import '@mantine/charts/styles.css';
 import React from 'react';
 import { getLoadingState } from '../../../utils/dash3';
 import { Props } from '../RadarChart';
-import {parseFuncProps} from "../../../utils/prop-functions";
+import { parseFuncProps } from '../../../utils/prop-functions';
 
 /** RadarChart */
 const RadarChart = (props: Props) => {
-    const { setProps, loading_state, clickData, radarChartProps, data, series, dataKey, ...others } =
-        props;
+    const {
+        setProps,
+        loading_state,
+        clickData,
+        radarChartProps,
+        data,
+        series,
+        dataKey,
+        ...others
+    } = props;
 
     const onClick = (ev) => {
-    if (ev?.activeLabel != null) {
-            const point = data.find(
-                (item) => item[dataKey] === ev.activeLabel
-            );
+        if (ev?.activeLabel != null) {
+            const point = data.find((item) => item[dataKey] === ev.activeLabel);
 
             setProps({ clickData: point ?? null });
         }

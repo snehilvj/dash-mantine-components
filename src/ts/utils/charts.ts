@@ -10,7 +10,6 @@ export const getScatterClickData = (ev) => {
     return ev.payload;
 };
 
-
 export const getFunnelClickData = (ev) => {
     return ev.payload.payload;
 };

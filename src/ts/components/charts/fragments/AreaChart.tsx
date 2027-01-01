@@ -29,8 +29,7 @@ const AreaChart = ({
     const clickArea = useRef(null);
     const hoverArea = useRef(null);
 
-    const shouldHighlight =
-        highlightHover && highlightedArea !== null;
+    const shouldHighlight = highlightHover && highlightedArea !== null;
 
     const handleSeriesClick = (ev) => {
         if (ev?.name) {
@@ -68,8 +67,7 @@ const AreaChart = ({
     };
 
     const areaPropsFunction = (item) => {
-        const dimmed =
-            shouldHighlight && highlightedArea !== item.name;
+        const dimmed = shouldHighlight && highlightedArea !== item.name;
 
         const returnProps: any = {
             ...areaProps,
@@ -94,9 +92,7 @@ const AreaChart = ({
 
     return (
         <MantineAreaChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...parseFuncProps('AreaChart', others)}
             data={data}
             dataKey={dataKey}
@@ -117,6 +113,3 @@ const AreaChart = ({
 };
 
 export default AreaChart;
-
-
-

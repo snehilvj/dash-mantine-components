@@ -195,10 +195,8 @@ export const loadingSelector =
         return true;
     };
 
-
 export const useDash3LoadingCompleted = (componentId: string): boolean => {
     const ctx = (window as any).dash_component_api.useDashContext();
 
     return ctx.useSelector(loadingSelector(componentId));
 };
-

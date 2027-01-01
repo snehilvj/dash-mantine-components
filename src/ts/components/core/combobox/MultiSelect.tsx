@@ -128,7 +128,7 @@ const MultiSelect = ({
         setProps({ value: newSelected });
     }, [data]);
 
-   useDidUpdate(() => {
+    useDidUpdate(() => {
         if (value !== debounced) {
             setSelected(value ?? []);
         }

@@ -53,7 +53,7 @@ interface Props
     /** Initial displayed date */
     defaultDate?: string;
     /** Picker type: range or default default 'default' */
-    type?: "range" | "default";
+    type?: 'range' | 'default';
 }
 
 /** DateTimePicker */

@@ -26,8 +26,7 @@ const LineChart = ({
 }: Props) => {
     const [highlightedArea, setHighlightedArea] = useState(null);
 
-    const shouldHighlight =
-        highlightHover && highlightedArea !== null;
+    const shouldHighlight = highlightHover && highlightedArea !== null;
 
     const handleDotClick = (ev, payload) => {
         if (!payload) {
@@ -58,8 +57,7 @@ const LineChart = ({
     };
 
     const linePropsFunction = (item) => {
-        const dimmed =
-            shouldHighlight && highlightedArea !== item.name;
+        const dimmed = shouldHighlight && highlightedArea !== item.name;
 
         const returnProps: any = {
             ...lineProps,
@@ -83,9 +81,7 @@ const LineChart = ({
 
     return (
         <MantineLineChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...parseFuncProps('LineChart', others)}
             data={data}
             dataKey={dataKey}

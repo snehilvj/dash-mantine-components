@@ -47,9 +47,7 @@ const MantineProvider = (props: Props) => {
     return (
         <MantineMantineProvider
             cssVariablesResolver={
-                useV8CssVariablesResolver
-                    ? v8CssVariablesResolver
-                    : undefined
+                useV8CssVariablesResolver ? v8CssVariablesResolver : undefined
             }
             {...parseFuncProps('MantineProvider', others)}
         >

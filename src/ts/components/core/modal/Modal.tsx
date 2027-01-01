@@ -19,9 +19,8 @@ const Modal = ({
     keepMountedMode = 'display-none',
     ...others
 }: Props) => {
-
     const onClose = () => {
-        setProps({opened: false});
+        setProps({ opened: false });
     };
 
     return (
