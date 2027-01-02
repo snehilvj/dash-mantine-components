@@ -1,21 +1,24 @@
-import { InlineDateTimePicker as MantineInlineDateTimePicker } from '@mantine/dates';
-import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { ActionIconProps } from 'props/actionicon';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { CalendarBaseProps, CalendarSettings } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
-import React, { useState } from 'react';
-import { isDisabled } from '../../utils/dates';
-import { setPersistence, getLoadingState } from '../../utils/dash3';
-import { resolveProp, parseFuncProps } from '../../utils/prop-functions';
+import React, { Suspense } from 'react';
+import { setPersistence } from '../../utils/dash3';
+
+const LazyInlineDateTimePicker = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "InlineDateTimePicker" */ './fragments/InlineDateTimePicker'
+        )
+);
 
 type DateTimePickerPreset = {
     value: string;
     label: string;
 };
 
-interface Props
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         BoxProps,
@@ -52,54 +55,11 @@ interface Props
  * InlineDateTimePicker
  * Renders a calendar with time picker inline (not in a popup), supporting single or range selection.
  */
-const InlineDateTimePicker = ({
-    setProps,
-    loading_state,
-    value,
-    debounce = 0,
-    n_submit = 0,
-    minDate,
-    maxDate,
-    disabledDates,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
-    const [date, setDate] = useState(value);
-    const [debounced] = useDebouncedValue(date, debounce);
-
-    useDidUpdate(() => {
-        setProps({ value: date });
-    }, [debounced]);
-
-    useDidUpdate(() => {
-        setDate(value);
-    }, [value]);
-
-    const isExcluded = (date: string) => {
-        return isDisabled(date, disabledDates || []);
-    };
-
-    const handleOnSubmit = () => {
-        setProps({ n_submit: n_submit + 1 });
-    };
-
+const InlineDateTimePicker = (props: Props) => {
     return (
-        <MantineInlineDateTimePicker
-            data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            onChange={setDate}
-            value={date}
-            onSubmit={handleOnSubmit}
-            minDate={minDate}
-            maxDate={maxDate}
-            excludeDate={
-                Array.isArray(disabledDates)
-                    ? isExcluded
-                    : resolveProp(disabledDates)
-            }
-            {...parseFuncProps('InlineDateTimePicker', others)}
-        />
+        <Suspense fallback={null}>
+            <LazyInlineDateTimePicker {...props} />
+        </Suspense>
     );
 };
 

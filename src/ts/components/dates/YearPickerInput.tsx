@@ -1,14 +1,18 @@
-import { YearPickerInput as MantineYearPickerInput } from '@mantine/dates';
-import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { DateInputSharedProps, YearPickerBaseProps } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
-import React, { useState } from 'react';
-import { setPersistence, getLoadingState } from '../../utils/dash3';
-import { parseFuncProps } from '../../utils/prop-functions';
+import React, { Suspense } from 'react';
+import { setPersistence } from '../../utils/dash3';
 
-interface Props
+const LazyYearPickerInput = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "YearPickerInput" */ './fragments/YearPickerInput'
+        )
+);
+
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         BoxProps,
@@ -24,50 +28,11 @@ interface Props
 }
 
 /** YearPickerInput */
-const YearPickerInput = ({
-    setProps,
-    loading_state,
-    n_submit = 0,
-    value,
-    type,
-    debounce = 0,
-    minDate,
-    maxDate,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
-    const [date, setDate] = useState(value);
-    const [debounced] = useDebouncedValue(date, debounce);
-
-    useDidUpdate(() => {
-        setProps({ value: date });
-    }, [debounced]);
-
-    useDidUpdate(() => {
-        if (value !== debounced) {
-            setDate(value);
-        }
-    }, [value]);
-
-    const handleKeyDown = (ev) => {
-        if (ev.key === 'Enter') {
-            setProps({ n_submit: n_submit + 1 });
-        }
-    };
-
+const YearPickerInput = (props: Props) => {
     return (
-        <MantineYearPickerInput
-            data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            onKeyDown={handleKeyDown}
-            onChange={setDate}
-            value={date}
-            type={type}
-            minDate={minDate}
-            maxDate={maxDate}
-            {...parseFuncProps('YearPickerInput', others)}
-        />
+        <Suspense fallback={null}>
+            <LazyYearPickerInput {...props} />
+        </Suspense>
     );
 };
 

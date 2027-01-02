@@ -59,13 +59,30 @@ async_resources = [
     "ResourcesSchedule",
     "Lightbox",
     "Carousel",
-    "CarouselSlide"
+    "CarouselSlide",
+    "DateInput",
+    "DatePicker",
+    "DatePickerInput",
+    "DateTimePicker",
+    "DatesProvider",
+    "InlineDateTimePicker",
+    "MiniCalendar",
+    "MonthPickerInput",
+    "Notification",
+    "NotificationContainer",
+    "NotificationProvider",
+    "TimeGrid",
+    "TimeInput",
+    "TimePicker",
+    "YearPickerInput",
 ]
 async_chunks = [f"async-{async_resource}" for async_resource in async_resources]
 
 # Add shared chunks here.
 shared_chunks = [
     f"{__name__}-charts-shared",
+    f"{__name__}-dates-shared",
+    f"{__name__}-notifications-shared",
 ]
 
 # Collect all chunks (main, async, shared).

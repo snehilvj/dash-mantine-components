@@ -175,6 +175,36 @@ module.exports = function (env, argv) {
                         name: "dash_mantine_components-charts-shared",
                         priority: 20,
                     },
+                    dates: {
+                        test(module, { chunkGraph }) {
+                            const chunks = chunkGraph.getModuleChunks(module);
+                            return Array.from(chunks).some((chunk) =>
+                                /^(?:DateInput|DatePicker|DatePickerInput|DateTimePicker|DatesProvider|InlineDateTimePicker|MiniCalendar|MonthPickerInput|TimeGrid|TimeInput|TimePicker|YearPickerInput)$/.test(
+                                    chunk.name
+                                )
+                            );
+                        },
+                        chunks: "async",
+                        minSize: 0,
+                        minChunks: 2,
+                        name: "dash_mantine_components-dates-shared",
+                        priority: 20,
+                    },
+                    notifications: {
+                        test(module, { chunkGraph }) {
+                            const chunks = chunkGraph.getModuleChunks(module);
+                            return Array.from(chunks).some((chunk) =>
+                                /^Notification(?:Container|Provider)?$/.test(
+                                    chunk.name
+                                )
+                            );
+                        },
+                        chunks: "async",
+                        minSize: 0,
+                        minChunks: 2,
+                        name: "dash_mantine_components-notifications-shared",
+                        priority: 20,
+                    },
                 },
             },
         },
