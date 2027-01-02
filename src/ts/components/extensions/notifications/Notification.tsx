@@ -1,11 +1,20 @@
-import { MantineColor, MantineRadius } from '@mantine/core';
-import { notifications } from '@mantine/notifications';
+import type { MantineColor, MantineRadius } from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect } from 'react';
+import React, { Suspense } from 'react';
 
-interface Props extends BoxProps, StylesApiProps, Omit<DashBaseProps, 'id'> {
+const LazyNotification = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "Notification" */ './fragments/Notification'
+        )
+);
+
+export interface Props
+    extends BoxProps,
+        StylesApiProps,
+        Omit<DashBaseProps, 'id'> {
     /** Controls notification line or icon color, key of `theme.colors` or any valid CSS color, `theme.primaryColor` by default */
     color?: MantineColor;
     /** Key of `theme.radius` or any valid CSS value to set `border-radius`, `theme.defaultRadius` by default */
@@ -44,37 +53,11 @@ interface Props extends BoxProps, StylesApiProps, Omit<DashBaseProps, 'id'> {
 
 /** Notification */
 const Notification = (props: Props) => {
-    const { action, setProps, loading_state, ...others } = props;
-
-    useEffect(() => {
-        console.warn(
-            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer'
-        );
-        switch (action) {
-            case 'show':
-                notifications.show(others);
-                break;
-
-            case 'update':
-                notifications.update(others);
-                break;
-
-            case 'hide':
-                notifications.hide(others.id);
-                break;
-
-            case 'clean':
-                notifications.clean();
-                break;
-
-            case 'cleanQueue':
-                notifications.cleanQueue();
-                break;
-
-            default:
-                break;
-        }
-    }, [props]);
+    return (
+        <Suspense fallback={null}>
+            <LazyNotification {...props} />
+        </Suspense>
+    );
 };
 
 export default Notification;

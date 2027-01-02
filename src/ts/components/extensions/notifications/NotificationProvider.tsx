@@ -1,11 +1,16 @@
-import { Notifications } from '@mantine/notifications';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect } from 'react';
-import { getLoadingState } from '../../../utils/dash3';
+import React, { Suspense } from 'react';
 
-interface Props extends BoxProps, StylesApiProps, DashBaseProps {
+const LazyNotificationProvider = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "NotificationProvider" */ './fragments/NotificationProvider'
+        )
+);
+
+export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Notifications position, `'bottom-right'` by default */
     position?:
         | 'top-left'
@@ -32,19 +37,10 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 
 /** NotificationProvider */
 const NotificationProvider = (props: Props) => {
-    const { setProps, loading_state, ...others } = props;
-
-    useEffect(() => {
-        console.warn(
-            'Notification and NotificationProvider are deprecated and will be removed in a future major release.  Instead, use `NotificationContainer'
-        );
-    }, []);
-
     return (
-        <Notifications
-            data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            {...others}
-        />
+        <Suspense fallback={null}>
+            <LazyNotificationProvider {...props} />
+        </Suspense>
     );
 };
 

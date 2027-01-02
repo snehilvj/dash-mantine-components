@@ -1,13 +1,14 @@
-import {
-    DatesProviderProps,
-    DatesProvider as MantineDatesProvider,
-} from '@mantine/dates';
-import dayjs from 'dayjs';
-import React from 'react';
+import type { DatesProviderProps } from '@mantine/dates';
+import React, { Suspense } from 'react';
 
-const REGISTERED = {};
+const LazyDatesProvider = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "DatesProvider" */ './fragments/DatesProvider'
+        )
+);
 
-interface Props extends DatesProviderProps {
+export interface Props extends DatesProviderProps {
     /** Unique ID to identify this component in Dash callbacks. */
     id?: string;
     /** Update props to trigger callbacks. */
@@ -16,21 +17,10 @@ interface Props extends DatesProviderProps {
 
 /** DatesProvider */
 const DatesProvider = (props: Props) => {
-    const { settings, children, setProps, ...others } = props;
-    const { locale } = settings;
-
-    if (!REGISTERED[locale]) {
-        REGISTERED[locale] = true;
-        const localeObject = window[`dayjs_locale_${locale}`];
-        if (localeObject) {
-            dayjs.locale(locale, localeObject);
-        }
-    }
-
     return (
-        <MantineDatesProvider settings={settings} {...others}>
-            {children}
-        </MantineDatesProvider>
+        <Suspense fallback={null}>
+            <LazyDatesProvider {...props} />
+        </Suspense>
     );
 };
 

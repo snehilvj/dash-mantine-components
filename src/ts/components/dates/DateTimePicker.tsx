@@ -1,5 +1,3 @@
-import { DateTimePicker as MantineDateTimePicker } from '@mantine/dates';
-import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { ActionIconProps } from 'props/actionicon';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
@@ -9,17 +7,22 @@ import {
     DateInputSharedProps,
 } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
-import React, { useState } from 'react';
-import { isDisabled } from '../../utils/dates';
-import { setPersistence, getLoadingState } from '../../utils/dash3';
-import { resolveProp, parseFuncProps } from '../../utils/prop-functions';
+import React, { Suspense } from 'react';
+import { setPersistence } from '../../utils/dash3';
+
+const LazyDateTimePicker = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "DateTimePicker" */ './fragments/DateTimePicker'
+        )
+);
 
 type DateTimePickerPreset = {
     value: string;
     label: string;
 };
 
-interface Props
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         BoxProps,
@@ -57,56 +60,11 @@ interface Props
 }
 
 /** DateTimePicker */
-const DateTimePicker = ({
-    setProps,
-    loading_state,
-    value,
-    debounce = 0,
-    n_submit = 0,
-    minDate,
-    maxDate,
-    disabledDates,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
-    const [date, setDate] = useState(value);
-    const [debounced] = useDebouncedValue(date, debounce);
-
-    useDidUpdate(() => {
-        setProps({ value: date });
-    }, [debounced]);
-
-    useDidUpdate(() => {
-        setDate(value);
-    }, [value]);
-
-    const isExcluded = (date: string) => {
-        return isDisabled(date, disabledDates || []);
-    };
-
-    const handleKeyDown = (ev) => {
-        if (ev.key === 'Enter') {
-            setProps({ n_submit: n_submit + 1 });
-        }
-    };
-
+const DateTimePicker = (props: Props) => {
     return (
-        <MantineDateTimePicker
-            data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            onChange={setDate}
-            value={date}
-            onKeyDown={handleKeyDown}
-            minDate={minDate}
-            maxDate={maxDate}
-            excludeDate={
-                Array.isArray(disabledDates)
-                    ? isExcluded
-                    : resolveProp(disabledDates)
-            }
-            {...parseFuncProps('DateTimePicker', others)}
-        />
+        <Suspense fallback={null}>
+            <LazyDateTimePicker {...props} />
+        </Suspense>
     );
 };
 

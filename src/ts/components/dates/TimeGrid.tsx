@@ -1,12 +1,15 @@
-import { TimeGrid as MantineTimeGrid, getTimeRange } from '@mantine/dates';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { TimeGridProps } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
-import React from 'react';
+import React, { Suspense } from 'react';
 import { setPersistence } from '../../utils/dash3';
 
-interface Props
+const LazyTimeGrid = React.lazy(
+    () => import(/* webpackChunkName: "TimeGrid" */ './fragments/TimeGrid')
+);
+
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         TimeGridProps,
@@ -17,23 +20,11 @@ interface Props
 }
 
 /** TimeGrid captures time value from the user with a predefined set of options */
-const TimeGrid = ({
-    setProps,
-    value = '',
-    timeRangeData,
-    data,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
+const TimeGrid = (props: Props) => {
     return (
-        <MantineTimeGrid
-            onChange={(value) => setProps({ value })}
-            value={value}
-            data={timeRangeData ? getTimeRange(timeRangeData) : data}
-            {...others}
-        />
+        <Suspense fallback={null}>
+            <LazyTimeGrid {...props} />
+        </Suspense>
     );
 };
 

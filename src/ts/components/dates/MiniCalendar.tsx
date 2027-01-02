@@ -1,14 +1,18 @@
-import { MantineSize } from '@mantine/core';
-import { MiniCalendar as MantineMiniCalendar } from '@mantine/dates';
-import { useDidUpdate } from '@mantine/hooks';
+import type { MantineSize } from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { useState } from 'react';
+import React, { Suspense } from 'react';
 import { setPersistence } from '../../utils/dash3';
-import { parseFuncProps } from '../../utils/prop-functions';
 
-interface Props
+const LazyMiniCalendar = React.lazy(
+    () =>
+        import(
+            /* webpackChunkName: "MiniCalendar" */ './fragments/MiniCalendar'
+        )
+);
+
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         BoxProps,
@@ -45,30 +49,11 @@ interface Props
 }
 
 /** Compact calendar to display a small number of days in a row */
-const MiniCalendar = ({
-    setProps,
-    value,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
-    const [date, setDate] = useState(value);
-
-    useDidUpdate(() => {
-        setDate(value);
-    }, [value]);
-
-    useDidUpdate(() => {
-        setProps({ value: date });
-    }, [date]);
-
+const MiniCalendar = (props: Props) => {
     return (
-        <MantineMiniCalendar
-            onChange={setDate}
-            value={date}
-            {...parseFuncProps('MiniCalendar', others)}
-        />
+        <Suspense fallback={null}>
+            <LazyMiniCalendar {...props} />
+        </Suspense>
     );
 };
 

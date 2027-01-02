@@ -1,9 +1,4 @@
-import { CalendarLevel, DateInput as MantineDateInput } from '@mantine/dates';
-import {
-    useDebouncedValue,
-    useDidUpdate,
-    useFocusWithin,
-} from '@mantine/hooks';
+import type { CalendarLevel } from '@mantine/dates';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps, DebounceProps } from 'props/dash';
 import {
@@ -16,15 +11,14 @@ import { __ClearButtonProps } from 'props/button';
 import { __BaseInputProps, ClearSectionMode } from 'props/input';
 import { PopoverProps } from 'props/popover';
 import { StylesApiProps } from 'props/styles';
-import React, { useState } from 'react';
-import { isDisabled } from '../../utils/dates';
-import { setPersistence, getLoadingState } from '../../utils/dash3';
-import { resolveProp, parseFuncProps } from '../../utils/prop-functions';
-import dayjs from 'dayjs';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
-dayjs.extend(customParseFormat);
+import React, { Suspense } from 'react';
+import { setPersistence } from '../../utils/dash3';
 
-interface Props
+const LazyDateInput = React.lazy(
+    () => import(/* webpackChunkName: "DateInput" */ './fragments/DateInput')
+);
+
+export interface Props
     extends DashBaseProps,
         PersistenceProps,
         DebounceProps,
@@ -64,87 +58,11 @@ interface Props
 }
 
 /** DateInput */
-const DateInput = ({
-    setProps,
-    loading_state,
-    n_submit = 0,
-    n_blur = 0,
-    value,
-    debounce = false,
-    minDate,
-    maxDate,
-    disabledDates,
-    persistence,
-    persisted_props,
-    persistence_type,
-    ...others
-}: Props) => {
-    const [date, setDate] = useState(value);
-
-    const debounceValue = typeof debounce === 'number' ? debounce : 0;
-    const [debounced] = useDebouncedValue(date, debounceValue);
-
-    const { ref, focused } = useFocusWithin();
-
-    useDidUpdate(() => {
-        if (typeof debounce === 'number' || debounce === false) {
-            setProps({ value: date });
-        }
-
-        // Ensure the value prop is updated when the date is cleared by clicking the "X" button,
-        // even if the input does not have focus.
-        if (!focused && debounce === true) {
-            setProps({ value: date });
-        }
-    }, [debounced]);
-
-    useDidUpdate(() => {
-        if (value !== debounced) {
-            setDate(value);
-        }
-    }, [value]);
-
-    const handleKeyDown = (ev) => {
-        if (ev.key === 'Enter') {
-            setProps({
-                n_submit: n_submit + 1,
-                ...(debounce === true && { value: date }),
-            });
-        }
-    };
-
-    const handleBlur = () => {
-        setProps({
-            n_blur: n_blur + 1,
-            ...(debounce === true && { value: date }),
-        });
-    };
-
-    const isExcluded = (date: string) => {
-        return isDisabled(date, disabledDates || []);
-    };
-
+const DateInput = (props: Props) => {
     return (
-        // display: contents lets the Mantine root be the flex item of the parent
-        <div ref={ref} style={{ display: 'contents' }}>
-            <MantineDateInput
-                data-dash-is-loading={
-                    getLoadingState(loading_state) || undefined
-                }
-                onBlur={handleBlur}
-                onKeyDown={handleKeyDown}
-                onChange={setDate}
-                value={date}
-                minDate={minDate}
-                maxDate={maxDate}
-                excludeDate={
-                    Array.isArray(disabledDates)
-                        ? isExcluded
-                        : resolveProp(disabledDates)
-                }
-                {...parseFuncProps('DateInput', others)}
-            />
-        </div>
+        <Suspense fallback={null}>
+            <LazyDateInput {...props} />
+        </Suspense>
     );
 };
 
