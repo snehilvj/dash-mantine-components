@@ -1,4 +1,3 @@
-from __future__ import print_function as _
 
 import json
 import os as _os
@@ -22,6 +21,9 @@ if not hasattr(_dash, "__plotly_dash") and not hasattr(_dash, "development"):
         file=_sys.stderr,
     )
     _sys.exit(1)
+
+def set_react19():
+    return _dash._dash_renderer._set_react_version("19.2.4")
 
 _basepath = _os.path.dirname(__file__)
 _filepath = _os.path.abspath(_os.path.join(_basepath, "package-info.json"))
@@ -103,4 +105,10 @@ for _component in __all__:
     setattr(locals()[_component], "_js_dist", _js_dist)
     setattr(locals()[_component], "_css_dist", _css_dist)
 
-__all__ += [DEFAULT_THEME, styles, add_figure_templates, pre_render_color_scheme]
+__all__ = __all__ + [
+    "DEFAULT_THEME",
+    "styles",
+    "add_figure_templates",
+    "pre_render_color_scheme",
+    "set_react19",
+]
