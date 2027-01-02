@@ -5,8 +5,7 @@ import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React from 'react';
 import { getLoadingState } from '../../../../utils/dash3';
-import { Props }  from "../CarouselSlide"
-
+import { Props } from '../CarouselSlide';
 
 /** CarouselSlide */
 const CarouselSlide = (props: Props) => {

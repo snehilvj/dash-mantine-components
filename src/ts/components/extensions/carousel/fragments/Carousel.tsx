@@ -4,8 +4,7 @@ import React, { useEffect } from 'react';
 import Autoplay from 'embla-carousel-autoplay';
 import AutoScroll from 'embla-carousel-auto-scroll';
 import { getLoadingState } from '../../../../utils/dash3';
-import { Props }  from "../Carousel"
-
+import { Props } from '../Carousel';
 
 /** Carousel */
 const Carousel = ({

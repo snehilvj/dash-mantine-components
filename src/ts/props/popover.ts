@@ -18,7 +18,7 @@ export interface __PopoverProps {
     offset?: number | FloatingAxesOffsets;
     /** If set dropdown will not be unmounted from the DOM when it is hidden, `display: none` styles will be added instead */
     keepMounted?: boolean;
-     /** Controls how the element is hidden when `keepMounted` is set:
+    /** Controls how the element is hidden when `keepMounted` is set:
      * `'activity'` – hidden with React 19 `Activity` component,
      * `'display-none'` – hidden with `display: none`
      * default 'display-none'

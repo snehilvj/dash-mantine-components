@@ -28,8 +28,7 @@ const CompositeChart = ({
 }: Props) => {
     const [highlightedArea, setHighlightedArea] = useState(null);
 
-    const shouldHighlight =
-        highlightHover && highlightedArea !== null;
+    const shouldHighlight = highlightHover && highlightedArea !== null;
 
     const handleBarClick = (seriesName, ev) => {
         if (!ev?.payload) {
@@ -83,10 +82,7 @@ const CompositeChart = ({
         setHighlightedArea(null);
     };
 
-    const propsFunction = (
-        item: any,
-        chartType: 'bar' | 'area' | 'line'
-    ) => {
+    const propsFunction = (item: any, chartType: 'bar' | 'area' | 'line') => {
         let chartProps: any = null;
 
         if (chartType === 'bar') {
@@ -97,22 +93,18 @@ const CompositeChart = ({
             chartProps = lineProps ?? {};
         }
 
-        const dimmed =
-            shouldHighlight && highlightedArea !== item.name;
+        const dimmed = shouldHighlight && highlightedArea !== item.name;
 
         const returnProps: any = {
             ...chartProps,
         };
 
         if (chartType === 'bar') {
-            returnProps.onClick = (ev) =>
-                handleBarClick(item.name, ev);
-            returnProps.onMouseEnter = (ev) =>
-                handleBarHover(item.name, ev);
+            returnProps.onClick = (ev) => handleBarClick(item.name, ev);
+            returnProps.onMouseEnter = (ev) => handleBarHover(item.name, ev);
             returnProps.onMouseLeave = handleHoverEnd;
         } else {
-            returnProps.onMouseOver = () =>
-                setHighlightedArea(item.name);
+            returnProps.onMouseOver = () => setHighlightedArea(item.name);
             returnProps.onMouseOut = handleHoverEnd;
         }
 
@@ -132,9 +124,7 @@ const CompositeChart = ({
 
     return (
         <MantineCompositeChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...parseFuncProps('CompositeChart', others)}
             data={data}
             dataKey={dataKey}

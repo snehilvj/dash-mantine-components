@@ -6,7 +6,7 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
+import React, { useEffect } from 'react';
 import {
     getLoadingState,
     renderTempDashComponent,
@@ -179,8 +179,7 @@ const NotificationContainer = (props: Props) => {
             // Notifications are rendered outside the Dash layout, so each
             // component in their props gets a layout key of its own. Dash
             // removes it when the notification closes.
-            const layoutKey =
-                normalizedNotification.id ?? `auto-${autoKey++}`;
+            const layoutKey = normalizedNotification.id ?? `auto-${autoKey++}`;
             const rendered = structuredClone(normalizedNotification);
             COMPONENT_PROPS.forEach((prop) => {
                 if (rendered.hasOwnProperty(prop)) {

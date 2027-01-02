@@ -51,7 +51,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     tooltipProps?: object;
     /** Tooltip position animation duration in ms.  Default 0 */
     tooltipAnimationDuration?: number;
-     /** Determines whether dots should be displayed. Default false */
+    /** Determines whether dots should be displayed. Default false */
     withDots?: boolean;
     /** Props passed down to all dots. Ignored if `withDots=False` is set. */
     dotProps?: object;

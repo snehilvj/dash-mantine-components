@@ -37,9 +37,7 @@ const FunnelChart = ({
 
     return (
         <MantineFunnelChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...parseFuncProps('FunnelChart', others)}
             data={data}
             funnelProps={{

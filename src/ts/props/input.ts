@@ -91,8 +91,7 @@ export interface __BaseInputProps
     readOnly?: boolean;
 }
 
-
 export type ClearSectionMode =
-  | 'both' // render rightSection + clear button – default
-  | 'rightSection' // render only user-supplied rightSection
-  | 'clear'; // render only clear button
+    | 'both' // render rightSection + clear button – default
+    | 'rightSection' // render only user-supplied rightSection
+    | 'clear'; // render only clear button

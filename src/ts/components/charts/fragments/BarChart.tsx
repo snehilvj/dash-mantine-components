@@ -28,11 +28,10 @@ const BarChart = ({
 }: Props) => {
     const [highlightedArea, setHighlightedArea] = useState(null);
 
-    const shouldHighlight =
-        highlightHover && highlightedArea !== null;
+    const shouldHighlight = highlightHover && highlightedArea !== null;
 
     const handleBarClick = (seriesName, ev) => {
-        console.log("bar click", seriesName, ev)
+
         if (!ev?.payload) {
             return;
         }
@@ -44,7 +43,7 @@ const BarChart = ({
     };
 
     const handleBarHover = (seriesName, ev) => {
-         console.log("bar hover", seriesName, ev)
+
         if (!ev?.payload) {
             return;
         }
@@ -62,8 +61,7 @@ const BarChart = ({
     };
 
     const barPropsFunction = (item) => {
-        const dimmed =
-            shouldHighlight && highlightedArea !== item.name;
+        const dimmed = shouldHighlight && highlightedArea !== item.name;
 
         const returnProps: any = {
             ...barProps,
@@ -88,9 +86,7 @@ const BarChart = ({
 
     return (
         <MantineBarChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             {...parseFuncProps('BarChart', others)}
             data={data}
             dataKey={dataKey}

@@ -7,14 +7,8 @@ import { Props } from '../Heatmap';
 
 /** PieChart */
 const Heatmap = (props: Props) => {
-    const {
-        setProps,
-        loading_state,
-        data,
-        clickData,
-        hoverData,
-        ...others
-    } = props;
+    const { setProps, loading_state, data, clickData, hoverData, ...others } =
+        props;
 
     return (
         <MantineHeatmap
@@ -24,14 +18,14 @@ const Heatmap = (props: Props) => {
             getRectProps={({ date, value }) => ({
                 onClick: () => {
                     setProps({
-                        clickData: {  [date]: value },
+                        clickData: { [date]: value },
                     });
                 },
                 onMouseEnter: () => {
                     setProps({
                         hoverData: { [date]: value },
                     });
-                 },
+                },
                 onMouseLeave: () => {
                     setProps?.({
                         hoverData: null,

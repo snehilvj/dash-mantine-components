@@ -6,12 +6,7 @@ import { Props } from '../PieChart';
 
 /** PieChart */
 const PieChart = (props: Props) => {
-    const {
-        setProps,
-        loading_state,
-        pieProps,
-        ...others
-    } = props;
+    const { setProps, loading_state, pieProps, ...others } = props;
 
     const onClick = (data) => {
         if (data?.payload) {

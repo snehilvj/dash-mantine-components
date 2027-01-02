@@ -9,7 +9,7 @@ import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React from 'react';
 import { setPersistence } from '../../utils/dash3';
-import {parseFuncProps} from "../../utils/prop-functions";
+import { parseFuncProps } from '../../utils/prop-functions';
 
 interface Props
     extends BoxProps,
@@ -68,14 +68,13 @@ const Pagination = (props: Props) => {
     };
 
     return (
-      <MantinePagination
-          {...others}
-          {...parseFuncProps('Pagination', others)}
-          onChange={onChange}
-      />
+        <MantinePagination
+            {...others}
+            {...parseFuncProps('Pagination', others)}
+            onChange={onChange}
+        />
     );
 };
-
 
 setPersistence(Pagination);
 

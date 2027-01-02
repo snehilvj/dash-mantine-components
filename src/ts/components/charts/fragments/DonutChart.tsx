@@ -35,9 +35,7 @@ const DonutChart = ({
 
     return (
         <MantineDonutChart
-            data-dash-is-loading={
-                getLoadingState(loading_state) || undefined
-            }
+            data-dash-is-loading={getLoadingState(loading_state) || undefined}
             pieProps={{
                 ...pieProps,
                 onClick: handleClick,
