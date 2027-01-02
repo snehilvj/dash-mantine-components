@@ -3,8 +3,7 @@ import {
     DatesProvider as MantineDatesProvider,
 } from '@mantine/dates';
 import dayjs from 'dayjs';
-import React, { useEffect } from 'react';
-import customParseFormat from 'dayjs/plugin/customParseFormat';
+import React from 'react';
 
 const REGISTERED = {};
 

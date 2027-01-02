@@ -4,7 +4,7 @@
  * For more details, refer to the Dash documentation:
  * Dash 3 for Component Developers - https://dash.plotly.com/dash-3-for-component-developers
  */
-import React, { useState, createElement } from 'react';
+import React, { createElement } from 'react';
 import { DashBaseProps } from 'props/dash';
 import { isEmpty, type } from './fp';
 

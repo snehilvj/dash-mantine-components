@@ -1,8 +1,7 @@
-import { Modal as MantineModal } from '@mantine/core';
 import { DashBaseProps } from 'props/dash';
 import { ModalProps } from 'props/modal';
 import { StylesApiProps } from 'props/styles';
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 
 interface Props
     extends Omit<DashBaseProps, 'id'>,
