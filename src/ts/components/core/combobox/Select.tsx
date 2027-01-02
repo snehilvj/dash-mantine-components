@@ -80,7 +80,7 @@ const Select = ({
     const debounceValue = typeof debounce === 'number' ? debounce : 0;
     const [debounced] = useDebouncedValue(selected, debounceValue);
 
-     useDidUpdate(() => {
+    useDidUpdate(() => {
         if (typeof debounce === 'number' || debounce === false) {
             setProps({ value: debounced });
         }

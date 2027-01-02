@@ -61,7 +61,6 @@ const Stepper = ({
     children,
     ...others
 }: Props) => {
-
     return (
         <MantineStepper
             data-dash-is-loading={getLoadingState(loading_state) || undefined}

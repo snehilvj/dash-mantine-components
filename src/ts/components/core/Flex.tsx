@@ -17,11 +17,11 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** `align-items` CSS property. Supports dict for responsive values */
     align?: React.CSSProperties['alignItems'] | object;
     /** `justify-content` CSS property.  Supports dict for responsive values */
-    justify?:  React.CSSProperties['justifyContent'] | object;
+    justify?: React.CSSProperties['justifyContent'] | object;
     /** `flex-wrap` CSS property. Supports dict for responsive values */
-    wrap?:  React.CSSProperties['flexWrap'] | object;
+    wrap?: React.CSSProperties['flexWrap'] | object;
     /** `flex-direction` CSS property. Supports dict for responsive values */
-    direction?:  React.CSSProperties['flexDirection'] | object;
+    direction?: React.CSSProperties['flexDirection'] | object;
 }
 
 /** Flex */

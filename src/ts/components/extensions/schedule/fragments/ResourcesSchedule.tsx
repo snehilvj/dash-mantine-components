@@ -127,7 +127,7 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Labels override for i18n */
     labels?: ScheduleLabelsOverride;
     /**Interaction mode Default value: default */
-     mode?: 'default' | 'static';
+    mode?: 'default' | 'static';
 
     /** Border radius */
     radius?: string | number;

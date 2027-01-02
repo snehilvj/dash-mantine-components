@@ -6,7 +6,13 @@ import {
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
-import React, { MouseEvent, useState, useEffect, useContext, useRef } from 'react';
+import React, {
+    MouseEvent,
+    useState,
+    useEffect,
+    useContext,
+    useRef,
+} from 'react';
 import { TargetProps, onClick } from '../../../utils/anchor';
 import { History } from '@plotly/dash-component-plugins';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
@@ -67,23 +73,23 @@ interface Props
 }
 
 function memoizeOneArg(fn) {
-  const cache = {}; // The "notebook" where results are saved
-  return function(arg) {
-    if (arg in cache) {
-      return cache[arg];
-    }
-    const result = fn(arg); // Compute the result
-    cache[arg] = result; // Store it for future use
-    return result;
-  };
+    const cache = {}; // The "notebook" where results are saved
+    return function (arg) {
+        if (arg in cache) {
+            return cache[arg];
+        }
+        const result = fn(arg); // Compute the result
+        cache[arg] = result; // Store it for future use
+        return result;
+    };
 }
-
-
 
 const normalizePath = memoizeOneArg((p?: string) => {
     if (!p) return p;
     const decoded = decodeURIComponent(p);
-    return decoded.endsWith('/') && decoded !== '/' ? decoded.slice(0, -1) : decoded;
+    return decoded.endsWith('/') && decoded !== '/'
+        ? decoded.slice(0, -1)
+        : decoded;
 });
 
 const normalizeSearch = memoizeOneArg((search: string) => {
@@ -124,7 +130,6 @@ const NavLink = ({
     const parentContext = useContext(NavLinkContext);
 
     const matchesRoute = () => {
-
         if (!href || typeof active !== 'string') return false;
 
         let url: URL;
@@ -151,14 +156,16 @@ const NavLink = ({
         if (active === 'exact-with-search') {
             return (
                 currentPath === targetPath &&
-                normalizeSearch(window.location.search) === normalizeSearch(url.search)
+                normalizeSearch(window.location.search) ===
+                    normalizeSearch(url.search)
             );
         }
 
         return false;
     };
 
-    const anyChildActive = (active === 'children') && Object.values(childStates).some(Boolean);
+    const anyChildActive =
+        active === 'children' && Object.values(childStates).some(Boolean);
 
     const updateActiveStyle = () => {
         if (active === 'children') {
@@ -177,18 +184,15 @@ const NavLink = ({
             const off = History.onChange(updateActiveStyle);
             return () => off && off();
         }
-    }, [active, href,  anyChildActive]);
+    }, [active, href, anyChildActive]);
 
     // Stable handler for children reporting active state
-    const onChildActive = React.useCallback(
-        (id: string, isActive: boolean) => {
-            setChildStates((prev) => {
-                if (prev[id] === isActive) return prev; // prevent churn
-                return { ...prev, [id]: isActive };
-            });
-        },
-        []
-    );
+    const onChildActive = React.useCallback((id: string, isActive: boolean) => {
+        setChildStates((prev) => {
+            if (prev[id] === isActive) return prev; // prevent churn
+            return { ...prev, [id]: isActive };
+        });
+    }, []);
 
     // Stable context value
     const contextValue = React.useMemo(

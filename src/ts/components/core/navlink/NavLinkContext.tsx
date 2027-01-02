@@ -1,4 +1,4 @@
-import React, {  createContext } from 'react';
+import React, { createContext } from 'react';
 
 // This context allows children to report their active status to parents
 

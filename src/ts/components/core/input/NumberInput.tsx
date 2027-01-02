@@ -1,4 +1,7 @@
-import { NumberInputNumericType, NumberInput as MantineNumberInput } from '@mantine/core';
+import {
+    NumberInputNumericType,
+    NumberInput as MantineNumberInput,
+} from '@mantine/core';
 import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps, DebounceProps } from 'props/dash';
@@ -8,8 +11,7 @@ import React, { useState } from 'react';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
 
 // Dash serializes Python None → null; Mantine expects undefined to unset certain numeric props
-const normalizeNumberProp = (v?: number | null) =>
-    v === null ? undefined : v;
+const normalizeNumberProp = (v?: number | null) => (v === null ? undefined : v);
 
 interface Props
     extends BoxProps,

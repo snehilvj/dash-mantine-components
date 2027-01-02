@@ -15,7 +15,11 @@
  */
 
 const funcPropsMap = {
-    MantineProvider: ['getStyleNonce', 'getRootElement', 'cssVariablesResolver'],
+    MantineProvider: [
+        'getStyleNonce',
+        'getRootElement',
+        'cssVariablesResolver',
+    ],
     Slider: ['label', 'scale'],
     MaskInput: ['transform', 'modify', 'mask'],
     RangeSlider: ['label', 'scale'],
@@ -61,7 +65,11 @@ const funcPropsMap = {
         'valueFormat',
         'dateParser',
     ],
-    MonthPickerInput: ['getYearControlProps', 'getMonthControlProps', 'valueFormatter'],
+    MonthPickerInput: [
+        'getYearControlProps',
+        'getMonthControlProps',
+        'valueFormatter',
+    ],
     YearPickerInput: ['getYearControlProps', 'valueFormatter'],
     AreaChart: [
         'xAxisProps',
@@ -78,7 +86,7 @@ const funcPropsMap = {
         'gridProps',
         'rightYAxisProps',
         'tooltipProps',
-        'valueLabelProps',  
+        'valueLabelProps',
         'getBarColor',
         'brushProps',
     ],
@@ -98,11 +106,7 @@ const funcPropsMap = {
         'valueFormatter',
         'brushProps',
     ],
-    FunnelChart: [
-        "tooltipProps",
-        "valueFormatter",
-        "funnelChartProps",
-    ],
+    FunnelChart: ['tooltipProps', 'valueFormatter', 'funnelChartProps'],
     LineChart: [
         'xAxisProps',
         'yAxisProps',
@@ -120,11 +124,7 @@ const funcPropsMap = {
         'tooltipProps',
         'valueFormatter',
     ],
-    Heatmap: [
-        'getTooltipLabel',
-        'tooltipProps',
-        'getRectProps',
-    ],
+    Heatmap: ['getTooltipLabel', 'tooltipProps', 'getRectProps'],
     Lightbox: ['labels', 'slides'],
     RadarChart: [
         'tooltipProps',
@@ -134,8 +134,8 @@ const funcPropsMap = {
         'polarAngleAxisProps',
         'polarRadiusAxisProps',
         'dotProps',
-        'activeDotProps'
-    ]
+        'activeDotProps',
+    ],
 };
 
 // parses functon as props from other props

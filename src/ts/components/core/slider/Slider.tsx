@@ -8,7 +8,7 @@ import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import { TransitionProps } from 'props/transition';
-import React  from 'react';
+import React from 'react';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
 import { parseFuncProps } from '../../../utils/prop-functions';
 
@@ -78,7 +78,7 @@ interface Props
     startPointValue?: number;
     /** Props passed down to the hidden input */
     hiddenInputProps?: object;
-   /** Props passed down to thumb element */
+    /** Props passed down to thumb element */
     thumbProps?: object;
 }
 
@@ -93,7 +93,6 @@ const Slider = ({
     persistence_type,
     ...others
 }: Props) => {
-
     return (
         <MantineSlider
             key={`${others.min}-${others.max}`}

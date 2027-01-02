@@ -22,9 +22,9 @@ interface Props extends BoxProps, DashBaseProps {
      * `'display-none'` – hidden with `display: none`
      * default 'display-none'
      */
-     keepMountedMode?: 'activity' | 'display-none';
-     /** Collapse orientation default 'vertical' */
-     orientation?: 'vertical' | 'horizontal';
+    keepMountedMode?: 'activity' | 'display-none';
+    /** Collapse orientation default 'vertical' */
+    orientation?: 'vertical' | 'horizontal';
 }
 
 /** Collapse */

@@ -20,7 +20,9 @@ const JsonViewer = (props: Props) => {
     return (
         <MantineJsonViewer
             data-dash-is-loading={getLoadingState(loading_state) || undefined}
-            onExpandedPathsChange={(paths) => setProps({ expandedPaths: paths })}
+            onExpandedPathsChange={(paths) =>
+                setProps({ expandedPaths: paths })
+            }
             onValueSelect={(path, value) =>
                 setProps({ selectedPath: path, selectedValue: value })
             }

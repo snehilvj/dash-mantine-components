@@ -3,10 +3,7 @@ import { useDebouncedValue, useDidUpdate } from '@mantine/hooks';
 import { ActionIconProps } from 'props/actionicon';
 import { BoxProps } from 'props/box';
 import { DashBaseProps, PersistenceProps } from 'props/dash';
-import {
-    CalendarBaseProps,
-    CalendarSettings,
-} from 'props/dates';
+import { CalendarBaseProps, CalendarSettings } from 'props/dates';
 import { StylesApiProps } from 'props/styles';
 import React, { useState } from 'react';
 import { isDisabled } from '../../utils/dates';
@@ -48,7 +45,7 @@ interface Props
     /** Initial displayed date */
     defaultDate?: string;
     /** Picker type: range or default default 'default' */
-    type?: "range" | "default";
+    type?: 'range' | 'default';
 }
 
 /**

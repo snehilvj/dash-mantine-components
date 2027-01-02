@@ -4,9 +4,10 @@ import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
 import React, { Suspense } from 'react';
 
-
 // eslint-disable-next-line no-inline-comments
-const LazyCarousel = React.lazy(() => import(/* webpackChunkName: "Carousel" */ './fragments/Carousel'));
+const LazyCarousel = React.lazy(
+    () => import(/* webpackChunkName: "Carousel" */ './fragments/Carousel')
+);
 
 export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** <Carousel.Slide /> components */
@@ -52,10 +53,10 @@ export interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 /** Carousel */
 const Carousel = (props: Props) => {
     return (
-      <Suspense fallback={null}>
-        <LazyCarousel {...props} />
-      </Suspense>
+        <Suspense fallback={null}>
+            <LazyCarousel {...props} />
+        </Suspense>
     );
-}
+};
 
 export default Carousel;

@@ -17,10 +17,10 @@ interface Props extends Omit<PopoverProps, 'opened'>, DashBaseProps {
      */
     events?: object;
     /**
-      * If set, the dropdown stays open while the pointer travels from the target to the dropdown
-      * and remains over it. Set it if the dropdown contains interactive content.
-      * default false
-      */
+     * If set, the dropdown stays open while the pointer travels from the target to the dropdown
+     * and remains over it. Set it if the dropdown contains interactive content.
+     * default false
+     */
     interactive?: boolean;
     /**
      * Accessible relation between the target and the dropdown. `dialog` sets `aria-haspopup`,
@@ -39,7 +39,7 @@ interface Props extends Omit<PopoverProps, 'opened'>, DashBaseProps {
      * focus away from the target would return it and reopen the dropdown.
      * `Escape` pressed inside the dropdown always returns focus to the target.
      * default false
-    */
+     */
     returnFocus?: boolean;
 }
 

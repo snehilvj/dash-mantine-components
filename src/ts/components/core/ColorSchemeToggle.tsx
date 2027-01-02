@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect } from 'react';
 import {
     ActionIcon,
     MantineColor,
@@ -60,9 +60,9 @@ export function ColorSchemeToggle(props: Props) {
 
     useEffect(() => {
         setProps({
-          computedColorScheme: colorScheme,
+            computedColorScheme: colorScheme,
         });
-      }, [computedColorScheme]);
+    }, [computedColorScheme]);
 
     const toggle = () => {
         const next = isDark ? 'light' : 'dark';

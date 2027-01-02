@@ -1,7 +1,7 @@
-import React from "react";
+import React from 'react';
 
-if (Number.parseInt(React.version.split(".")[0], 10) < 19) {
-    const message = document.createElement("div");
+if (Number.parseInt(React.version.split('.')[0], 10) < 19) {
+    const message = document.createElement('div');
 
     message.style.cssText = `      
         padding: 20px;
@@ -36,8 +36,6 @@ For more information, see https://www.dash-mantine-components.com/migration
 
     document.body.prepend(message);
 }
-
-
 
 import AreaChart from './components/charts/AreaChart';
 import BarChart from './components/charts/BarChart';
@@ -241,8 +239,7 @@ import Schedule from './components/extensions/schedule/Schedule';
 import ResourcesSchedule from './components/extensions/schedule/ResourcesSchedule';
 import Typography from './components/styles/Typography';
 import DirectionProvider from './components/styles/DirectionProvider';
-import TableOfContents from "./components/core/TableOfContents"
-
+import TableOfContents from './components/core/TableOfContents';
 
 export {
     Accordion,
@@ -442,9 +439,9 @@ export {
     UnstyledButton,
     VisuallyHidden,
     YearPickerInput,
-     RichTextEditor,
-     getEditor,
-     Typography,
-     appNotifications,
-     DirectionProvider,
+    RichTextEditor,
+    getEditor,
+    Typography,
+    appNotifications,
+    DirectionProvider,
 };

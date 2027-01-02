@@ -37,15 +37,17 @@ const Card = (props: Props) => {
     } = props;
 
     return (
-         <CardContext.Provider value={orientation}>
+        <CardContext.Provider value={orientation}>
             <MantineCard
-                data-dash-is-loading={getLoadingState(loading_state) || undefined}
+                data-dash-is-loading={
+                    getLoadingState(loading_state) || undefined
+                }
                 orientation={orientation}
                 {...others}
             >
                 {children}
             </MantineCard>
-         </CardContext.Provider>
+        </CardContext.Provider>
     );
 };
 

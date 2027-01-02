@@ -10,7 +10,7 @@ import { __ClearButtonProps } from 'props/button';
 import { __BaseInputProps, ClearSectionMode } from 'props/input';
 import { ScrollAreaProps } from 'props/scrollarea';
 import { StylesApiProps } from 'props/styles';
-import React, {useRef, useState} from 'react';
+import React, { useRef, useState } from 'react';
 import { setPersistence, getLoadingState } from '../../../utils/dash3';
 import { parseFuncProps } from '../../../utils/prop-functions';
 

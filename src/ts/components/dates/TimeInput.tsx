@@ -44,7 +44,7 @@ const TimeInput = ({
         }
     }, [debounced]);
 
-   useDidUpdate(() => {
+    useDidUpdate(() => {
         if (value !== debounced) {
             setTime(value);
         }

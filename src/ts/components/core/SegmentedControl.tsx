@@ -71,11 +71,13 @@ const SegmentedControl = (props: Props) => {
         } else {
             return {
                 value: item['value'],
-                label: newRenderDashComponent(
-                    item['label'],
+                label: newRenderDashComponent(item['label'], index, [
+                    ...componentPath,
+                    'props',
+                    'data',
                     index,
-                    [...componentPath, 'props', 'data', index, 'label']
-                ),
+                    'label',
+                ]),
                 disabled: item['disabled'],
             };
         }

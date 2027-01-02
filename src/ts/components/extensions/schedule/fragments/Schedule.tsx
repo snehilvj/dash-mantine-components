@@ -1,9 +1,8 @@
-
 import {
     Schedule as MantineSchedule,
     ScheduleEventData,
     ScheduleLabelsOverride,
-    ScheduleLayout
+    ScheduleLayout,
 } from '@mantine/schedule';
 import '@mantine/schedule/styles.css';
 import type { DayOfWeek } from '@mantine/dates';

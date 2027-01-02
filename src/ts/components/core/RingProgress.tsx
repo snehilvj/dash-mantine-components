@@ -8,7 +8,6 @@ import { StylesApiProps } from 'props/styles';
 import React from 'react';
 import { getLoadingState } from '../../utils/dash3';
 
-
 interface Props extends BoxProps, StylesApiProps, DashBaseProps {
     /** Label displayed in the center of the ring */
     label?: React.ReactNode;

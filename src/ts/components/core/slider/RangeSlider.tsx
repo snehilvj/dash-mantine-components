@@ -101,7 +101,6 @@ const RangeSlider = ({
     persistence_type,
     ...others
 }: Props) => {
-
     return (
         <MantineRangeSlider
             key={`${others.min}-${others.max}`}

@@ -51,7 +51,7 @@ interface Props
     /** Render inside a portal, true by default */
     withinPortal?: boolean;
     /** Props passed to Portal, such as target and reuseTargetNode */
-    portalProps?:Record<string, any>;
+    portalProps?: Record<string, any>;
     /** Window z-index, 400 by default */
     zIndex?: string | number;
     /** Resize configuration in pixels. Add FloatingWindowResizeHandle to enable resizing. */
@@ -104,7 +104,9 @@ const FloatingWindow = (props: Props) => {
                       }
                     : others.initialPosition
             }
-            dimensions={others.dimensions || currentSize ? dimensions : undefined}
+            dimensions={
+                others.dimensions || currentSize ? dimensions : undefined
+            }
             setPositionRef={setPositionRef}
             onPositionChange={(nextPosition) => {
                 lastPosition.current = nextPosition;
@@ -147,4 +149,3 @@ const FloatingWindow = (props: Props) => {
 setPersistence(FloatingWindow, ['currentPosition', 'currentSize']);
 
 export default FloatingWindow;
-

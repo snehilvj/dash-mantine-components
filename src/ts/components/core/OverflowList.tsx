@@ -1,4 +1,7 @@
-import { OverflowList as MantineOverflowList, MantineSpacing } from '@mantine/core';
+import {
+    OverflowList as MantineOverflowList,
+    MantineSpacing,
+} from '@mantine/core';
 import { BoxProps } from 'props/box';
 import { DashBaseProps } from 'props/dash';
 import { StylesApiProps } from 'props/styles';
@@ -27,7 +30,8 @@ interface Props extends BoxProps, StylesApiProps, DashBaseProps {
 
 // Items must be rendered as elements (not bare text nodes): Mantine measures
 // overflow via `container.children`, which only sees element children.
-const defaultRenderItem = (item: any) => React.createElement('span', null, item);
+const defaultRenderItem = (item: any) =>
+    React.createElement('span', null, item);
 // Mantine calls cloneElement on the overflow node and reads its ref, so this
 // must return a React element, not a bare string.
 const defaultRenderOverflow = (items: any[]) =>
