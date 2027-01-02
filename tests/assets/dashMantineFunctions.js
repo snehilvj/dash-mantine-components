@@ -184,3 +184,6 @@ dmcfuncs.renderOverflowBadge = function (items) {
         `${items.length} hidden`
     );
 };
+
+dmcfuncs.cascaderFormatValue = ({ options }) =>
+    options.map((option) => option.label ?? option.value).join(' > ');

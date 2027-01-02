@@ -143,6 +143,7 @@ import Chip from './components/core/chip/Chip';
 import ColorInput from './components/core/color/ColorInput';
 import ColorPicker from './components/core/color/ColorPicker';
 import Autocomplete from './components/core/combobox/Autocomplete';
+import Cascader from './components/core/combobox/Cascader';
 import MultiSelect from './components/core/combobox/MultiSelect';
 import Select from './components/core/combobox/Select';
 import TagsInput from './components/core/combobox/TagsInput';
@@ -282,6 +283,7 @@ export {
     CardSection,
     Carousel,
     CarouselSlide,
+    Cascader,
     Center,
     Checkbox,
     CheckboxGroup,

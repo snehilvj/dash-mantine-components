@@ -24,6 +24,7 @@ const funcPropsMap = {
     MultiSelect: ['renderOption', 'filter', 'renderPill'],
     TagsInput: ['renderOption', 'filter', 'renderPill'],
     Autocomplete: ['renderOption', 'filter'],
+    Cascader: ['renderOption', 'renderSearchOption', 'filter', 'formatValue'],
     MiniCalendar: ['getDayProps'],
     Pagination: ['formatLabel'],
     DatePicker: [
